@@ -2,8 +2,9 @@ import { useEffect, useState, useRef } from "react";
 import "./index.css";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
-gsap.registerPlugin(SplitText);
+gsap.registerPlugin(SplitText, ScrambleTextPlugin);
 import logoImg from "./assets/images/logo.png";
 import img_38904d3d from "./assets/images/img_38904d3d.jpg";
 import img_6fa8ca8b from "./assets/images/img_6fa8ca8b.jpg";
@@ -257,6 +258,8 @@ function App() {
   const [openFaq, setOpenFaq] = useState(null);
   const [formOk, setFormOk] = useState(false);
   const heroTitleRef = useRef(null);
+  const heroLeadRef = useRef(null);
+  const prevLeadTextRef = useRef("");
 
   const dict = lang === "es" ? ES : EN;
   const T = (key) => dict[key] || ES[key] || key;
@@ -350,6 +353,35 @@ function App() {
     };
   }, [lang]);
 
+  // GSAP Hero Lead Scramble Animation
+  useEffect(() => {
+    if (!heroLeadRef.current) return;
+
+    // To ensure character-by-character transition from old text,
+    // temporarily restore the old text in the DOM before animating.
+    if (prevLeadTextRef.current) {
+      heroLeadRef.current.innerText = prevLeadTextRef.current;
+    }
+
+    const animation = gsap.to(heroLeadRef.current, {
+      scrambleText: {
+        text: T("hero_lead"),
+        chars: "upperAndLowerCase",
+        revealDelay: 0.1,
+        tweenLength: true
+      },
+      ease: "power2.out",
+      duration: 3.2
+    });
+
+    // Save current text for the next trigger
+    prevLeadTextRef.current = T("hero_lead");
+
+    return () => {
+      animation.kill();
+    };
+  }, [lang]);
+
   const handleFormSubmit = (e) => {
     e.preventDefault();
     setFormOk(true);
@@ -419,7 +451,7 @@ function App() {
             <div className="hero-left">
               <span className="tagline">{T("hero_tag")}</span>
               <h1 ref={heroTitleRef} style={{ opacity: 0 }}>{T("hero_title_pre")}<span className="hl">{T("hero_hl")}</span></h1>
-              <p className="lead">{T("hero_lead")}</p>
+              <p className="lead" ref={heroLeadRef}>{T("hero_lead")}</p>
               <div className="hero-cta">
                 <a href="#contacto" className="btn btn-primary">{T("hero_cta1")}</a>
                 <a href="#portafolio" className="btn btn-ghost">{T("hero_cta2")}</a>
