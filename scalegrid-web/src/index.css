@@ -685,19 +685,94 @@ footer p.fdesc{color:#8A98A6;font-size:13.5px;max-width:300px;margin-top:14px;fo
   .hero-inner,.contact-grid{grid-template-columns:1fr}
   .hero-left{padding:52px 0}
   .hero-right{border-left:0;border-top:1.5px solid var(--edge);padding:40px 0;min-height:340px}
+  
+  /* Grid conversions to 1 column */
   .svc-grid,.work-grid,.tst-grid,.model-grid,.caps,.stack-grid{grid-template-columns:1fr}
   .svc:first-child{border-right:0;border-bottom:1.5px solid var(--edge)}
-  .tst:not(:last-child),.mem:not(:last-child),.model:not(:last-child),.stk:not(:last-child){border-right:0;border-bottom:1.5px solid var(--edge)}
-  .cap:not(:nth-child(3n)){border-right:0}
+  .tst:not(:last-child),.model:not(:last-child),.stk:not(:last-child){border-right:0;border-bottom:1.5px solid var(--edge)}
+  
+  /* Capabilities border fix (remove all vertical borders in 1-column layout) */
+  .cap:not(:nth-child(3n)), .cap:nth-child(3n){border-right:0 !important}
+
+  /* Grid conversions to 2 columns */
   .pipe,.stats-grid,.team-grid{grid-template-columns:1fr 1fr}
-  .stat:nth-child(odd){border-right:1.5px solid var(--edge)}
-  .stat{border-bottom:1.5px solid var(--edge)}
+
+  /* Process Pipeline borders in 2 columns */
+  .pipe .pnode:nth-child(odd){border-right:1.5px solid var(--edge)}
+  .pipe .pnode:nth-child(even){border-right:0}
+  .pipe .pnode:nth-child(-n+2){border-bottom:1.5px solid var(--edge)}
+  .pipe .pnode:nth-child(n+3){border-bottom:0}
+
+  /* Stats Band borders in 2 columns */
+  .stats-grid .stat:nth-child(odd){border-right:1.5px solid var(--edge)}
+  .stats-grid .stat:nth-child(even){border-right:0}
+  .stats-grid .stat:nth-child(-n+2){border-bottom:1.5px solid var(--edge)}
+  .stats-grid .stat:nth-child(n+3){border-bottom:0}
+
+  /* Team Grid borders in 2 columns */
+  .team-grid .mem:nth-child(odd){border-right:1.5px solid var(--edge)}
+  .team-grid .mem:nth-child(even){border-right:0}
+  .team-grid .mem:nth-child(-n+2){border-bottom:1.5px solid var(--edge)}
+  .team-grid .mem:nth-child(n+3){border-bottom:0}
+
   .contact-l{border-right:0;border-bottom:1.5px solid var(--edge)}
   .sechead{flex-wrap:wrap}.sechead .sub{margin-left:0;text-align:left;width:100%}
 }
+
+@media(max-width:768px){
+  /* Hide CTA in header on smaller tablets and mobile, since it's in the drawer */
+  .nav-right .btn{display:none}
+}
+
 @media(max-width:560px){
+  /* Grid conversions to 1 column */
   .pipe,.stats-grid,.team-grid{grid-template-columns:1fr}
-  .stat:nth-child(odd){border-right:0}
+  
+  /* Process Pipeline borders in 1 column */
+  .pipe .pnode{border-right:0;border-bottom:1.5px solid var(--edge)}
+  .pipe .pnode:last-child{border-bottom:0}
+
+  /* Stats Band borders in 1 column */
+  .stats-grid .stat{border-right:0;border-bottom:1.5px solid var(--edge)}
+  .stats-grid .stat:last-child{border-bottom:0}
+
+  /* Team Grid borders in 1 column */
+  .team-grid .mem{border-right:0;border-bottom:1.5px solid var(--edge)}
+  .team-grid .mem:last-child{border-bottom:0}
+
+  /* General mobile spacing improvements */
+  .wrap{padding:0 16px}
+  .sec-inner{padding:56px 0}
+  .drawer{padding:20px 16px}
+  
+  /* Card and block padding reductions */
+  .svc{padding:24px}
+  .model{padding:28px 20px}
+  .tst{padding:24px 20px}
+  .case .body{padding:20px}
+  .mem{padding:20px}
+  .cap{padding:20px 16px}
+  .stk{padding:20px 16px}
+  .pnode{padding:20px 16px}
+
+  /* FAQ mobile paddings */
+  .qa button{padding:20px 16px}
+  .qa .ans p{padding:0 16px 20px}
+
+  /* Form and Contact layouts */
+  .contact-l{padding:24px 16px}
+  form{padding:24px 16px}
+  .two{grid-template-columns:1fr;gap:15px}
+}
+
+@media(max-width:480px){
+  /* Hero visuals scaling to prevent overflow on small phones */
+  .r1{width:280px;height:280px}
+  .r2{width:200px;height:200px}
+  .hero-visual img{width:180px}
+  .chip.a{top:-10px;left:0}
+  .chip.b{bottom:10px;right:-10px}
+  .chip.c{bottom:60px;left:-10px}
 }
 
 /* SplitText word styles */

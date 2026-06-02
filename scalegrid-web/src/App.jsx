@@ -266,7 +266,7 @@ function App() {
 
   // Persist lang + set html lang attr
   useEffect(() => {
-    try { localStorage.setItem("sg_lang", lang); } catch {}
+    try { localStorage.setItem("sg_lang", lang); } catch (err) { console.warn("Failed to set sg_lang", err); }
     document.documentElement.lang = lang;
   }, [lang]);
 
