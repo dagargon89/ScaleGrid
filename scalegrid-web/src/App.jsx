@@ -456,11 +456,7 @@ function App() {
                 <a href="#contacto" className="btn btn-primary">{T("hero_cta1")}</a>
                 <a href="#portafolio" className="btn btn-ghost">{T("hero_cta2")}</a>
               </div>
-              <div className="hero-meta">
-                <div><b>+80</b><span>{T("stat1")}</span></div>
-                <div><b>99.9%</b><span>{T("stat2")}</span></div>
-                <div><b>6w</b><span>{T("stat3")}</span></div>
-              </div>
+
             </div>
             <div className="hero-right">
               <div className="hero-visual">
