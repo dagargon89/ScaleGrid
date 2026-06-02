@@ -85,7 +85,7 @@ const ES = {
   m3_c:"Monitoreo y SLA", m3_d2:"Consultoría de arquitectura",
   m_cta3:"Agendar llamada",
   tst_title:"Testimonios", tst_sub:"Aliados estratégicos, no proveedores.",
-  tst1_q:"ScaleGrid no entregó un sitio, entregó una infraestructura. Su dominio técnico nos dio una autoridad que el mercado notó de inmediato.",
+  tst1_q:"ScaleGrid Tech no entregó un sitio, entregó una infraestructura. Su dominio técnico nos dio una autoridad que el mercado notó de inmediato.",
   tst1_w:"CTO · Atlas Fintech",
   tst2_q:"Pasamos de idea a MVP en producción en seis semanas. La velocidad sin sacrificar arquitectura nos permitió levantar la ronda.",
   tst2_w:"Founder · Vertex Labs",
@@ -193,7 +193,7 @@ const EN = {
   m3_c:"Monitoring and SLA", m3_d2:"Architecture consulting",
   m_cta3:"Schedule a call",
   tst_title:"Testimonials", tst_sub:"Strategic allies, not vendors.",
-  tst1_q:"ScaleGrid didn't deliver a website, they delivered infrastructure. Their technical mastery gave us an authority the market noticed immediately.",
+  tst1_q:"ScaleGrid Tech didn't deliver a website, they delivered infrastructure. Their technical mastery gave us an authority the market noticed immediately.",
   tst1_w:"CTO · Atlas Fintech",
   tst2_q:"We went from idea to MVP in production in six weeks. The speed without sacrificing architecture allowed us to close our round.",
   tst2_w:"Founder · Vertex Labs",
@@ -396,8 +396,8 @@ function App() {
       <header id="top">
         <div className="wrap nav">
           <a className="brand" href="#top">
-            <img src={logoImg} alt="ScaleGrid" />
-            <b>Scale<i>Grid</i></b>
+            <img src={logoImg} alt="ScaleGrid Tech" />
+            <b>Scale<i>Grid</i> Tech</b>
           </a>
           <nav className="navlinks">
             <a href="#servicios">{T("nav_svc")}</a>
@@ -427,8 +427,8 @@ function App() {
       <div className={`drawer${drawerOpen ? " open" : ""}`} id="drawer">
         <div className="dtop">
           <a className="brand" href="#top" onClick={closeDrawer}>
-            <img src={logoImg} alt="ScaleGrid" />
-            <b>Scale<i>Grid</i></b>
+            <img src={logoImg} alt="ScaleGrid Tech" />
+            <b>Scale<i>Grid</i> Tech</b>
           </a>
           <button className="dclose" onClick={closeDrawer} aria-label="Cerrar">✕</button>
         </div>
@@ -465,7 +465,7 @@ function App() {
                 <span className="chip a">CI/CD ✓ deploy</span>
                 <span className="chip b">99.9% uptime</span>
                 <span className="chip c">API · scale</span>
-                <img src={logoImg} alt="ScaleGrid Dragon" />
+                <img src={logoImg} alt="ScaleGrid Tech Dragon" />
               </div>
             </div>
           </div>
@@ -783,7 +783,7 @@ function App() {
             <div>
               <div className="brand">
                 <img src={logoImg} style={{width: "32px"}} alt="" />
-                <b>Scale<i style={{color: "var(--mint)", fontStyle: "normal"}}>Grid</i></b>
+                <b>Scale<i style={{color: "var(--mint)", fontStyle: "normal"}}>Grid</i> Tech</b>
               </div>
               <p className="fdesc">{T("foot_desc")}</p>
             </div>
@@ -811,7 +811,7 @@ function App() {
             </div>
           </div>
           <div className="foot-bottom">
-            <span>© 2026 ScaleGrid Studio — Confidencial</span>
+            <span>© 2026 ScaleGrid Tech Studio — Confidencial</span>
             <span>// Deep Slate &amp; Emerald · Modular Pipeline Dragon</span>
           </div>
         </div>
