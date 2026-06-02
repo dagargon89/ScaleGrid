@@ -1,5 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import "./index.css";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+
+gsap.registerPlugin(SplitText);
 import logoImg from "./assets/images/logo.png";
 import img_38904d3d from "./assets/images/img_38904d3d.jpg";
 import img_6fa8ca8b from "./assets/images/img_6fa8ca8b.jpg";
@@ -252,6 +256,7 @@ function App() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [openFaq, setOpenFaq] = useState(null);
   const [formOk, setFormOk] = useState(false);
+  const heroTitleRef = useRef(null);
 
   const dict = lang === "es" ? ES : EN;
   const T = (key) => dict[key] || ES[key] || key;
@@ -313,6 +318,37 @@ function App() {
     sections.forEach(s => spy.observe(s));
     return () => spy.disconnect();
   }, []);
+
+  // GSAP Hero Title Reveal Animation
+  useEffect(() => {
+    if (!heroTitleRef.current) return;
+
+    // Set container to visible
+    gsap.set(heroTitleRef.current, { opacity: 1 });
+
+    // Split text into words (wrapped in span tags)
+    const split = new SplitText(heroTitleRef.current, {
+      type: "words",
+      wordsClass: "split-word split-word++",
+      tag: "span"
+    });
+
+    // Animate words
+    const animation = gsap.from(split.words, {
+      y: -100,
+      opacity: 0,
+      rotation: "random(-80, 80)",
+      stagger: 0.1,
+      duration: 1,
+      ease: "back.out(1.7)"
+    });
+
+    // Cleanup
+    return () => {
+      animation.kill();
+      split.revert();
+    };
+  }, [lang]);
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
@@ -382,7 +418,7 @@ function App() {
           <div className="wrap hero-inner">
             <div className="hero-left">
               <span className="tagline">{T("hero_tag")}</span>
-              <h1>{T("hero_title_pre")}<span className="hl">{T("hero_hl")}</span></h1>
+              <h1 ref={heroTitleRef} style={{ opacity: 0 }}>{T("hero_title_pre")}<span className="hl">{T("hero_hl")}</span></h1>
               <p className="lead">{T("hero_lead")}</p>
               <div className="hero-cta">
                 <a href="#contacto" className="btn btn-primary">{T("hero_cta1")}</a>

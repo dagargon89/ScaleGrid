@@ -699,3 +699,11 @@ footer p.fdesc{color:#8A98A6;font-size:13.5px;max-width:300px;margin-top:14px;fo
   .pipe,.stats-grid,.team-grid{grid-template-columns:1fr}
   .stat:nth-child(odd){border-right:0}
 }
+
+/* SplitText word styles */
+.split-word {
+  display: inline-block;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
