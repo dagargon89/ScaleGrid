@@ -260,6 +260,8 @@ function App() {
   const heroTitleRef = useRef(null);
   const heroLeadRef = useRef(null);
   const prevLeadTextRef = useRef("");
+  const heroRef = useRef(null);
+  const ctaBtnRef = useRef(null);
 
   const dict = lang === "es" ? ES : EN;
   const T = (key) => dict[key] || ES[key] || key;
@@ -382,6 +384,49 @@ function App() {
     };
   }, [lang]);
 
+  // GSAP Mouse Follower for Hero Button
+  useEffect(() => {
+    if (!ctaBtnRef.current || !heroRef.current) return;
+    if (!window.matchMedia("(hover: hover)").matches) return;
+
+    const btn = ctaBtnRef.current;
+    const hero = heroRef.current;
+
+    const xTo = gsap.quickTo(btn, "x", { duration: 0.6, ease: "power3" });
+    const yTo = gsap.quickTo(btn, "y", { duration: 0.6, ease: "power3" });
+
+    const onMouseMove = (e) => {
+      const rect = btn.getBoundingClientRect();
+      const currentX = gsap.getProperty(btn, "x") || 0;
+      const currentY = gsap.getProperty(btn, "y") || 0;
+
+      const origLeft = rect.left - currentX;
+      const origTop = rect.top - currentY;
+      const origCenterX = origLeft + rect.width / 2;
+      const origCenterY = origTop + rect.height / 2;
+
+      const targetX = e.clientX - origCenterX;
+      const targetY = e.clientY - origCenterY;
+
+      xTo(targetX);
+      yTo(targetY);
+    };
+
+    const onMouseLeave = () => {
+      xTo(0);
+      yTo(0);
+    };
+
+    hero.addEventListener("mousemove", onMouseMove);
+    hero.addEventListener("mouseleave", onMouseLeave);
+
+    return () => {
+      hero.removeEventListener("mousemove", onMouseMove);
+      hero.removeEventListener("mouseleave", onMouseLeave);
+      gsap.set(btn, { clearProps: "x,y" });
+    };
+  }, [lang]);
+
   const handleFormSubmit = (e) => {
     e.preventDefault();
     setFormOk(true);
@@ -444,7 +489,7 @@ function App() {
 
       <main>
         {/* ── HERO ── */}
-        <section className="hero">
+        <section ref={heroRef} className="hero">
           <div className="grid"></div>
           <div className="glow"></div>
           <div className="wrap hero-inner">
@@ -453,8 +498,7 @@ function App() {
               <h1 ref={heroTitleRef} style={{ opacity: 0 }}>{T("hero_title_pre")}<span className="hl">{T("hero_hl")}</span></h1>
               <p className="lead" ref={heroLeadRef}>{T("hero_lead")}</p>
               <div className="hero-cta">
-                <a href="#contacto" className="btn btn-primary">{T("hero_cta1")}</a>
-                <a href="#portafolio" className="btn btn-ghost">{T("hero_cta2")}</a>
+                <a ref={ctaBtnRef} href="#contacto" className="btn btn-primary">{T("hero_cta1")}</a>
               </div>
 
             </div>
