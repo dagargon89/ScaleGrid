@@ -250,9 +250,7 @@ const FAQ_DATA = [
 
 // ── App ───────────────────────────────────────────────────────────────────────
 function App() {
-  const [lang, setLang] = useState(() => {
-    try { return localStorage.getItem("sg_lang") || "es"; } catch { return "es"; }
-  });
+  const lang = "es";
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
   const [openFaq, setOpenFaq] = useState(null);
@@ -263,14 +261,13 @@ function App() {
   const heroRef = useRef(null);
   const ctaBtnRef = useRef(null);
 
-  const dict = lang === "es" ? ES : EN;
+  const dict = ES;
   const T = (key) => dict[key] || ES[key] || key;
 
-  // Persist lang + set html lang attr
+  // Set html lang attr
   useEffect(() => {
-    try { localStorage.setItem("sg_lang", lang); } catch (err) { console.warn("Failed to set sg_lang", err); }
-    document.documentElement.lang = lang;
-  }, [lang]);
+    document.documentElement.lang = "es";
+  }, []);
 
   // Reveal on scroll
   useEffect(() => {
@@ -281,7 +278,7 @@ function App() {
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal, .pnode").forEach(el => io.observe(el));
     return () => io.disconnect();
-  }, [lang]);
+  }, []);
 
   // Animated counters
   useEffect(() => {
@@ -353,7 +350,7 @@ function App() {
       animation.kill();
       split.revert();
     };
-  }, [lang]);
+  }, []);
 
   // GSAP Hero Lead Scramble Animation
   useEffect(() => {
@@ -382,7 +379,7 @@ function App() {
     return () => {
       animation.kill();
     };
-  }, [lang]);
+  }, []);
 
   // GSAP Mouse Follower for Hero Button
   useEffect(() => {
@@ -425,7 +422,7 @@ function App() {
       hero.removeEventListener("mouseleave", onMouseLeave);
       gsap.set(btn, { clearProps: "x,y" });
     };
-  }, [lang]);
+  }, []);
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
@@ -454,10 +451,6 @@ function App() {
             <a href="#faq">{T("nav_faq")}</a>
           </nav>
           <div className="nav-right">
-            <div className="lang">
-              <button data-lang="es" className={lang === "es" ? "on" : ""} onClick={() => setLang("es")}>ES</button>
-              <button data-lang="en" className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>EN</button>
-            </div>
             <a href="#contacto" className="btn btn-primary">{T("nav_cta")}</a>
             <button className="menu-toggle" onClick={() => setDrawerOpen(true)} aria-label="Menú">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
