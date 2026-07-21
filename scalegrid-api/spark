@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+
+/*
+ * CodeIgniter 4 command-line tools (spark).
+ */
+
+use CodeIgniter\Boot;
+use Config\Paths;
+
+// Refuse to run when called from php-cgi.
+if (str_starts_with(PHP_SAPI, 'cgi')) {
+    exit("The cli tool is not supported when running php-cgi. It needs php-cli to function!\n\n");
+}
+
+error_reporting(E_ALL & ~E_DEPRECATED);
+
+define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR);
+
+// Load our paths config file.
+$pathsConfig = 'app/Config/Paths.php';
+require realpath($pathsConfig) ?: $pathsConfig;
+
+$paths = new Paths();
+
+// Location of the framework bootstrap file.
+require $paths->systemDirectory . '/Boot.php';
+
+exit(Boot::bootSpark($paths));

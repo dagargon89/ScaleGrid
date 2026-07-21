@@ -1,0 +1,30 @@
+#--------------------------------------------------------------------
+# ScaleGrid Tech API — variables de entorno
+# Copia este archivo como `.env` y ajusta los valores.
+#--------------------------------------------------------------------
+
+CI_ENVIRONMENT = development
+
+#--------------------------------------------------------------------
+# APP
+#--------------------------------------------------------------------
+app.baseURL = 'http://localhost:8080/'
+# Orígenes permitidos por CORS (el frontend Vite). Separa múltiples con coma.
+app.allowedOrigins = 'http://localhost:5173,http://localhost:4173'
+
+#--------------------------------------------------------------------
+# DATABASE (MySQL)
+#--------------------------------------------------------------------
+database.default.hostname = localhost
+database.default.database = scalegrid
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.DBPrefix =
+database.default.port = 3306
+
+#--------------------------------------------------------------------
+# SECURITY / CONTACT NOTIFICATIONS (opcional)
+#--------------------------------------------------------------------
+# Correo al que llegan los avisos de nuevos leads (si configuras email)
+contact.notifyTo = 'hola@scalegrid.studio'
