@@ -1,0 +1,10 @@
+# SPA fallback: sirve index.html para todas las rutas del cliente
+# (necesario para React Router en Apache). Colócalo junto al build (dist/).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
