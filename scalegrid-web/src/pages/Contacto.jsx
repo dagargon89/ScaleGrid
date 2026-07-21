@@ -25,9 +25,14 @@ export default function Contacto() {
     try {
       if (hasApi()) {
         await sendContact(payload);
-      } else {
-        // No backend configured yet — simulate a successful submit for the demo.
+      } else if (import.meta.env.DEV) {
+        // Dev-only demo: simulate a successful submit when no backend is set.
         await new Promise((r) => setTimeout(r, 600));
+      } else {
+        // Production build without an API URL: never fake success and lose the
+        // lead — surface an error instead.
+        setStatus("error");
+        return;
       }
       setStatus("ok");
       setForm(initial);

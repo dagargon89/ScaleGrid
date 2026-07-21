@@ -576,7 +576,7 @@ header{position:sticky;top:0;z-index:80;background:rgba(18,24,31,.82);backdrop-f
 .case{border:1.5px solid var(--edge);margin:-0.75px;background:var(--card);transition:background .2s,opacity .3s,transform .3s}
 .case:hover{background:var(--slate-2)}
 .case.hide{display:none}
-.case .thumb{height:210px;background-size:cover;background-position:center;position:relative;border-bottom:1.5px solid var(--edge);filter:grayscale(.3) contrast(1.05) brightness(.9);transition:filter .3s}
+.case .thumb{height:210px;background-color:var(--slate-2);background-size:cover;background-position:center;position:relative;border-bottom:1.5px solid var(--edge);filter:grayscale(.3) contrast(1.05) brightness(.9);transition:filter .3s}
 .case:hover .thumb{filter:none}
 .case .pill{position:absolute;top:0;left:0;background:var(--mint);color:var(--slate);font-family:var(--mono);font-size:11px;padding:6px 11px;letter-spacing:.05em}
 .case .body{padding:28px}
@@ -827,7 +827,7 @@ footer p.fdesc{color:#8A98A6;font-size:13.5px;max-width:300px;margin-top:14px;fo
 .faq-inline-link:hover{text-decoration:underline}
 
 /* CASE STUDY */
-.case-hero{background-size:cover;background-position:center;border-bottom:1.5px solid var(--edge)}
+.case-hero{background-color:var(--slate-2);background-size:cover;background-position:center;border-bottom:1.5px solid var(--edge)}
 .case-hero-inner{padding:86px 0 56px;max-width:840px}
 .case-back{display:inline-block;color:var(--mint);font-size:13px;margin-bottom:22px}
 .case-back:hover{text-decoration:underline}

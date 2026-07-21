@@ -6,13 +6,14 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
 import { useSeo } from "../hooks/useSeo.js";
-import { CASES } from "../data/cases.js";
+import { useCases } from "../data/useCases.js";
 import logoImg from "../assets/images/logo.png";
 
 gsap.registerPlugin(SplitText, ScrambleTextPlugin);
 
 export default function Home() {
   const { T, lang } = useLang();
+  const { cases } = useCases();
   const heroTitleRef = useRef(null);
   const heroLeadRef = useRef(null);
   const heroRef = useRef(null);
@@ -74,7 +75,7 @@ export default function Home() {
     };
   }, []);
 
-  const preview = CASES.slice(0, 3);
+  const preview = cases.slice(0, 3);
 
   return (
     <>
@@ -208,15 +209,15 @@ export default function Home() {
           <div className="work-grid">
             {preview.map((c) => (
               <Link key={c.slug} to={`/portafolio/${c.slug}`} className="case reveal" data-cat={c.cat}>
-                <div className="thumb" style={{ backgroundImage: `url(${c.img})` }}>
-                  <span className="pill">{T(c.metaKey)}</span>
+                <div className="thumb" style={c.img ? { backgroundImage: `url(${c.img})` } : undefined}>
+                  <span className="pill">{c.meta}</span>
                 </div>
                 <div className="body">
-                  <h3>{T(c.tKey)}</h3>
-                  <p>{T(c.dKey)}</p>
+                  <h3>{c.title}</h3>
+                  <p>{c.desc}</p>
                   <div className="res">
-                    <div><b>{c.val1}</b><span>{T(c.r1Key)}</span></div>
-                    <div><b>{c.val2}</b><span>{T(c.r2Key)}</span></div>
+                    <div><b>{c.m1v}</b><span>{c.m1l}</span></div>
+                    <div><b>{c.m2v}</b><span>{c.m2l}</span></div>
                   </div>
                 </div>
               </Link>

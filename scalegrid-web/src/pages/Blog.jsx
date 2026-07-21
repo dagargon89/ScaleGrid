@@ -28,10 +28,13 @@ export default function Blog() {
     if (!hasApi()) return;
     fetchArticles()
       .then((rows) => {
-        if (!alive || !Array.isArray(rows) || rows.length === 0) return;
+        // A successful response is authoritative — even an empty list replaces
+        // the seed, so admin unpublish/delete is reflected. Seed is only used
+        // when the API is unconfigured or the request fails.
+        if (!alive || !Array.isArray(rows)) return;
         setArticles(rows.map(normalizeArticle));
       })
-      .catch(() => { /* keep seed */ });
+      .catch(() => { /* keep seed on failure */ });
     return () => { alive = false; };
   }, []);
 

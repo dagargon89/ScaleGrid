@@ -21,6 +21,8 @@ class ArticleModel extends Model
     ];
 
     protected $validationRules = [
+        // `id` needs a rule because it's used as a placeholder in is_unique below.
+        'id'       => 'permit_empty|is_natural',
         'slug'     => 'required|alpha_dash|max_length[190]|is_unique[articles.slug,id,{id}]',
         'title_es' => 'required|max_length[220]',
         'read_min' => 'permit_empty|is_natural',

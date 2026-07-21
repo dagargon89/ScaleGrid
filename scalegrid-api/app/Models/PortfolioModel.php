@@ -32,6 +32,8 @@ class PortfolioModel extends Model
     ];
 
     protected $validationRules = [
+        // `id` needs a rule because it's used as a placeholder in is_unique below.
+        'id'       => 'permit_empty|is_natural',
         'slug'     => 'required|alpha_dash|max_length[190]|is_unique[portfolio_cases.slug,id,{id}]',
         'client'   => 'required|max_length[120]',
         'title_es' => 'required|max_length[220]',

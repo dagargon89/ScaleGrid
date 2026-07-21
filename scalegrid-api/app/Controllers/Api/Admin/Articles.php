@@ -48,7 +48,9 @@ class Articles extends BaseAdminController
         if (! $this->model->find((int) $id)) {
             return $this->failNotFound();
         }
-        if (! $this->model->update((int) $id, $this->payload())) {
+        // Include the id so the is_unique[...,id,{id}] rule ignores this row.
+        $data = $this->payload() + ['id' => (int) $id];
+        if (! $this->model->update((int) $id, $data)) {
             return $this->failValidationErrors($this->model->errors());
         }
 
