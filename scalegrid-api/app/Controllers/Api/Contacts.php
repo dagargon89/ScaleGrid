@@ -41,9 +41,45 @@ class Contacts extends ResourceController
             return $this->failValidationErrors($this->model->errors());
         }
 
+        $this->notify($payload);
+
         return $this->respondCreated([
             'status'  => 'ok',
             'message' => 'Solicitud recibida. Te contactaremos en menos de 24 h.',
         ]);
+    }
+
+    /**
+     * Envía un aviso por email del nuevo lead. Es best-effort: si el correo no
+     * está configurado o falla, se registra en el log pero NO rompe la respuesta.
+     */
+    private function notify(array $lead): void
+    {
+        $to = env('contact.notifyTo');
+        if (empty($to)) {
+            return;
+        }
+
+        try {
+            $email = service('email');
+            $email->setTo($to);
+            if (! empty($lead['email'])) {
+                $email->setReplyTo($lead['email'], $lead['name'] ?? '');
+            }
+            $email->setSubject('Nuevo lead — ' . ($lead['name'] ?: 'sin nombre'));
+            $email->setMessage(
+                "Nuevo mensaje desde el sitio:\n\n" .
+                'Nombre: ' . ($lead['name'] ?? '') . "\n" .
+                'Empresa: ' . ($lead['company'] ?? '-') . "\n" .
+                'Correo: ' . ($lead['email'] ?? '') . "\n" .
+                'Servicio: ' . ($lead['service'] ?? '-') . "\n" .
+                'Presupuesto: ' . ($lead['budget'] ?? '-') . "\n" .
+                'Idioma: ' . ($lead['lang'] ?? 'es') . "\n\n" .
+                "Mensaje:\n" . ($lead['message'] ?? '')
+            );
+            $email->send();
+        } catch (\Throwable $e) {
+            log_message('error', 'No se pudo enviar el aviso de lead: ' . $e->getMessage());
+        }
     }
 }

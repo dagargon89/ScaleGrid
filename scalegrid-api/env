@@ -24,7 +24,27 @@ database.default.DBPrefix =
 database.default.port = 3306
 
 #--------------------------------------------------------------------
-# SECURITY / CONTACT NOTIFICATIONS (opcional)
+# CONTACT NOTIFICATIONS (opcional)
 #--------------------------------------------------------------------
-# Correo al que llegan los avisos de nuevos leads (si configuras email)
+# Correo al que llegan los avisos de nuevos leads. Vacío = no envía correo.
 contact.notifyTo = 'hola@scalegrid.studio'
+
+#--------------------------------------------------------------------
+# EMAIL / SMTP (para el aviso de leads)
+#--------------------------------------------------------------------
+# email.fromEmail = 'no-reply@scalegrid.studio'
+# email.fromName = 'ScaleGrid Tech'
+# email.protocol = 'smtp'
+# email.SMTPHost = 'smtp.tu-proveedor.com'
+# email.SMTPUser = 'usuario'
+# email.SMTPPass = 'password'
+# email.SMTPPort = 587
+# email.SMTPCrypto = 'tls'
+
+#--------------------------------------------------------------------
+# ADMIN (usuario inicial del panel — AdminUserSeeder)
+#--------------------------------------------------------------------
+admin.email = 'admin@scalegrid.studio'
+admin.username = 'admin'
+# ⚠ Cambia esto en producción.
+admin.password = 'ChangeMe123!'
