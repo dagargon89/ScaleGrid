@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
+import { useSeo } from "../hooks/useSeo.js";
 import { PageHero } from "./Servicios.jsx";
 import { ARTICLES } from "../data/articles.js";
 import { normalizeArticle } from "../data/normalizeArticle.js";
@@ -19,6 +20,7 @@ export default function Blog() {
   const [articles, setArticles] = useState(ARTICLES);
   const [filter, setFilter] = useState("all");
   useReveal([lang, filter, articles]);
+  useSeo({ title: T("bl_title"), description: T("bl_lead") });
 
   // Try the API; fall back to seed content on any error / when unconfigured.
   useEffect(() => {

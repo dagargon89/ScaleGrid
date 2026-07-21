@@ -19,9 +19,12 @@ npm run dev               # http://localhost:5173
 
 ## Variables de entorno
 
-| Variable       | Descripción                                                        |
-| -------------- | ------------------------------------------------------------------ |
-| `VITE_API_URL` | URL base del backend CI4 (p. ej. `http://localhost:8080`). Vacío = modo demo con datos locales. |
+| Variable                | Descripción                                                        |
+| ----------------------- | ------------------------------------------------------------------ |
+| `VITE_API_URL`          | URL base del backend CI4 (p. ej. `http://localhost:8080`). Vacío = modo demo con datos locales. |
+| `VITE_WHATSAPP_NUMBER`  | Número de WhatsApp (con lada, sin `+`) para el botón flotante. Vacío = oculto. |
+| `VITE_AGENDA_URL`       | Link de Calendly/Cal.com para el embed en Contacto. Vacío = oculto. |
+| `VITE_GA_ID`            | ID de Google Analytics (GA4), p. ej. `G-XXXX`. Vacío = sin analytics. |
 
 ## Scripts
 
@@ -60,7 +63,22 @@ src/
 | `/contacto`          | Formulario funcional          |
 | `/aviso-privacidad`  | Aviso de Privacidad (LFPDPPP) |
 | `/terminos`          | Términos y Condiciones        |
+| `/admin/login`       | Acceso al panel               |
+| `/admin`             | Panel: dashboard, artículos, portafolio, leads |
 | `*`                  | 404                           |
+
+### Panel de administración
+
+En `/admin` (requiere `VITE_API_URL` y el backend con Shield). Login contra
+`/api/auth/login`; el token `Bearer` se guarda en `localStorage` y se envía en
+las llamadas a `/api/admin/*`. Desde el panel se gestionan artículos del blog,
+casos del portafolio y los leads del formulario.
+
+### Integraciones
+
+- **WhatsApp**: botón flotante (`VITE_WHATSAPP_NUMBER`).
+- **Agenda**: embed de Calendly/Cal.com en Contacto (`VITE_AGENDA_URL`).
+- **Analytics/SEO**: GA4 (`VITE_GA_ID`), meta/OG por página, `robots.txt` y `sitemap.xml` en `public/`.
 
 ## Despliegue
 

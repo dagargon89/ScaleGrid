@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
+import { useSeo } from "../hooks/useSeo.js";
 import { CASES } from "../data/cases.js";
 import logoImg from "../assets/images/logo.png";
 
@@ -18,6 +19,7 @@ export default function Home() {
   const ctaBtnRef = useRef(null);
 
   useReveal([lang]);
+  useSeo({});
 
   // Hero title reveal (words fly in) — re-runs on language change.
   useEffect(() => {

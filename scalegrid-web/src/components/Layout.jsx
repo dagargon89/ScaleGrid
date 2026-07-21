@@ -3,9 +3,12 @@ import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header.jsx";
 import MobileDrawer from "./MobileDrawer.jsx";
 import Footer from "./Footer.jsx";
+import WhatsAppButton from "./WhatsAppButton.jsx";
+import { initAnalytics, trackPageview } from "../lib/analytics.js";
 
 // Scroll to top on navigation, or to the hash target when one is present.
-function useScrollBehavior() {
+// Also fires a GA pageview per route change.
+function useNavigationEffects() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
@@ -17,11 +20,19 @@ function useScrollBehavior() {
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" in window ? "instant" : "auto" });
   }, [pathname, hash]);
+
+  useEffect(() => {
+    trackPageview(pathname);
+  }, [pathname]);
 }
 
 export default function Layout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  useScrollBehavior();
+  useNavigationEffects();
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   // Lock body scroll while the drawer is open.
   useEffect(() => {
@@ -37,6 +48,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

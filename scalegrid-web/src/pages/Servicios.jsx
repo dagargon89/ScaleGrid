@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
+import { useSeo } from "../hooks/useSeo.js";
 
 export default function Servicios() {
   const { T, lang } = useLang();
   useReveal([lang]);
+  useSeo({ title: T("sv_title"), description: T("sv_lead") });
 
   const services = [
     {

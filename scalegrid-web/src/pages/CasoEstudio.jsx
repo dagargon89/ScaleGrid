@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
+import { useSeo } from "../hooks/useSeo.js";
 import { CASES, getCaseBySlug } from "../data/cases.js";
 import { CtaBand } from "./Servicios.jsx";
 
@@ -10,6 +11,7 @@ export default function CasoEstudio() {
   useReveal([lang, slug]);
 
   const item = getCaseBySlug(slug);
+  useSeo({ title: item ? T(item.tKey) : T("work_title"), description: item ? T(item.dKey) : undefined });
 
   if (!item) {
     return (

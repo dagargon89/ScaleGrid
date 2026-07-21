@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
+import { useSeo } from "../hooks/useSeo.js";
 import { CASES } from "../data/cases.js";
 import { PageHero, CtaBand } from "./Servicios.jsx";
 
@@ -9,6 +10,7 @@ export default function Portafolio() {
   const { T, lang } = useLang();
   const [filter, setFilter] = useState("all");
   useReveal([lang, filter]);
+  useSeo({ title: T("work_title"), description: T("work_sub") });
 
   return (
     <>

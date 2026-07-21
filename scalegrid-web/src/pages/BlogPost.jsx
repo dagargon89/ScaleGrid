@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
+import { useSeo } from "../hooks/useSeo.js";
 import { ARTICLES, getArticleBySlug } from "../data/articles.js";
 import { normalizeArticle } from "../data/normalizeArticle.js";
 import { fetchArticle, hasApi } from "../lib/api.js";
@@ -19,6 +20,8 @@ export default function BlogPost() {
   const [article, setArticle] = useState(() => getArticleBySlug(slug) || null);
   const [loading, setLoading] = useState(!article && hasApi());
   useReveal([lang, slug, article]);
+  const seo = article ? (article[lang] || article.es) : null;
+  useSeo({ title: seo?.title || T("bl_title"), description: seo?.excerpt });
 
   useEffect(() => {
     let alive = true;

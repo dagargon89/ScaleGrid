@@ -187,6 +187,20 @@ export const ES = {
   nf_code:"error_404", nf_title:"Ruta no encontrada",
   nf_lead:"La página que buscas no existe o fue movida. Revisa la URL o vuelve al inicio.",
   nf_home:"← Volver al inicio",
+
+  // ── Integraciones ──
+  agenda_title:"Agenda una llamada", agenda_sub:"Elige el horario que mejor te funcione.",
+  wa_aria:"Escríbenos por WhatsApp",
+
+  // ── Admin ──
+  ad_login_t:"Panel · Acceso", ad_login_sub:"// area_privada",
+  ad_user:"Correo", ad_pass:"Contraseña", ad_login_btn:"iniciar_sesion()",
+  ad_login_err:"Credenciales incorrectas.", ad_logout:"salir",
+  ad_dash:"Dashboard", ad_nav_articles:"artículos", ad_nav_portfolio:"portafolio", ad_nav_leads:"leads",
+  ad_new:"Nuevo", ad_edit:"Editar", ad_delete:"Eliminar", ad_save:"Guardar", ad_cancel:"Cancelar",
+  ad_confirm_del:"¿Eliminar este registro?", ad_saved:"Guardado.", ad_empty:"Sin registros.",
+  ad_leads_title:"Leads recibidos", ad_articles_title:"Artículos", ad_portfolio_title:"Casos de portafolio",
+  ad_status:"Estado", ad_date:"Fecha", ad_actions:"Acciones", ad_published:"Publicado", ad_draft:"Borrador",
 };
 
 export const EN = {
@@ -357,6 +371,18 @@ export const EN = {
   nf_code:"error_404", nf_title:"Route not found",
   nf_lead:"The page you're looking for doesn't exist or was moved. Check the URL or go back home.",
   nf_home:"← Back home",
+
+  agenda_title:"Book a call", agenda_sub:"Pick the time that works best for you.",
+  wa_aria:"Chat with us on WhatsApp",
+
+  ad_login_t:"Panel · Sign in", ad_login_sub:"// private_area",
+  ad_user:"Email", ad_pass:"Password", ad_login_btn:"sign_in()",
+  ad_login_err:"Invalid credentials.", ad_logout:"log out",
+  ad_dash:"Dashboard", ad_nav_articles:"articles", ad_nav_portfolio:"portfolio", ad_nav_leads:"leads",
+  ad_new:"New", ad_edit:"Edit", ad_delete:"Delete", ad_save:"Save", ad_cancel:"Cancel",
+  ad_confirm_del:"Delete this record?", ad_saved:"Saved.", ad_empty:"No records.",
+  ad_leads_title:"Received leads", ad_articles_title:"Articles", ad_portfolio_title:"Portfolio cases",
+  ad_status:"Status", ad_date:"Date", ad_actions:"Actions", ad_published:"Published", ad_draft:"Draft",
 };
 
 export const DICTS = { es: ES, en: EN };

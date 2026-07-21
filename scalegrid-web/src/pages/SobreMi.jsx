@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
+import { useSeo } from "../hooks/useSeo.js";
 import { PageHero } from "./Servicios.jsx";
 import logoImg from "../assets/images/logo.png";
 
@@ -21,6 +22,7 @@ const TEAM = [
 export default function SobreMi() {
   const { T, lang } = useLang();
   useReveal([lang]);
+  useSeo({ title: T("ab_title"), description: T("ab_lead") });
 
   return (
     <>

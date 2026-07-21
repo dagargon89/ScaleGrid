@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useLang } from "../context/LanguageContext.jsx";
 import { useReveal } from "../hooks/useReveal.js";
 import { PageHero } from "./Servicios.jsx";
+import Agenda from "../components/Agenda.jsx";
+import { useSeo } from "../hooks/useSeo.js";
 import { sendContact, hasApi } from "../lib/api.js";
 
 const initial = { name: "", company: "", email: "", service: "", budget: "", message: "" };
@@ -12,6 +14,7 @@ export default function Contacto() {
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState("idle"); // idle | sending | ok | error
   useReveal([lang]);
+  useSeo({ title: T("contact_title"), description: T("contact_lead") });
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -86,6 +89,8 @@ export default function Contacto() {
           </div>
         </div>
       </section>
+
+      <Agenda />
     </>
   );
 }
