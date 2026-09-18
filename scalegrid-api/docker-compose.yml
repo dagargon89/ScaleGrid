@@ -1,0 +1,32 @@
+# MySQL para DESARROLLO local del API de ScaleGrid Tech.
+# No usar en producción: las credenciales son fijas y públicas a propósito.
+#
+#   docker compose up -d        levanta la base
+#   docker compose down         la detiene (los datos persisten en el volumen)
+#   docker compose down -v      la detiene y BORRA los datos
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: scalegrid-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: scalegrid
+      MYSQL_USER: scalegrid
+      MYSQL_PASSWORD: scalegrid
+    ports:
+      - "3306:3306"
+    volumes:
+      - scalegrid-mysql-data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  scalegrid-mysql-data:

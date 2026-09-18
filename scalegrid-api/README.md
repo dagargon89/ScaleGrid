@@ -8,7 +8,30 @@ contacto (leads), el blog y el portafolio. Construido con **CodeIgniter 4.7** y
 
 - PHP 8.1+
 - Composer
-- MySQL 5.7+ / 8.x
+- MySQL 5.7+ / 8.x — o Docker, para levantarlo con el compose incluido
+
+## Base de datos en desarrollo (Docker)
+
+Si no tienes MySQL instalado, `docker-compose.yml` levanta uno listo para usar:
+
+```bash
+docker compose up -d --wait     # MySQL 8.4 en localhost:3306
+docker compose down             # detener (los datos persisten)
+docker compose down -v          # detener y borrar los datos
+```
+
+Crea la base `scalegrid` con el usuario `scalegrid` / `scalegrid`. Los valores
+correspondientes en `.env`:
+
+```
+database.default.hostname = 127.0.0.1
+database.default.database = scalegrid
+database.default.username = scalegrid
+database.default.password = scalegrid
+```
+
+> Credenciales de desarrollo, deliberadamente triviales. **No uses este compose
+> en producción.**
 
 ## Puesta en marcha
 
