@@ -140,26 +140,7 @@ function animateHero() {
   });
 }
 
-// Botón magnético del hero.
-function initMagnetic() {
-  const g = window.gsap;
-  const btn = document.getElementById("heroCta");
-  const hero = document.getElementById("hero");
-  if (!g || !window.matchMedia("(hover: hover)").matches) return;
-  const xTo = g.quickTo(btn, "x", { duration: 0.6, ease: "power3" });
-  const yTo = g.quickTo(btn, "y", { duration: 0.6, ease: "power3" });
-  hero.addEventListener("mousemove", (e) => {
-    const rect = btn.getBoundingClientRect();
-    const cx = rect.left - (g.getProperty(btn, "x") || 0) + rect.width / 2;
-    const cy = rect.top - (g.getProperty(btn, "y") || 0) + rect.height / 2;
-    xTo(e.clientX - cx);
-    yTo(e.clientY - cy);
-  });
-  hero.addEventListener("mouseleave", () => { xTo(0); yTo(0); });
-}
-
 // ── Init ─────────────────────────────────────────────────────────────────────
 document.getElementById("year").textContent = new Date().getFullYear();
 initReveal();
 animateHero();
-initMagnetic();
