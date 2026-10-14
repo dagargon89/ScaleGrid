@@ -1,46 +1,42 @@
 # ScaleGrid Tech
 
 Sitio web del estudio **ScaleGrid Tech** — desarrollo web corporativo y MVPs.
-De landing de una sola página a **sitio completo multipágina** con backend propio.
 
 ## Estructura del repositorio
 
 ```
 ScaleGrid/
-├── scalegrid-web/   Frontend — React 19 + Vite + React Router
-├── scalegrid-api/   Backend  — CodeIgniter 4 + MySQL (API REST)
-└── Demo/            Prototipo HTML original (referencia de diseño)
+├── landing/      Landing estática (HTML + CSS + JS), sin backend  ← versión activa
+├── _respaldo/
+│   ├── scalegrid-web/   Frontend original — React 19 + Vite + React Router
+│   └── scalegrid-api/   Backend original  — CodeIgniter 4 + MySQL (API REST)
+└── Demo/         Prototipo HTML original (referencia de diseño)
 ```
 
-## Arquitectura
+## Landing (`landing/`)
 
-- **Frontend** (`scalegrid-web`): SPA multipágina. Home, Servicios, Portafolio +
-  casos de estudio, Sobre mí, Blog + artículos, Contacto y páginas legales.
-  Bilingüe ES/EN. Consume la API con fallback a datos locales.
-- **Backend** (`scalegrid-api`): API REST para leads del formulario, blog y
-  portafolio. MySQL como base de datos.
+Una sola página con la información principal del sitio: hero, servicios,
+stack, proceso, cifras, portafolio (con filtro corporativo / MVP), modelos de
+trabajo, sobre mí, testimonios, FAQ y contacto. Bilingüe ES/EN.
 
-```
-[ Navegador ] ──> React (scalegrid-web) ──HTTP/JSON──> CI4 (scalegrid-api) ──> MySQL
-```
+Usa los mismos estilos, tipografías, imágenes y textos del frontend React
+(`css/styles.css` es una copia de `src/index.css`; `js/i18n.js` de `src/i18n.js`).
 
-## Puesta en marcha rápida
+- **Sin backend:** el formulario de contacto abre el cliente de correo del
+  visitante (`mailto:`) con el mensaje ya armado.
+- **Opcionales** (en `js/main.js`): `WHATSAPP_NUMBER` muestra el botón flotante
+  y `AGENDA_URL` (Calendly / Cal.com) muestra la sección de agenda.
+- **Animaciones:** GSAP se carga desde CDN; si no carga, el sitio se muestra
+  igual sin las animaciones del hero.
+
+### Ver en local
 
 ```bash
-# Backend
-cd scalegrid-api && composer install && bash scripts/setup.sh
-#   edita .env, luego:
-php spark migrate && php spark db:seed DatabaseSeeder && php spark serve   # :8080
-
-# Frontend (en otra terminal)
-cd scalegrid-web && npm install
-cp .env.example .env    # VITE_API_URL=http://localhost:8080
-npm run dev             # :5173
+python -m http.server 5500 --directory landing
 ```
 
-Cada subproyecto tiene su propio README con detalle:
-[`scalegrid-web/README.md`](scalegrid-web/README.md) ·
-[`scalegrid-api/README.md`](scalegrid-api/README.md).
+Abre http://localhost:5500. Para publicar, sube el contenido de `landing/` a
+cualquier hosting estático (Netlify, Vercel, GitHub Pages, Apache, etc.).
 
 ## Identidad visual
 
