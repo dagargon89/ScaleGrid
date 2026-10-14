@@ -15,12 +15,14 @@ ScaleGrid/
 
 ## Landing (`landing/`)
 
-Una sola página con la información principal del sitio: hero, servicios,
-stack, proceso, cifras, portafolio (con filtro corporativo / MVP), modelos de
-trabajo, sobre mí, testimonios, FAQ y contacto. Bilingüe ES/EN.
+Una sola página, solo en español, enfocada en desarrollo de sitios web:
+hero, banda de servicios, servicios (sitios corporativos, landing pages,
+tiendas en línea, negocios locales, portafolios, micrositios, blogs, hosting y
+mantenimiento), proceso, compromisos, planes (a cotizar), sobre mí, FAQ y
+contacto. Los textos están directamente en `index.html`.
 
-Usa los mismos estilos, tipografías, imágenes y textos del frontend React
-(`css/styles.css` es una copia de `src/index.css`; `js/i18n.js` de `src/i18n.js`).
+Usa los mismos estilos, tipografías y logo del frontend React
+(`css/styles.css` es una copia de `src/index.css`).
 
 - **Sin backend:** el formulario de contacto abre el cliente de correo del
   visitante (`mailto:`) con el mensaje ya armado.

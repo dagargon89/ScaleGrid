@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScaleGrid Tech — Estudio de Desarrollo Web Corporativo &amp; MVPs</title>
-  <meta name="description" content="ScaleGrid Tech — Estudio de desarrollo web premium. Sitios corporativos e institucionales y MVPs listos para escalar. Infraestructura digital sin fricciones." />
-  <meta property="og:title" content="ScaleGrid Tech — Estudio de Desarrollo Web Corporativo &amp; MVPs" />
-  <meta property="og:description" content="Sitios corporativos e institucionales y MVPs listos para escalar." />
+  <title>ScaleGrid Tech — Desarrollo de Sitios Web, Landing Pages y Tiendas en Línea</title>
+  <meta name="description" content="ScaleGrid Tech — Estudio de desarrollo web. Landing pages, sitios corporativos, tiendas en línea y sitios para negocios, con hosting y mantenimiento incluidos." />
+  <meta property="og:title" content="ScaleGrid Tech — Desarrollo de Sitios Web" />
+  <meta property="og:description" content="Landing pages, sitios corporativos y tiendas en línea rápidos, seguros y optimizados para Google." />
   <meta property="og:image" content="logo.png" />
+  <meta property="og:locale" content="es_MX" />
   <meta name="theme-color" content="#12181F" />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -22,17 +23,13 @@
         <b>Scale<i>Grid</i> Tech</b>
       </a>
       <nav class="navlinks">
-        <a href="#servicios" data-i18n="nav_svc">servicios</a>
-        <a href="#portafolio" data-i18n="nav_work">portafolio</a>
-        <a href="#sobre-mi" data-i18n="nav_about">sobre_mi</a>
-        <a href="#faq" data-i18n="nav_faq">faq</a>
+        <a href="#servicios">servicios</a>
+        <a href="#planes">planes</a>
+        <a href="#sobre-mi">sobre_mi</a>
+        <a href="#faq">faq</a>
       </nav>
       <div class="nav-right">
-        <div class="lang" role="group" aria-label="Language">
-          <button data-lang="es">ES</button>
-          <button data-lang="en">EN</button>
-        </div>
-        <a href="#contacto" class="btn btn-primary" data-i18n="nav_cta">init_consultoria()</a>
+        <a href="#contacto" class="btn btn-primary">init_consultoria()</a>
         <button class="menu-toggle" id="menuOpen" aria-label="Menú">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
         </button>
@@ -49,17 +46,13 @@
       </a>
       <button class="dclose" data-close aria-label="Cerrar">✕</button>
     </div>
-    <a href="#top" data-close><span>01</span><span data-i18n="nav_home">inicio</span></a>
-    <a href="#servicios" data-close><span>02</span><span data-i18n="nav_svc">servicios</span></a>
-    <a href="#portafolio" data-close><span>03</span><span data-i18n="nav_work">portafolio</span></a>
-    <a href="#sobre-mi" data-close><span>04</span><span data-i18n="nav_about">sobre_mi</span></a>
-    <a href="#faq" data-close><span>05</span><span data-i18n="nav_faq">faq</span></a>
-    <a href="#contacto" data-close><span>06</span><span data-i18n="nav_contact">contacto</span></a>
-    <div class="lang dlang" role="group" aria-label="Language" style="margin-top:24px;align-self:flex-start">
-      <button data-lang="es">ES</button>
-      <button data-lang="en">EN</button>
-    </div>
-    <a href="#contacto" class="btn btn-primary dbtn" data-close data-i18n="nav_cta">init_consultoria()</a>
+    <a href="#top" data-close><span>01</span><span>inicio</span></a>
+    <a href="#servicios" data-close><span>02</span><span>servicios</span></a>
+    <a href="#proceso" data-close><span>03</span><span>proceso</span></a>
+    <a href="#planes" data-close><span>04</span><span>planes</span></a>
+    <a href="#sobre-mi" data-close><span>05</span><span>sobre_mi</span></a>
+    <a href="#contacto" data-close><span>06</span><span>contacto</span></a>
+    <a href="#contacto" class="btn btn-primary dbtn" data-close>init_consultoria()</a>
   </div>
 
   <main>
@@ -69,215 +62,165 @@
       <div class="glow"></div>
       <div class="wrap hero-inner">
         <div class="hero-left">
-          <span class="tagline" data-i18n="hero_tag"></span>
-          <h1 id="heroTitle" style="opacity:0"><span data-i18n="hero_title_pre"></span><span class="hl" data-i18n="hero_hl"></span></h1>
-          <p class="lead" id="heroLead" data-i18n="hero_lead"></p>
+          <span class="tagline">// estudio_desarrollo_web · agile-studio</span>
+          <h1 id="heroTitle" style="opacity:0">Infraestructura digital que <span class="hl">escala sin fricciones.</span></h1>
+          <p class="lead" id="heroLead">Diseñamos y desarrollamos landing pages, sitios corporativos y tiendas en línea: rápidos, seguros y optimizados para aparecer en Google.</p>
           <div class="hero-cta">
-            <a id="heroCta" href="#contacto" class="btn btn-primary" data-i18n="hero_cta1"></a>
-            <a href="#portafolio" class="btn btn-ghost" data-i18n="hero_cta2"></a>
+            <a id="heroCta" href="#contacto" class="btn btn-primary">Agenda consultoría →</a>
+            <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
           </div>
         </div>
         <div class="hero-right">
           <div class="hero-visual">
             <div class="ring r1"></div>
             <div class="ring r2"></div>
-            <span class="chip a">CI/CD ✓ deploy</span>
-            <span class="chip b">99.9% uptime</span>
-            <span class="chip c">API · scale</span>
+            <span class="chip a">SEO ✓ google</span>
+            <span class="chip b">100% responsive</span>
+            <span class="chip c">SSL · seguro</span>
             <img src="assets/images/logo.png" alt="ScaleGrid Tech Dragon" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TRUST MARQUEE -->
+    <!-- BANDA MÓVIL -->
     <div class="trust">
       <div class="row" id="marq">
-        <span>NORTHWIND</span><span>VERTEX LABS</span><span>ATLAS FINTECH</span>
-        <span>QUANTUM HEALTH</span><span>MERIDIAN</span><span>AXIOM</span><span>NOVADATA</span>
-        <span>NORTHWIND</span><span>VERTEX LABS</span><span>ATLAS FINTECH</span>
-        <span>QUANTUM HEALTH</span><span>MERIDIAN</span><span>AXIOM</span><span>NOVADATA</span>
+        <span>LANDING PAGES</span><span>SITIOS CORPORATIVOS</span><span>TIENDAS EN LÍNEA</span><span>NEGOCIOS LOCALES</span>
+        <span>PORTAFOLIOS</span><span>MICROSITIOS Y EVENTOS</span><span>BLOGS</span><span>HOSTING</span><span>MANTENIMIENTO</span>
+        <span>LANDING PAGES</span><span>SITIOS CORPORATIVOS</span><span>TIENDAS EN LÍNEA</span><span>NEGOCIOS LOCALES</span>
+        <span>PORTAFOLIOS</span><span>MICROSITIOS Y EVENTOS</span><span>BLOGS</span><span>HOSTING</span><span>MANTENIMIENTO</span>
       </div>
     </div>
 
-    <!-- SERVICES -->
+    <!-- SERVICIOS -->
     <section class="sec" id="servicios">
       <div class="wrap sec-inner">
         <div class="sechead reveal">
           <span class="idx">[ 01 ]</span>
-          <h2 data-i18n="svc_title"></h2>
-          <span class="sub" data-i18n="svc_sub"></span>
+          <h2>Servicios</h2>
+          <span class="sub">Diseñamos, desarrollamos y mantenemos sitios web listos para crecer contigo.</span>
         </div>
         <div class="svc-grid">
           <div class="svc primary reveal">
-            <div class="top"><span class="num">SVC_01</span><span class="tag" data-i18n="svc1_tag"></span></div>
-            <h3 data-i18n="svc1_title"></h3>
-            <p data-i18n="svc1_desc"></p>
-            <ul><li data-i18n="svc1_a"></li><li data-i18n="svc1_b"></li><li data-i18n="svc1_c"></li><li data-i18n="svc1_d"></li></ul>
+            <div class="top"><span class="num">SVC_01</span><span class="tag">Foco 100%</span></div>
+            <h3>Sitios Web Corporativos e Institucionales</h3>
+            <p>Sitios a la medida para empresas e instituciones que necesitan una presencia digital profesional, segura y fácil de actualizar.</p>
+            <ul><li>Diseño 100% personalizado</li><li>Panel para editar tu contenido</li><li>Optimizado para aparecer en Google</li><li>Adaptado a celulares, tablets y computadoras</li></ul>
           </div>
           <div class="svc secondary reveal">
-            <div class="top"><span class="num">SVC_02</span><span class="tag" data-i18n="svc2_tag"></span></div>
-            <h3 data-i18n="svc2_title"></h3>
-            <p data-i18n="svc2_desc"></p>
-            <ul><li data-i18n="svc2_a"></li><li data-i18n="svc2_b"></li><li data-i18n="svc2_c"></li><li data-i18n="svc2_d"></li></ul>
+            <div class="top"><span class="num">SVC_02</span><span class="tag">Alta conversión</span></div>
+            <h3>Landing Pages</h3>
+            <p>Páginas enfocadas en un solo objetivo: captar clientes, lanzar un producto o impulsar una campaña, listas en poco tiempo.</p>
+            <ul><li>Diseño orientado a conseguir contactos</li><li>Formulario de contacto y botón de WhatsApp</li><li>Carga rápida en cualquier dispositivo</li><li>Publicada en tu propio dominio</li></ul>
           </div>
         </div>
         <div class="caps">
-          <div class="cap reveal"><span class="k">cap_01</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><h4 data-i18n="cap1_t"></h4><p data-i18n="cap1_d"></p></div>
-          <div class="cap reveal"><span class="k">cap_02</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h4 data-i18n="cap2_t"></h4><p data-i18n="cap2_d"></p></div>
-          <div class="cap reveal"><span class="k">cap_03</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h4 data-i18n="cap3_t"></h4><p data-i18n="cap3_d"></p></div>
-          <div class="cap reveal"><span class="k">cap_04</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4 data-i18n="cap4_t"></h4><p data-i18n="cap4_d"></p></div>
-          <div class="cap reveal"><span class="k">cap_05</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><h4 data-i18n="cap5_t"></h4><p data-i18n="cap5_d"></p></div>
-          <div class="cap reveal"><span class="k">cap_06</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.2-8.5"/><path d="M21 3v6h-6"/></svg></div><h4 data-i18n="cap6_t"></h4><p data-i18n="cap6_d"></p></div>
+          <div class="cap reveal"><span class="k">sitio_01</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div><h4>Tiendas en línea</h4><p>Catálogo, carrito y pagos en línea para que vendas tus productos las 24 horas.</p></div>
+          <div class="cap reveal"><span class="k">sitio_02</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Negocios locales</h4><p>Sitios para restaurantes, clínicas y despachos con servicios, horarios, ubicación y contacto directo.</p></div>
+          <div class="cap reveal"><span class="k">sitio_03</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h4>Portafolios y sitios personales</h4><p>Tu trabajo y tu marca personal presentados de forma profesional, ideal para profesionistas y creativos.</p></div>
+          <div class="cap reveal"><span class="k">sitio_04</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h4>Micrositios y eventos</h4><p>Páginas para congresos, cursos y webinars con registro, agenda y cuenta regresiva.</p></div>
+          <div class="cap reveal"><span class="k">sitio_05</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></div><h4>Blogs y sitios de contenido</h4><p>Publica artículos de forma sencilla y atrae visitas desde Google con contenido de valor.</p></div>
+          <div class="cap reveal"><span class="k">cont_01</span><div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8"/><rect x="2" y="14" width="20" height="8"/><path d="M6 6h.01M6 18h.01"/></svg></div><h4>Hosting y mantenimiento</h4><p>Nos encargamos del servidor, dominio, certificado SSL, respaldos y actualizaciones de tu sitio.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- STACK -->
-    <section class="sec" id="stack">
-      <div class="wrap sec-inner">
-        <div class="sechead reveal">
-          <span class="idx">[ 02 ]</span>
-          <h2 data-i18n="stack_title"></h2>
-          <span class="sub" data-i18n="stack_sub"></span>
-        </div>
-        <div class="stack-grid">
-          <div class="stk reveal"><span class="lbl" data-i18n="stk1"></span><ul><li>React / Next.js<span>SSR</span></li><li>TypeScript<span>type-safe</span></li><li>Astro<span>static</span></li><li>Tailwind<span>UI</span></li></ul></div>
-          <div class="stk reveal"><span class="lbl" data-i18n="stk2"></span><ul><li>CodeIgniter 4<span>PHP</span></li><li>Node.js<span>API</span></li><li>Python<span>data</span></li><li>MySQL<span>SQL</span></li></ul></div>
-          <div class="stk reveal"><span class="lbl" data-i18n="stk3"></span><ul><li>AWS / GCP<span>cloud</span></li><li>Docker<span>containers</span></li><li>Kubernetes<span>orchestr.</span></li><li>Cloudflare<span>edge</span></li></ul></div>
-          <div class="stk reveal"><span class="lbl" data-i18n="stk4"></span><ul><li>GitHub Actions<span>ci/cd</span></li><li>Terraform<span>iac</span></li><li>Grafana<span>monitor</span></li><li>Redis<span>cache</span></li></ul></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
+    <!-- PROCESO -->
     <section class="sec" id="proceso">
       <div class="wrap sec-inner">
         <div class="sechead reveal">
-          <span class="idx">[ 03 ]</span>
-          <h2 data-i18n="proc_title"></h2>
-          <span class="sub" data-i18n="proc_sub"></span>
+          <span class="idx">[ 02 ]</span>
+          <h2>Proceso · Pipeline</h2>
+          <span class="sub">De la idea a tu sitio publicado, paso a paso.</span>
         </div>
         <div class="pipe">
-          <div class="pnode reveal"><div class="step">01_DISCOVERY</div><div class="bar"><i></i></div><h3 data-i18n="p1_t"></h3><p data-i18n="p1_d"></p><span class="dur" data-i18n="p1_w"></span></div>
-          <div class="pnode reveal"><div class="step">02_DESIGN</div><div class="bar"><i></i></div><h3 data-i18n="p2_t"></h3><p data-i18n="p2_d"></p><span class="dur" data-i18n="p2_w"></span></div>
-          <div class="pnode reveal"><div class="step">03_BUILD</div><div class="bar"><i></i></div><h3 data-i18n="p3_t"></h3><p data-i18n="p3_d"></p><span class="dur" data-i18n="p3_w"></span></div>
-          <div class="pnode reveal"><div class="step">04_DEPLOY</div><div class="bar"><i></i></div><h3 data-i18n="p4_t"></h3><p data-i18n="p4_d"></p><span class="dur" data-i18n="p4_w"></span></div>
+          <div class="pnode reveal"><div class="step">01_DISCOVERY</div><div class="bar"><i></i></div><h3>Descubrimiento</h3><p>Entendemos tu negocio y tus objetivos, y definimos las secciones y el contenido de tu sitio.</p><span class="dur">inicio</span></div>
+          <div class="pnode reveal"><div class="step">02_DESIGN</div><div class="bar"><i></i></div><h3>Diseño</h3><p>Diseñamos la imagen y la experiencia de tu sitio y la revisamos contigo antes de programar.</p><span class="dur">revisión contigo</span></div>
+          <div class="pnode reveal"><div class="step">03_BUILD</div><div class="bar"><i></i></div><h3>Desarrollo</h3><p>Programamos tu sitio por etapas y te mostramos avances para que los revises y opines.</p><span class="dur">avances por etapa</span></div>
+          <div class="pnode reveal"><div class="step">04_DEPLOY</div><div class="bar"><i></i></div><h3>Publicación &amp; continuidad</h3><p>Publicamos tu sitio en tu dominio y lo mantenemos seguro, respaldado y actualizado.</p><span class="dur">continuo</span></div>
         </div>
       </div>
     </section>
 
-    <!-- STATS BAND -->
+    <!-- BANDA DE COMPROMISOS -->
     <div class="stats">
       <div class="wrap"><div class="stats-grid">
-        <div class="stat reveal"><div class="n" data-count="80" data-suffix="+">0</div><div class="l" data-i18n="impact1"></div></div>
-        <div class="stat reveal"><div class="n" data-count="99.9" data-suffix="%">0</div><div class="l" data-i18n="impact2"></div></div>
-        <div class="stat reveal"><div class="n" data-count="214" data-suffix="%">0</div><div class="l" data-i18n="impact3"></div></div>
-        <div class="stat reveal"><div class="n" data-count="12" data-suffix="+">0</div><div class="l" data-i18n="impact4"></div></div>
+        <div class="stat reveal"><div class="n" data-count="24" data-suffix=" h">0</div><div class="l">para responder tu solicitud</div></div>
+        <div class="stat reveal"><div class="n" data-count="100" data-suffix="%">0</div><div class="l">adaptado a celulares</div></div>
+        <div class="stat reveal"><div class="n" data-count="100" data-suffix="%">0</div><div class="l">código y accesos tuyos</div></div>
+        <div class="stat reveal"><div class="n" data-count="4" data-suffix="">0</div><div class="l">etapas claras de principio a fin</div></div>
       </div></div>
     </div>
 
-    <!-- PORTFOLIO -->
-    <section class="sec" id="portafolio">
+    <!-- PLANES -->
+    <section class="sec" id="planes">
       <div class="wrap sec-inner">
         <div class="sechead reveal">
-          <span class="idx">[ 04 ]</span>
-          <h2 data-i18n="work_title"></h2>
-          <span class="sub" data-i18n="work_sub"></span>
-        </div>
-        <div class="filterbar reveal">
-          <button class="on" data-filter="all" data-i18n="filt_all"></button>
-          <button data-filter="corp" data-i18n="filt_corp"></button>
-          <button data-filter="mvp" data-i18n="filt_mvp"></button>
-        </div>
-        <div class="work-grid" id="workGrid"></div>
-      </div>
-    </section>
-
-    <!-- ENGAGEMENT MODELS -->
-    <section class="sec" id="modelos">
-      <div class="wrap sec-inner">
-        <div class="sechead reveal">
-          <span class="idx">[ 05 ]</span>
-          <h2 data-i18n="models_title"></h2>
-          <span class="sub" data-i18n="models_sub"></span>
+          <span class="idx">[ 03 ]</span>
+          <h2>Planes</h2>
+          <span class="sub">Cotización a la medida según el alcance de tu proyecto.</span>
         </div>
         <div class="model-grid">
           <div class="model feat reveal">
-            <span class="badge" data-i18n="m1_badge"></span>
-            <h3 data-i18n="m1_t"></h3>
-            <div class="price"><span data-i18n="m1_from"></span> <b>$8k</b> USD</div>
-            <p class="desc" data-i18n="m1_d"></p>
-            <ul><li data-i18n="m1_a"></li><li data-i18n="m1_b"></li><li data-i18n="m1_c"></li><li data-i18n="m1_d2"></li></ul>
-            <a href="#contacto" class="btn btn-primary mbtn" data-service="f_opt1" data-i18n="m_cta"></a>
+            <span class="badge">Servicio principal</span>
+            <h3>Sitio Corporativo</h3>
+            <div class="price"><span>inversión</span> <b>A cotizar</b></div>
+            <p class="desc">Proyecto llave en mano para empresas e instituciones que necesitan un sitio completo.</p>
+            <ul><li>Diseño y programación 100% personalizados</li><li>Panel para que edites tu contenido</li><li>Optimizado para Google y para celulares</li><li>Acompañamiento y soporte después del lanzamiento</li></ul>
+            <a href="#contacto" class="btn btn-primary mbtn" data-service="Sitio corporativo">Cotizar proyecto</a>
           </div>
           <div class="model reveal">
-            <span class="badge" data-i18n="m2_badge"></span>
-            <h3 data-i18n="m2_t"></h3>
-            <div class="price"><span data-i18n="m2_from"></span> <b>$5k</b> USD</div>
-            <p class="desc" data-i18n="m2_d"></p>
-            <ul><li data-i18n="m2_a"></li><li data-i18n="m2_b"></li><li data-i18n="m2_c"></li><li data-i18n="m2_d2"></li></ul>
-            <a href="#contacto" class="btn btn-ghost mbtn" data-service="f_opt2" data-i18n="m_cta2"></a>
+            <span class="badge">Arranque rápido</span>
+            <h3>Landing Page</h3>
+            <div class="price"><span>inversión</span> <b>A cotizar</b></div>
+            <p class="desc">Una página enfocada en convertir visitas en clientes, lista en poco tiempo.</p>
+            <ul><li>Diseño enfocado en tu objetivo</li><li>Formulario de contacto y botón de WhatsApp</li><li>Optimizada para cargar rápido</li><li>Publicada en tu propio dominio</li></ul>
+            <a href="#contacto" class="btn btn-ghost mbtn" data-service="Landing page">Cotizar landing</a>
           </div>
           <div class="model reveal">
-            <span class="badge" data-i18n="m3_badge"></span>
-            <h3 data-i18n="m3_t"></h3>
-            <div class="price"><span data-i18n="m3_from"></span> <b>$2k</b> <span data-i18n="per_month">USD/mes</span></div>
-            <p class="desc" data-i18n="m3_d"></p>
-            <ul><li data-i18n="m3_a"></li><li data-i18n="m3_b"></li><li data-i18n="m3_c"></li><li data-i18n="m3_d2"></li></ul>
-            <a href="#contacto" class="btn btn-ghost mbtn" data-service="f_opt3" data-i18n="m_cta3"></a>
+            <span class="badge">Continuidad</span>
+            <h3>Hosting &amp; Mantenimiento</h3>
+            <div class="price"><span>plan</span> <b>Mensual</b></div>
+            <p class="desc">Tu sitio siempre en línea, seguro y actualizado, sin que tengas que preocuparte.</p>
+            <ul><li>Hosting administrado, dominio y certificado SSL</li><li>Actualizaciones y respaldos periódicos</li><li>Monitoreo para que tu sitio no se caiga</li><li>Horas de soporte para cambios y mejoras</li></ul>
+            <a href="#contacto" class="btn btn-ghost mbtn" data-service="Hosting y mantenimiento">Agendar llamada</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- SOBRE MÍ -->
     <section class="sec" id="sobre-mi">
       <div class="wrap sec-inner">
         <div class="sechead reveal">
-          <span class="idx">[ 06 ]</span>
-          <h2 data-i18n="ab_title"></h2>
-          <span class="sub" data-i18n="ab_lead"></span>
+          <span class="idx">[ 04 ]</span>
+          <h2>Ingeniería, no plantillas.</h2>
+          <span class="sub">Soy quien diseña, programa y publica. ScaleGrid Tech nació de una idea simple: las empresas merecen sitios web hechos con criterio de ingeniería, no plantillas genéricas.</span>
         </div>
         <div class="about-story">
           <div class="reveal">
-            <span class="idx mono">// <span data-i18n="ab_story_t"></span></span>
-            <p class="case-p" data-i18n="ab_story_p1"></p>
-            <p class="case-p" data-i18n="ab_story_p2"></p>
-            <p class="case-p" data-i18n="ab_story_p3"></p>
+            <span class="idx mono">// La historia</span>
+            <p class="case-p">Empecé programando por encargo y descubrí un patrón: muchos negocios pagaban por sitios bonitos que no escalaban, no cargaban rápido y nadie podía mantener. La forma no estaba al servicio de la función.</p>
+            <p class="case-p">ScaleGrid Tech es la respuesta a eso: un estudio donde la estructura, el rendimiento y la seguridad se deciden desde el primer día, y donde cada proyecto lo lleva la persona que lo construye. Sin intermediarios, sin cajas negras.</p>
+            <p class="case-p">Hoy construyo landing pages, sitios corporativos y tiendas en línea para empresas y negocios que quieren un aliado técnico, no un proveedor más.</p>
           </div>
           <div class="about-mv reveal">
             <div class="mv-card">
-              <span class="lbl mono" data-i18n="ab_mission_t"></span>
-              <p data-i18n="ab_mission_d"></p>
+              <span class="lbl mono">Misión</span>
+              <p>Darle a cada cliente un sitio web que crezca con su negocio, con dominio técnico absoluto y cero fricciones.</p>
             </div>
             <div class="mv-card">
-              <span class="lbl mono" data-i18n="ab_vision_t"></span>
-              <p data-i18n="ab_vision_d"></p>
+              <span class="lbl mono">Visión</span>
+              <p>Ser el estudio de referencia en desarrollo web para empresas y negocios de habla hispana.</p>
             </div>
           </div>
         </div>
         <div class="caps" style="margin-top:26px">
-          <div class="cap reveal"><span class="k">val_01</span><h4 data-i18n="ab_v1_t"></h4><p data-i18n="ab_v1_d"></p></div>
-          <div class="cap reveal"><span class="k">val_02</span><h4 data-i18n="ab_v2_t"></h4><p data-i18n="ab_v2_d"></p></div>
-          <div class="cap reveal"><span class="k">val_03</span><h4 data-i18n="ab_v3_t"></h4><p data-i18n="ab_v3_d"></p></div>
-          <div class="cap reveal"><span class="k">val_04</span><h4 data-i18n="ab_v4_t"></h4><p data-i18n="ab_v4_d"></p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="sec">
-      <div class="wrap sec-inner">
-        <div class="sechead reveal">
-          <span class="idx">[ 07 ]</span>
-          <h2 data-i18n="tst_title"></h2>
-          <span class="sub" data-i18n="tst_sub"></span>
-        </div>
-        <div class="tst-grid">
-          <div class="tst reveal"><p class="q" data-i18n="tst1_q"></p><div class="who"><div class="av">CM</div><div><b>Carla Méndez</b><span data-i18n="tst1_w"></span></div></div></div>
-          <div class="tst reveal"><p class="q" data-i18n="tst2_q"></p><div class="who"><div class="av">JR</div><div><b>Javier Ruiz</b><span data-i18n="tst2_w"></span></div></div></div>
-          <div class="tst reveal"><p class="q" data-i18n="tst3_q"></p><div class="who"><div class="av">LT</div><div><b>Laura Torres</b><span data-i18n="tst3_w"></span></div></div></div>
+          <div class="cap reveal"><span class="k">val_01</span><h4>Transparencia</h4><p>Tú eres dueño del código, los accesos y la documentación. Sin ataduras.</p></div>
+          <div class="cap reveal"><span class="k">val_02</span><h4>Ingeniería real</h4><p>Decisiones técnicas justificadas, no modas. Sitios que duran.</p></div>
+          <div class="cap reveal"><span class="k">val_03</span><h4>Velocidad con criterio</h4><p>Entregamos rápido sin sacrificar bases sólidas.</p></div>
+          <div class="cap reveal"><span class="k">val_04</span><h4>Relación de largo plazo</h4><p>Aliado estratégico que entiende tu negocio, no un ticket más.</p></div>
         </div>
       </div>
     </section>
@@ -286,16 +229,16 @@
     <section class="sec" id="faq">
       <div class="wrap sec-inner">
         <div class="sechead reveal">
-          <span class="idx">[ 08 ]</span>
-          <h2 data-i18n="faq_title"></h2>
-          <span class="sub" data-i18n="faq_sub"></span>
+          <span class="idx">[ 05 ]</span>
+          <h2>Preguntas frecuentes</h2>
+          <span class="sub">Lo que necesitas saber antes de empezar.</span>
         </div>
         <div class="faq reveal" id="faqList">
-          <div class="qa"><button><span><span class="qmark">Q1</span> <span data-i18n="faq1_q"></span></span><span class="ico"></span></button><div class="ans"><p data-i18n="faq1_a"></p></div></div>
-          <div class="qa"><button><span><span class="qmark">Q2</span> <span data-i18n="faq2_q"></span></span><span class="ico"></span></button><div class="ans"><p data-i18n="faq2_a"></p></div></div>
-          <div class="qa"><button><span><span class="qmark">Q3</span> <span data-i18n="faq3_q"></span></span><span class="ico"></span></button><div class="ans"><p data-i18n="faq3_a"></p></div></div>
-          <div class="qa"><button><span><span class="qmark">Q4</span> <span data-i18n="faq4_q"></span></span><span class="ico"></span></button><div class="ans"><p data-i18n="faq4_a"></p></div></div>
-          <div class="qa"><button><span><span class="qmark">Q5</span> <span data-i18n="faq5_q"></span></span><span class="ico"></span></button><div class="ans"><p data-i18n="faq5_a"></p></div></div>
+          <div class="qa"><button><span><span class="qmark">Q1</span> <span>¿Cuánto tarda en estar listo mi sitio?</span></span><span class="ico"></span></button><div class="ans"><p>Depende del tipo de sitio y de su alcance: una landing page se entrega mucho más rápido que un sitio corporativo o una tienda en línea. Desde la primera reunión te damos un calendario claro con fechas de entrega.</p></div></div>
+          <div class="qa"><button><span><span class="qmark">Q2</span> <span>¿Cuánto cuesta un sitio web?</span></span><span class="ico"></span></button><div class="ans"><p>Cada proyecto se cotiza según lo que necesitas: tipo de sitio, número de secciones y funciones. Cuéntanos tu idea y te enviamos una propuesta sin costo ni compromiso.</p></div></div>
+          <div class="qa"><button><span><span class="qmark">Q3</span> <span>¿Quién es dueño del sitio?</span></span><span class="ico"></span></button><div class="ans"><p>Tú. Al finalizar te entregamos el 100% de la propiedad del código, los accesos y la documentación. Tendrás total independencia.</p></div></div>
+          <div class="qa"><button><span><span class="qmark">Q4</span> <span>¿Podré actualizar el contenido yo mismo?</span></span><span class="ico"></span></button><div class="ans"><p>Sí. En sitios corporativos, tiendas en línea y blogs incluimos un panel sencillo para que edites textos, imágenes y publicaciones sin saber programar.</p></div></div>
+          <div class="qa"><button><span><span class="qmark">Q5</span> <span>¿Qué pasa después de publicar mi sitio?</span></span><span class="ico"></span></button><div class="ans"><p>Puedes contratar el plan de hosting y mantenimiento: servidor, dominio, certificado SSL, respaldos, actualizaciones y horas de soporte para cambios. Así tu sitio se mantiene seguro y al día.</p></div></div>
         </div>
       </div>
     </section>
@@ -304,53 +247,63 @@
     <section class="cta">
       <div class="glow"></div>
       <div class="wrap cta-inner reveal">
-        <h2><span data-i18n="cta_title_pre"></span><span class="hl" data-i18n="cta_title_hl"></span><span data-i18n="cta_title_post"></span></h2>
-        <p data-i18n="cta_sub"></p>
+        <h2>¿Listo para lanzar tu próximo <span class="hl">sitio</span>?</h2>
+        <p>Cuéntanos qué necesitas construir. Respondemos en menos de 24 horas hábiles con una propuesta inicial.</p>
         <div class="row">
-          <a href="#contacto" class="btn btn-primary" data-i18n="cta_b1"></a>
-          <a href="#portafolio" class="btn btn-ghost" data-i18n="cta_b2"></a>
+          <a href="#contacto" class="btn btn-primary">Agenda una consultoría →</a>
+          <a href="#planes" class="btn btn-ghost">Ver planes</a>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT (sin backend: el formulario abre el cliente de correo) -->
+    <!-- CONTACTO (sin backend: el formulario abre el cliente de correo) -->
     <section class="sec" id="contacto" style="border-bottom:0">
       <div class="wrap sec-inner">
         <div class="contact-grid">
           <div class="contact-l reveal">
-            <h2 data-i18n="contact_h"></h2>
-            <p class="lead" data-i18n="contact_lead"></p>
+            <h2>Hablemos de tu próximo sitio.</h2>
+            <p class="lead">Cuéntanos qué necesitas construir. Te respondemos con una propuesta inicial y un estimado de tiempos.</p>
             <div class="cinfo">
               <div class="row"><span class="ic">@</span><a href="mailto:hola@scalegrid.studio">hola@scalegrid.studio</a></div>
-              <div class="row"><span class="ic">#</span>+52 (55) 0000 0000</div>
-              <div class="row"><span class="ic">⊚</span><span data-i18n="contact_loc"></span></div>
-              <div class="row"><span class="ic">↗</span>linkedin.com/company/scalegrid</div>
+              <div class="row"><span class="ic">#</span><span>Respuesta en menos de 24 h hábiles</span></div>
+              <div class="row"><span class="ic">⊚</span><span>Ciudad de México · Remoto global</span></div>
             </div>
           </div>
 
           <form class="reveal" id="contactForm" novalidate>
             <div class="two">
-              <div class="field"><label for="f_name" data-i18n="f_name"></label><input id="f_name" name="name" required type="text" placeholder="jane_doe" /></div>
-              <div class="field"><label for="f_company" data-i18n="f_company"></label><input id="f_company" name="company" type="text" placeholder="acme_inc" /></div>
+              <div class="field"><label for="f_name">Nombre</label><input id="f_name" name="name" required type="text" placeholder="jane_doe" /></div>
+              <div class="field"><label for="f_company">Empresa o negocio</label><input id="f_company" name="company" type="text" placeholder="acme_inc" /></div>
             </div>
-            <div class="field"><label for="f_email" data-i18n="f_email"></label><input id="f_email" name="email" required type="email" placeholder="jane@acme.com" /></div>
+            <div class="field"><label for="f_email">Correo</label><input id="f_email" name="email" required type="email" placeholder="jane@acme.com" /></div>
             <div class="two">
-              <div class="field"><label for="f_service" data-i18n="f_service"></label>
+              <div class="field"><label for="f_service">Servicio</label>
                 <select id="f_service" name="service">
-                  <option value="f_opt1" data-i18n="f_opt1"></option><option value="f_opt2" data-i18n="f_opt2"></option><option value="f_opt3" data-i18n="f_opt3"></option>
+                  <option>Sitio corporativo</option>
+                  <option>Landing page</option>
+                  <option>Tienda en línea</option>
+                  <option>Sitio para negocio local</option>
+                  <option>Portafolio o sitio personal</option>
+                  <option>Micrositio o evento</option>
+                  <option>Blog o sitio de contenido</option>
+                  <option>Hosting y mantenimiento</option>
+                  <option>Otro</option>
                 </select>
               </div>
-              <div class="field"><label for="f_budget" data-i18n="f_budget"></label>
-                <select id="f_budget" name="budget">
-                  <option value="f_b1" data-i18n="f_b1"></option><option value="f_b2" data-i18n="f_b2"></option><option value="f_b3" data-i18n="f_b3"></option>
+              <div class="field"><label for="f_when">¿Cuándo quieres lanzar?</label>
+                <select id="f_when" name="when">
+                  <option>Lo antes posible</option>
+                  <option>En 1 a 2 meses</option>
+                  <option>En más de 2 meses</option>
+                  <option>Solo estoy explorando</option>
                 </select>
               </div>
             </div>
-            <div class="field"><label for="f_msg" data-i18n="f_msg"></label><textarea id="f_msg" name="message" required data-i18n-placeholder="f_msg_ph"></textarea></div>
+            <div class="field"><label for="f_msg">Mensaje</label><textarea id="f_msg" name="message" required placeholder="// describe tu proyecto"></textarea></div>
 
-            <button type="submit" class="btn btn-primary" style="justify-content:center" data-i18n="f_send"></button>
-            <div class="ok" id="formOk">✓ <span data-i18n="f_mail_ok"></span></div>
-            <div class="form-err" id="formErr" style="display:none">✕ <span data-i18n="f_required"></span></div>
+            <button type="submit" class="btn btn-primary" style="justify-content:center">enviar_solicitud()</button>
+            <div class="ok" id="formOk">✓ <span>Abrimos tu correo con el mensaje listo. Si no se abrió, escríbenos a hola@scalegrid.studio.</span></div>
+            <div class="form-err" id="formErr" style="display:none">✕ <span>Completa nombre, correo válido y mensaje.</span></div>
           </form>
         </div>
       </div>
@@ -361,8 +314,8 @@
       <div class="wrap sec-inner">
         <div class="sechead reveal">
           <span class="idx">[ cal ]</span>
-          <h2 data-i18n="agenda_title"></h2>
-          <span class="sub" data-i18n="agenda_sub"></span>
+          <h2>Agenda una llamada</h2>
+          <span class="sub">Elige el horario que mejor te funcione.</span>
         </div>
         <div class="agenda-embed reveal"></div>
       </div>
@@ -378,28 +331,27 @@
             <img src="assets/images/logo.png" style="width:32px" alt="" />
             <b>Scale<i style="color:var(--mint);font-style:normal">Grid</i> Tech</b>
           </div>
-          <p class="fdesc" data-i18n="foot_desc"></p>
+          <p class="fdesc">// estudio de desarrollo web. sitios listos para crecer sin fricciones.</p>
         </div>
         <div class="foot-cols">
           <div class="foot-col">
-            <h4 data-i18n="foot_c1"></h4>
-            <a href="#servicios" data-i18n="foot_l1"></a>
-            <a href="#servicios" data-i18n="foot_l2"></a>
-            <a href="#modelos" data-i18n="foot_l3"></a>
-            <a href="#stack" data-i18n="foot_l7"></a>
+            <h4>servicios</h4>
+            <a href="#servicios">landing_pages</a>
+            <a href="#servicios">sitios_corporativos</a>
+            <a href="#servicios">tiendas_en_linea</a>
+            <a href="#planes">hosting_mantenimiento</a>
           </div>
           <div class="foot-col">
-            <h4 data-i18n="foot_c2"></h4>
-            <a href="#portafolio" data-i18n="foot_l4"></a>
-            <a href="#sobre-mi" data-i18n="nav_about"></a>
-            <a href="#proceso" data-i18n="nav_proc"></a>
-            <a href="#faq" data-i18n="foot_l8"></a>
+            <h4>estudio</h4>
+            <a href="#proceso">proceso</a>
+            <a href="#planes">planes</a>
+            <a href="#sobre-mi">sobre_mi</a>
+            <a href="#faq">faq</a>
           </div>
           <div class="foot-col">
-            <h4 data-i18n="foot_c3"></h4>
+            <h4>contacto</h4>
             <a href="mailto:hola@scalegrid.studio">hola@scalegrid.studio</a>
-            <a href="#contacto">+52 (55) 0000 0000</a>
-            <a href="#contacto">linkedin ↗</a>
+            <a href="#contacto">enviar_solicitud ↗</a>
           </div>
         </div>
       </div>
@@ -411,14 +363,13 @@
   </footer>
 
   <!-- WhatsApp (se muestra si WHATSAPP_NUMBER está configurado en js/main.js) -->
-  <a class="wa-fab" id="waFab" target="_blank" rel="noopener noreferrer" style="display:none">
+  <a class="wa-fab" id="waFab" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" style="display:none">
     <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16.02 3.2c-7.06 0-12.8 5.73-12.8 12.8 0 2.26.6 4.46 1.72 6.4L3.2 28.8l6.56-1.72a12.77 12.77 0 0 0 6.26 1.6h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.63-3.75-9.05a12.7 12.7 0 0 0-9.06-3.63zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.56 10.56 0 0 1-1.62-5.62c0-5.86 4.77-10.63 10.63-10.63 2.84 0 5.5 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.63-10.63 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54l-.6-.01c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.63s1.13 3.05 1.29 3.26c.16.21 2.23 3.4 5.4 4.77.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.16-1.52.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
   </a>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
-  <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
