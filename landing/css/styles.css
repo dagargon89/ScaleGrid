@@ -859,8 +859,6 @@ footer p.fdesc{color:#8A98A6;font-size:13.5px;max-width:300px;margin-top:14px;fo
 .about-story{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:start}
 .about-story .idx{display:block;font-size:12px;color:var(--mint);margin-bottom:14px;font-weight:600}
 .about-mv{display:flex;flex-direction:column;gap:18px}
-.about-mv[hidden]{display:none}
-.about-story:has(> .about-mv[hidden]){grid-template-columns:1fr}
 .mv-card{border:1.5px solid var(--edge);background:var(--card);padding:24px}
 .mv-card .lbl{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mint);margin-bottom:10px}
 .mv-card p{color:var(--muted);font-size:14.5px}
