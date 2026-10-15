@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Reglas de Firestore para la landing de ScaleGrid Tech.
+// Cualquiera puede CREAR una solicitud de contacto válida; nadie puede leer,
+// editar ni borrar desde el cliente (se revisan en la consola de Firebase).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /contactos/{id} {
+      allow create: if isValidContact(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Todo lo demás, cerrado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidContact(d) {
+      return d.keys().hasAll(['name', 'email', 'message', 'service', 'when', 'createdAt'])
+        && d.keys().hasOnly(['name', 'company', 'email', 'service', 'when', 'message', 'createdAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && (!('company' in d) || (d.company is string && d.company.size() <= 120))
+        && d.email is string && d.email.size() <= 254
+        && d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && d['service'] is string && d['service'].size() <= 60
+        && d['when'] is string && d['when'].size() <= 60
+        && d.message is string && d.message.size() > 0 && d.message.size() <= 5000
+        && d.createdAt == request.time;
+    }
+  }
+}

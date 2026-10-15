@@ -1,7 +1,6 @@
-// ScaleGrid Tech — landing estática (sin backend). Contenido en español en index.html.
+// ScaleGrid Tech — landing estática (el formulario usa Firestore). Contenido en español en index.html.
 
 // ── Configuración ────────────────────────────────────────────────────────────
-const CONTACT_EMAIL = "hola@scalegrid.studio";
 const WHATSAPP_NUMBER = ""; // con lada país, sin +. Ej: "525500000000". Vacío = botón oculto.
 const WHATSAPP_MSG = "Hola ScaleGrid Tech, me gustaría hablar sobre un sitio web.";
 const AGENDA_URL = "";      // Calendly o Cal.com. Vacío = sección oculta.
@@ -35,37 +34,7 @@ document.querySelectorAll("[data-service]").forEach((a) => {
   a.addEventListener("click", () => { document.getElementById("f_service").value = a.dataset.service; });
 });
 
-// ── Formulario de contacto (mailto, sin backend) ─────────────────────────────
-const form = document.getElementById("contactForm");
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const ok = document.getElementById("formOk");
-  const err = document.getElementById("formErr");
-  const name = form.name.value.trim();
-  const email = form.email.value.trim();
-  const message = form.message.value.trim();
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-  if (!name || !emailOk || !message) {
-    err.style.display = "";
-    ok.classList.remove("show");
-    return;
-  }
-  err.style.display = "none";
-
-  const lines = [
-    `Nombre: ${name}`,
-    `Empresa o negocio: ${form.company.value.trim() || "—"}`,
-    `Correo: ${email}`,
-    `Servicio: ${form.service.value}`,
-    `¿Cuándo quiere lanzar?: ${form.when.value}`,
-    "",
-    message,
-  ];
-  const subject = `${form.service.value} — ${name}`;
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-  ok.classList.add("show");
-});
+// El formulario de contacto vive en js/contact.js (Firestore).
 
 // ── WhatsApp + Agenda (opcionales) ───────────────────────────────────────────
 const waNumber = WHATSAPP_NUMBER.replace(/[^\d]/g, "");

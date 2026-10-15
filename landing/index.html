@@ -256,7 +256,7 @@
       </div>
     </section>
 
-    <!-- CONTACTO (sin backend: el formulario abre el cliente de correo) -->
+    <!-- CONTACTO (el formulario guarda en Firestore: js/contact.js) -->
     <section class="sec" id="contacto" style="border-bottom:0">
       <div class="wrap sec-inner">
         <div class="contact-grid">
@@ -272,10 +272,10 @@
 
           <form class="reveal" id="contactForm" novalidate>
             <div class="two">
-              <div class="field"><label for="f_name">Nombre</label><input id="f_name" name="name" required type="text" placeholder="jane_doe" /></div>
-              <div class="field"><label for="f_company">Empresa o negocio</label><input id="f_company" name="company" type="text" placeholder="acme_inc" /></div>
+              <div class="field"><label for="f_name">Nombre</label><input id="f_name" name="name" required maxlength="100" type="text" placeholder="jane_doe" /></div>
+              <div class="field"><label for="f_company">Empresa o negocio</label><input id="f_company" name="company" maxlength="120" type="text" placeholder="acme_inc" /></div>
             </div>
-            <div class="field"><label for="f_email">Correo</label><input id="f_email" name="email" required type="email" placeholder="jane@acme.com" /></div>
+            <div class="field"><label for="f_email">Correo</label><input id="f_email" name="email" required maxlength="254" type="email" placeholder="jane@acme.com" /></div>
             <div class="two">
               <div class="field"><label for="f_service">Servicio</label>
                 <select id="f_service" name="service">
@@ -299,10 +299,13 @@
                 </select>
               </div>
             </div>
-            <div class="field"><label for="f_msg">Mensaje</label><textarea id="f_msg" name="message" required placeholder="// describe tu proyecto"></textarea></div>
+            <div class="field"><label for="f_msg">Mensaje</label><textarea id="f_msg" name="message" required maxlength="5000" placeholder="// describe tu proyecto"></textarea></div>
+
+            <!-- Honeypot anti-spam: oculto para personas, los bots lo llenan -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f_website">No llenar</label><input id="f_website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
 
             <button type="submit" class="btn btn-primary" style="justify-content:center">enviar_solicitud()</button>
-            <div class="ok" id="formOk">✓ <span>Abrimos tu correo con el mensaje listo. Si no se abrió, escríbenos a hola@scalegrid.studio.</span></div>
+            <div class="ok" id="formOk">✓ <span>¡Mensaje recibido! Te respondemos en menos de 24 h hábiles.</span></div>
             <div class="form-err" id="formErr" style="display:none">✕ <span>Completa nombre, correo válido y mensaje.</span></div>
           </form>
         </div>
@@ -371,5 +374,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/contact.js"></script>
 </body>
 </html>
