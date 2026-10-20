@@ -6,7 +6,7 @@ Sitio web del estudio **ScaleGrid Tech** — desarrollo web corporativo y MVPs.
 
 ```
 ScaleGrid/
-├── landing/      Landing estática (HTML + CSS + JS), sin backend  ← versión activa
+├── landing/      Landing en React 19 + Vite (una sola página)  ← versión activa
 ├── _respaldo/
 │   ├── scalegrid-web/   Frontend original — React 19 + Vite + React Router
 │   └── scalegrid-api/   Backend original  — CodeIgniter 4 + MySQL (API REST)
@@ -18,27 +18,34 @@ ScaleGrid/
 Una sola página, solo en español, enfocada en desarrollo de sitios web:
 hero, banda de servicios, servicios (sitios corporativos, landing pages,
 tiendas en línea, negocios locales, portafolios, micrositios, blogs, hosting y
-mantenimiento), proceso, compromisos, planes (a cotizar), sobre mí, FAQ y
-contacto. Los textos están directamente en `index.html`.
+mantenimiento), proceso, compromisos, planes (a cotizar), lo que incluye, FAQ y
+contacto. Cada sección es un componente en `src/components/` y sus textos
+viven en ese mismo archivo.
 
-Usa los mismos estilos, tipografías y logo del frontend React
-(`css/styles.css` es una copia de `src/index.css`).
+Usa los mismos estilos, tipografías y logo del frontend React original
+(`src/styles/styles.css` es una copia de `src/index.css`).
 
-- **Sin backend:** el formulario de contacto abre el cliente de correo del
-  visitante (`mailto:`) con el mensaje ya armado.
-- **Opcionales** (en `js/main.js`): `WHATSAPP_NUMBER` muestra el botón flotante
-  y `AGENDA_URL` (Calendly / Cal.com) muestra la sección de agenda.
-- **Animaciones:** GSAP se carga desde CDN; si no carga, el sitio se muestra
-  igual sin las animaciones del hero.
+- **Formulario:** guarda cada solicitud en Firestore (colección `contactos`,
+  ver `src/lib/firebase.js`). Firestore se descarga solo al enviar.
+- **Opcionales** (en `src/config.js`): `WHATSAPP_NUMBER` muestra el botón
+  flotante y `AGENDA_URL` (Calendly / Cal.com) muestra la sección de agenda.
+- **Animaciones:** GSAP (SplitText + ScrambleText) instalado desde npm.
 
 ### Ver en local
 
 ```bash
-python -m http.server 5500 --directory landing
+cd landing && npm install && npm run dev
 ```
 
-Abre http://localhost:5500. Para publicar, sube el contenido de `landing/` a
-cualquier hosting estático (Netlify, Vercel, GitHub Pages, Apache, etc.).
+Abre http://localhost:5500.
+
+### Publicar
+
+```bash
+cd landing && npm run build && cd .. && firebase deploy --only hosting
+```
+
+Firebase Hosting publica `landing/dist/` (ver `firebase.json`).
 
 ## Identidad visual
 

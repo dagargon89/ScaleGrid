@@ -3,7 +3,7 @@
     "rules": "firestore.rules"
   },
   "hosting": {
-    "public": "landing",
+    "public": "landing/dist",
     "ignore": ["**/.*"]
   }
 }

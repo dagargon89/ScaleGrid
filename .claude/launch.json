@@ -3,9 +3,10 @@
   "configurations": [
     {
       "name": "landing",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5500", "--directory", "landing"],
-      "port": 5500
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "landing", "run", "dev"],
+      "port": 5500,
+      "autoPort": false
     }
   ]
 }
