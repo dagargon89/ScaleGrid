@@ -1,5 +1,5 @@
 // ── Configuración del sitio ──────────────────────────────────────────────────
-export const CONTACT_EMAIL = "hola@scalegrid.studio";
+export const CONTACT_EMAIL = "contacto@scalegridtech.com";
 export const WHATSAPP_NUMBER = ""; // con lada país, sin +. Ej: "525500000000". Vacío = botón oculto.
 export const WHATSAPP_MSG = "Hola ScaleGrid Tech, me gustaría hablar sobre un sitio web.";
 export const AGENDA_URL = "";      // Calendly o Cal.com. Vacío = sección oculta.
