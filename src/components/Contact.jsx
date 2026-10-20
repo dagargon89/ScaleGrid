@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CONTACT_EMAIL } from "../config";
+import { sendContact } from "../lib/sendContact";
 
 export const SERVICES = [
   "Sitio corporativo", "Landing page", "Tienda en línea", "Sitio para negocio local",
@@ -9,7 +10,7 @@ export const SERVICES = [
 const WHEN = ["Lo antes posible", "En 1 a 2 meses", "En más de 2 meses", "Solo estoy explorando"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// El formulario guarda cada solicitud en Firestore (colección "contactos").
+// El formulario envía cada solicitud a CONTACT_EMAIL mediante Web3Forms.
 export default function Contact({ service, onServiceChange }) {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(null);
@@ -36,7 +37,7 @@ export default function Contact({ service, onServiceChange }) {
     }
     setError(null);
 
-    // Honeypot: los bots llenan el campo oculto; fingimos éxito sin guardar nada.
+    // Honeypot: los bots llenan el campo oculto; fingimos éxito sin enviar nada.
     if (f.website) {
       done(form);
       return;
@@ -44,9 +45,7 @@ export default function Contact({ service, onServiceChange }) {
 
     setSending(true);
     try {
-      // Firestore se carga solo al enviar, para no pesar en la carga inicial.
-      const { saveContact } = await import("../lib/firebase");
-      await saveContact({ name, company: f.company.trim(), email, service: f.service, when: f.when, message });
+      await sendContact({ name, company: f.company.trim(), email, service: f.service, when: f.when, message });
       done(form);
     } catch (err) {
       console.error("No se pudo enviar el formulario:", err);

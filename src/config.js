@@ -4,12 +4,6 @@ export const WHATSAPP_NUMBER = ""; // con lada país, sin +. Ej: "525500000000".
 export const WHATSAPP_MSG = "Hola ScaleGrid Tech, me gustaría hablar sobre un sitio web.";
 export const AGENDA_URL = "";      // Calendly o Cal.com. Vacío = sección oculta.
 
-// La config de Firebase es pública por diseño; la seguridad vive en firestore.rules.
-export const firebaseConfig = {
-  apiKey: "AIzaSyAJObDZFrccC_gQzlc0yoICauYYcw7h0uM",
-  authDomain: "scalegrid-43603.firebaseapp.com",
-  projectId: "scalegrid-43603",
-  storageBucket: "scalegrid-43603.firebasestorage.app",
-  messagingSenderId: "866577399745",
-  appId: "1:866577399745:web:b2d477bbf748bea81d7940",
-};
+// Web3Forms entrega cada solicitud del formulario a CONTACT_EMAIL.
+// La access key es pública por diseño (solo permite enviar a ese correo).
+export const WEB3FORMS_ACCESS_KEY = "47d29145-315b-4b14-87a8-a732f3db5e67";

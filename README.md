@@ -14,14 +14,13 @@ ScaleGrid/
 ├── src/
 │   ├── components/      Una sección de la página por componente, con sus textos
 │   ├── hooks/           useReveal: animaciones al hacer scroll y contadores
-│   ├── lib/firebase.js  Guarda las solicitudes de contacto en Firestore
+│   ├── lib/sendContact.js  Envía el formulario de contacto por correo (Web3Forms)
 │   ├── assets/          Tipografías y logo
 │   ├── styles/          styles.css (paleta, tipografías y estilos)
-│   ├── config.js        Correo, WhatsApp, agenda y config de Firebase
+│   ├── config.js        Correo, WhatsApp, agenda y access key de Web3Forms
 │   ├── App.jsx
 │   └── main.jsx
-├── firebase.json        Hosting (publica dist/) y reglas de Firestore
-└── firestore.rules
+└── vite.config.js
 ```
 
 ## Desarrollo
@@ -33,18 +32,22 @@ npm run dev
 
 Abre http://localhost:5500.
 
-- **Formulario:** guarda cada solicitud en Firestore (colección `contactos`).
-  Firestore se descarga solo al enviar el formulario.
+- **Formulario:** cada solicitud llega por correo a `CONTACT_EMAIL` mediante
+  [Web3Forms](https://web3forms.com). La access key va en `src/config.js`.
 - **Opcionales** (en `src/config.js`): `WHATSAPP_NUMBER` muestra el botón
   flotante y `AGENDA_URL` (Calendly / Cal.com) muestra la sección de agenda.
 - **Animaciones:** GSAP (SplitText + ScrambleText).
 
-## Publicar
+## Publicar (Hostinger)
 
-```bash
-npm run build
-firebase deploy --only hosting
-```
+En la configuración del despliegue:
+
+| Campo | Valor |
+|---|---|
+| Directorio raíz | `./` |
+| Comando de build | `npm run build` |
+| Directorio de salida | `dist` |
+| Versión de Node | 22 (mínimo 20.19) |
 
 ## Identidad visual
 
