@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-
-# Reemplaza el dominio por el tuyo cuando publiques.
-Sitemap: https://scalegrid.studio/sitemap.xml

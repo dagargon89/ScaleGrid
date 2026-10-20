@@ -1,51 +1,50 @@
 # ScaleGrid Tech
 
-Sitio web del estudio **ScaleGrid Tech** — desarrollo web corporativo y MVPs.
+Landing del estudio **ScaleGrid Tech** — desarrollo de sitios web, landing
+pages y tiendas en línea. Una sola página en español, hecha con React 19 + Vite:
+hero, servicios, proceso, compromisos, planes (a cotizar), lo que incluye, FAQ
+y contacto.
 
-## Estructura del repositorio
+## Estructura
 
 ```
 ScaleGrid/
-├── landing/      Landing en React 19 + Vite (una sola página)  ← versión activa
-├── _respaldo/
-│   ├── scalegrid-web/   Frontend original — React 19 + Vite + React Router
-│   └── scalegrid-api/   Backend original  — CodeIgniter 4 + MySQL (API REST)
-└── Demo/         Prototipo HTML original (referencia de diseño)
+├── index.html           Entrada de Vite (título y metadatos)
+├── public/              Archivos servidos tal cual (logo, favicon, robots.txt)
+├── src/
+│   ├── components/      Una sección de la página por componente, con sus textos
+│   ├── hooks/           useReveal: animaciones al hacer scroll y contadores
+│   ├── lib/firebase.js  Guarda las solicitudes de contacto en Firestore
+│   ├── assets/          Tipografías y logo
+│   ├── styles/          styles.css (paleta, tipografías y estilos)
+│   ├── config.js        Correo, WhatsApp, agenda y config de Firebase
+│   ├── App.jsx
+│   └── main.jsx
+├── firebase.json        Hosting (publica dist/) y reglas de Firestore
+└── firestore.rules
 ```
 
-## Landing (`landing/`)
-
-Una sola página, solo en español, enfocada en desarrollo de sitios web:
-hero, banda de servicios, servicios (sitios corporativos, landing pages,
-tiendas en línea, negocios locales, portafolios, micrositios, blogs, hosting y
-mantenimiento), proceso, compromisos, planes (a cotizar), lo que incluye, FAQ y
-contacto. Cada sección es un componente en `src/components/` y sus textos
-viven en ese mismo archivo.
-
-Usa los mismos estilos, tipografías y logo del frontend React original
-(`src/styles/styles.css` es una copia de `src/index.css`).
-
-- **Formulario:** guarda cada solicitud en Firestore (colección `contactos`,
-  ver `src/lib/firebase.js`). Firestore se descarga solo al enviar.
-- **Opcionales** (en `src/config.js`): `WHATSAPP_NUMBER` muestra el botón
-  flotante y `AGENDA_URL` (Calendly / Cal.com) muestra la sección de agenda.
-- **Animaciones:** GSAP (SplitText + ScrambleText) instalado desde npm.
-
-### Ver en local
+## Desarrollo
 
 ```bash
-cd landing && npm install && npm run dev
+npm install
+npm run dev
 ```
 
 Abre http://localhost:5500.
 
-### Publicar
+- **Formulario:** guarda cada solicitud en Firestore (colección `contactos`).
+  Firestore se descarga solo al enviar el formulario.
+- **Opcionales** (en `src/config.js`): `WHATSAPP_NUMBER` muestra el botón
+  flotante y `AGENDA_URL` (Calendly / Cal.com) muestra la sección de agenda.
+- **Animaciones:** GSAP (SplitText + ScrambleText).
+
+## Publicar
 
 ```bash
-cd landing && npm run build && cd .. && firebase deploy --only hosting
+npm run build
+firebase deploy --only hosting
 ```
-
-Firebase Hosting publica `landing/dist/` (ver `firebase.json`).
 
 ## Identidad visual
 
