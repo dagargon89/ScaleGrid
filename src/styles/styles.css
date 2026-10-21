@@ -1058,9 +1058,9 @@ footer p.fdesc{color:#8A98A6;font-size:13.5px;max-width:300px;margin-top:14px;fo
 .term-bar i:first-child{background:var(--mint)}
 .term-bar span{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted-2)}
 .term-body{padding:18px 20px 20px;font-family:var(--mono);font-size:13.5px;line-height:1.9;white-space:pre;overflow-x:auto}
-.term-body .cmd{color:var(--ink)}
-.term-body .ok{color:var(--mint)}
-.term-body .wip{color:var(--muted)}
+.term-body .t-cmd{color:var(--ink)}
+.term-body .t-ok{color:var(--mint)}
+.term-body .t-wip{color:var(--muted)}
 .term-body .pbar{display:flex;align-items:center;gap:12px;color:var(--mint-2);margin-top:8px}
 .pbar-track{flex:1;max-width:240px;height:12px;padding:2px;border:1px solid var(--mint-soft);background:rgba(255,255,255,.03)}
 .pbar-fill{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--mint) 0 9px,transparent 9px 12px)}

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
 const LINES = [
-  { text: "> npm run build scalegridtech.com", kind: "cmd" },
-  { text: "✓ diseño ........... listo", kind: "ok" },
-  { text: "✓ landing_pages .... listo", kind: "ok" },
-  { text: "◌ contenido ........ en progreso", kind: "wip" },
+  { text: "> npm run build scalegridtech.com", kind: "t-cmd" },
+  { text: "✓ diseño ........... listo", kind: "t-ok" },
+  { text: "✓ landing_pages .... listo", kind: "t-ok" },
+  { text: "◌ contenido ........ en progreso", kind: "t-wip" },
 ];
 const START_PCT = 78;
 

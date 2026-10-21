@@ -97,6 +97,14 @@ describe("modo próximamente", { skip: !COMING_SOON }, () => {
     assert.ok(page.includes("78%</span>"), "porcentaje visible");
   });
 
+  test("las líneas de la terminal no reutilizan clases globales del sitio", () => {
+    // .ok, por ejemplo, es el mensaje de éxito del formulario y tiene display:none.
+    const body = html().match(/<div class="term-body"[^>]*>([\s\S]*?)<div class="pbar">/)[1];
+    const classes = [...body.matchAll(/class="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(classes.length, 4);
+    for (const c of classes) assert.match(c, /^t-/, `clase "${c}"`);
+  });
+
   test("no se publican las landings", () => {
     for (const p of SERVICE_PAGES) assert.ok(!existsSync(join(DIST, p.slug)), p.slug);
   });
