@@ -114,5 +114,5 @@
 ### Task 4: Verificación en navegador
 
 - [ ] **Step 1:** `npm run build` (modo `true`) y preview `preview`. Revisar: H1 animado, terminal escribiendo y barra que no llega a 100 %, dragón flotando, botones bajan al formulario, select del formulario funcional, móvil (375 px) sin desborde, consola sin errores ni avisos de hidratación. No enviar el formulario sin autorización.
-- [ ] **Step 2: Movimiento reducido.** El navegador del panel no emula `prefers-reduced-motion`; verificarlo así: en dev, con `javascript_tool`, sobrescribir `window.matchMedia` para que `(prefers-reduced-motion: reduce)` devuelva `matches: true` antes de cargar el módulo (`navigate` + script de inicio no disponible → recargar con un parámetro `?rm=1` que **no** existe en producción no es aceptable). Si no se puede emular, revisar el código: la salida temprana en `BuildTerminal`/H1 y la regla CSS existen, y reportarlo como verificado solo por lectura.
+- [ ] **Step 2: Movimiento reducido.** Si el navegador permite emular `prefers-reduced-motion: reduce`, confirmar terminal estática y H1 sin animar. Si no, verificar por lectura de código que existen la salida temprana en `BuildTerminal` y en el H1, y la regla CSS, y reportarlo como verificado solo por lectura.
 - [ ] **Step 3:** Reportar al usuario; no fusionar ni hacer push.
