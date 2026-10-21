@@ -1,0 +1,77 @@
+// Etiquetas del <head>, datos estructurados (JSON-LD) y sitemap de cada ruta.
+import { SITE_URL, ROUTES } from "./routes.js";
+import { getServicePage } from "./content/services.js";
+import { HOME_FAQ } from "./content/faq.js";
+import { CONTACT_EMAIL } from "./config.js";
+
+const OG_IMAGE = `${SITE_URL}/logo.png`;
+
+const escapeHtml = (s) =>
+  String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// "<" escapado para que ningún texto pueda cerrar el <script>.
+export const serializeJsonLd = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
+
+const faqPage = (faq) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map(([q, a]) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+});
+
+export function jsonLd(route) {
+  const url = SITE_URL + route.path;
+  const page = route.service && getServicePage(route.service);
+  if (!page) {
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        name: "ScaleGrid Tech",
+        url,
+        logo: OG_IMAGE,
+        email: CONTACT_EMAIL,
+        areaServed: "Ciudad de México y remoto",
+      },
+      faqPage(HOME_FAQ),
+    ];
+  }
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: page.name,
+      description: page.description,
+      serviceType: page.name,
+      url,
+      provider: { "@type": "ProfessionalService", name: "ScaleGrid Tech", url: `${SITE_URL}/` },
+    },
+    faqPage(page.faq),
+  ];
+}
+
+export function headTags(route) {
+  const url = SITE_URL + route.path;
+  const title = escapeHtml(route.title);
+  const description = escapeHtml(route.description);
+  return [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}">`,
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:locale" content="es_MX">`,
+    `<meta property="og:image" content="${OG_IMAGE}">`,
+    ...jsonLd(route).map((o) => `<script type="application/ld+json">${serializeJsonLd(o)}</script>`),
+  ].join("\n  ");
+}
+
+export function sitemapXml() {
+  const urls = ROUTES.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
