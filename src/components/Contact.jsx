@@ -1,12 +1,8 @@
 import { useState } from "react";
 import { CONTACT_EMAIL } from "../config";
 import { sendContact } from "../lib/sendContact";
+import { FORM_SERVICES } from "../content/services";
 
-export const SERVICES = [
-  "Sitio corporativo", "Landing page", "Tienda en línea", "Sitio para negocio local",
-  "Portafolio o sitio personal", "Micrositio o evento", "Blog o sitio de contenido",
-  "Hosting y mantenimiento", "Otro",
-];
 const WHEN = ["Lo antes posible", "En 1 a 2 meses", "En más de 2 meses", "Solo estoy explorando"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -18,7 +14,7 @@ export default function Contact({ service, onServiceChange }) {
 
   const done = (form) => {
     form.reset();
-    onServiceChange(SERVICES[0]);
+    onServiceChange(FORM_SERVICES[0]);
     setSent(true);
   };
 
@@ -79,7 +75,7 @@ export default function Contact({ service, onServiceChange }) {
             <div className="two">
               <div className="field"><label htmlFor="f_service">Servicio</label>
                 <select id="f_service" name="service" value={service} onChange={(e) => onServiceChange(e.target.value)}>
-                  {SERVICES.map((s) => <option key={s}>{s}</option>)}
+                  {FORM_SERVICES.map((s) => <option key={s}>{s}</option>)}
                 </select>
               </div>
               <div className="field"><label htmlFor="f_when">¿Cuándo quieres lanzar?</label>

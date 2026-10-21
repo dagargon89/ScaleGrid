@@ -10,7 +10,8 @@ import Plans from "./components/Plans";
 import Includes from "./components/Includes";
 import Faq from "./components/Faq";
 import CtaBand from "./components/CtaBand";
-import Contact, { SERVICES } from "./components/Contact";
+import Contact from "./components/Contact";
+import { FORM_SERVICES } from "./content/services";
 import Agenda from "./components/Agenda";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
@@ -19,7 +20,7 @@ import { useReveal } from "./hooks/useReveal";
 export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   // Los botones de planes preseleccionan el servicio en el formulario.
-  const [service, setService] = useState(SERVICES[0]);
+  const [service, setService] = useState(FORM_SERVICES[0]);
 
   useReveal();
 
