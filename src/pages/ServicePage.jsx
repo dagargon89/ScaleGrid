@@ -1,0 +1,71 @@
+import SectionHead from "../components/SectionHead";
+import CapGrid from "../components/CapGrid";
+import Process from "../components/Process";
+import Faq from "../components/Faq";
+import Contact from "../components/Contact";
+import { SERVICE_PAGES } from "../content/services";
+
+const PERSON_ICON = <><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>;
+
+// Plantilla única de las landings por servicio; el texto vive en content/services.js.
+export default function ServicePage({ page, service, onServiceChange }) {
+  const others = SERVICE_PAGES.filter((p) => p.slug !== page.slug);
+
+  return (
+    <>
+      <section className="hero svc-hero" id="hero">
+        <div className="grid"></div>
+        <div className="glow"></div>
+        <div className="wrap">
+          <div className="svc-hero-inner">
+            <div className="tagline">// {page.num} · {page.name.toLowerCase()}</div>
+            <h1>{page.h1}</h1>
+            <p className="lead">{page.lead}</p>
+            <div className="hero-cta">
+              <a href="#contacto" className="btn btn-primary" onClick={() => onServiceChange(page.formService)}>Cotizar este servicio →</a>
+              <a href="#incluye" className="btn btn-ghost">Qué incluye</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="para-quien">
+        <div className="wrap sec-inner">
+          <SectionHead idx="01" title="¿Para quién es?" sub="Pensado para negocios como el tuyo." />
+          <CapGrid items={page.audience.map((a) => ({ ...a, icon: PERSON_ICON }))} />
+        </div>
+      </section>
+
+      <section className="sec" id="incluye">
+        <div className="wrap sec-inner">
+          <SectionHead idx="02" title="Qué incluye" sub="Lo que recibes con este servicio." />
+          <ul className="svc-includes reveal">
+            {page.includes.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <Process idx="03" />
+
+      <Faq idx="04" sub={`Dudas comunes sobre ${page.name.toLowerCase()}.`} questions={page.faq} />
+
+      <section className="sec" id="otros-servicios">
+        <div className="wrap sec-inner">
+          <SectionHead idx="05" title="Otros servicios" sub="Todo lo que tu negocio necesita en internet." />
+          <div className="svc-others">
+            {others.map((p) => (
+              <a className="svc-other reveal" href={`/${p.slug}/`} key={p.slug}>
+                <span className="k">{p.num}</span>
+                <h3>{p.name}</h3>
+                <p>{p.cardText}</p>
+                <span className="more">Ver más →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Contact service={service} onServiceChange={onServiceChange} />
+    </>
+  );
+}

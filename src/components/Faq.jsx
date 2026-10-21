@@ -2,15 +2,15 @@ import { useState } from "react";
 import SectionHead from "./SectionHead";
 import { HOME_FAQ } from "../content/faq";
 
-export default function Faq() {
+export default function Faq({ idx = "05", title = "Preguntas frecuentes", sub = "Lo que necesitas saber antes de empezar.", questions = HOME_FAQ }) {
   const [openIdx, setOpenIdx] = useState(null);
 
   return (
     <section className="sec" id="faq">
       <div className="wrap sec-inner">
-        <SectionHead idx="05" title="Preguntas frecuentes" sub="Lo que necesitas saber antes de empezar." />
+        <SectionHead idx={idx} title={title} sub={sub} />
         <div className="faq reveal">
-          {HOME_FAQ.map(([q, a], i) => {
+          {questions.map(([q, a], i) => {
             const open = openIdx === i;
             return (
               <div className={`qa${open ? " open" : ""}`} key={q}>

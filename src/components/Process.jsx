@@ -7,11 +7,11 @@ const STEPS = [
   { step: "04_DEPLOY", title: "Publicación & continuidad", text: "Publicamos tu sitio en tu dominio y lo mantenemos seguro, respaldado y actualizado.", dur: "continuo" },
 ];
 
-export default function Process() {
+export default function Process({ idx = "02" }) {
   return (
     <section className="sec" id="proceso">
       <div className="wrap sec-inner">
-        <SectionHead idx="02" title="Proceso · Pipeline" sub="De la idea a tu sitio publicado, paso a paso." />
+        <SectionHead idx={idx} title="Proceso · Pipeline" sub="De la idea a tu sitio publicado, paso a paso." />
         <div className="pipe">
           {STEPS.map((s) => (
             <div className="pnode reveal" key={s.step}>

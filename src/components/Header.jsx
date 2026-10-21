@@ -6,10 +6,10 @@ export default function Header({ onMenuOpen }) {
       <div className="wrap nav">
         <Brand />
         <nav className="navlinks">
-          <a href="#servicios">servicios</a>
-          <a href="#planes">planes</a>
-          <a href="#incluye">incluye</a>
-          <a href="#faq">faq</a>
+          <a href="/#servicios">servicios</a>
+          <a href="/#planes">planes</a>
+          <a href="/#incluye">incluye</a>
+          <a href="/#faq">faq</a>
         </nav>
         <div className="nav-right">
           <a href="#contacto" className="btn btn-primary">contactanos()</a>

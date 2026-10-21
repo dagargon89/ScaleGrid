@@ -2,11 +2,11 @@ import { useEffect } from "react";
 import Brand from "./Brand";
 
 const LINKS = [
-  ["#top", "inicio"],
-  ["#servicios", "servicios"],
-  ["#proceso", "proceso"],
-  ["#planes", "planes"],
-  ["#incluye", "incluye"],
+  ["/", "inicio"],
+  ["/#servicios", "servicios"],
+  ["/#proceso", "proceso"],
+  ["/#planes", "planes"],
+  ["/#incluye", "incluye"],
   ["#contacto", "contacto"],
 ];
 

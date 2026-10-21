@@ -1,26 +1,20 @@
 import { useState } from "react";
 import Header from "./components/Header";
 import MobileDrawer from "./components/MobileDrawer";
-import Hero from "./components/Hero";
-import TrustBand from "./components/TrustBand";
-import Services from "./components/Services";
-import Process from "./components/Process";
-import Stats from "./components/Stats";
-import Plans from "./components/Plans";
-import Includes from "./components/Includes";
-import Faq from "./components/Faq";
-import CtaBand from "./components/CtaBand";
-import Contact from "./components/Contact";
-import { FORM_SERVICES } from "./content/services";
-import Agenda from "./components/Agenda";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
+import HomePage from "./pages/HomePage";
+import ServicePage from "./pages/ServicePage";
+import { findRoute } from "./routes";
+import { FORM_SERVICES, getServicePage } from "./content/services";
 import { useReveal } from "./hooks/useReveal";
 
-export default function App() {
+// `path` llega como prop para que el prerender y el navegador rendericen lo mismo.
+export default function App({ path }) {
+  const page = getServicePage(findRoute(path).service);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  // Los botones de planes preseleccionan el servicio en el formulario.
-  const [service, setService] = useState(FORM_SERVICES[0]);
+  // Los botones de planes y de cada landing preseleccionan el servicio en el formulario.
+  const [service, setService] = useState(page?.formService ?? FORM_SERVICES[0]);
 
   useReveal();
 
@@ -29,17 +23,9 @@ export default function App() {
       <Header onMenuOpen={() => setDrawerOpen(true)} />
       <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <main>
-        <Hero />
-        <TrustBand />
-        <Services />
-        <Process />
-        <Stats />
-        <Plans onSelectService={setService} />
-        <Includes />
-        <Faq />
-        <CtaBand />
-        <Contact service={service} onServiceChange={setService} />
-        <Agenda />
+        {page
+          ? <ServicePage page={page} service={service} onServiceChange={setService} />
+          : <HomePage service={service} onServiceChange={setService} />}
       </main>
       <Footer />
       <WhatsAppButton />
