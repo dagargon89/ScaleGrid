@@ -1,25 +1,44 @@
 # ScaleGrid Tech
 
-Landing del estudio **ScaleGrid Tech** — desarrollo de sitios web, landing
-pages y tiendas en línea. Una sola página en español, hecha con React 19 + Vite:
-hero, servicios, proceso, compromisos, planes (a cotizar), lo que incluye, FAQ
-y contacto.
+Sitio del estudio **ScaleGrid Tech** — desarrollo de sitios web, landing
+pages y tiendas en línea. En español, hecho con React 19 + Vite: una home
+(hero, servicios, proceso, compromisos, planes, lo que incluye, FAQ y contacto)
+y una landing por servicio:
+
+| Ruta | Servicio |
+|---|---|
+| `/sitios-web-corporativos/` | Sitios web corporativos e institucionales |
+| `/landing-pages/` | Landing pages |
+| `/tiendas-en-linea/` | Tiendas en línea |
+| `/sitios-para-negocios-locales/` | Sitios para negocios locales |
+| `/hosting-y-mantenimiento/` | Hosting y mantenimiento |
+
+`npm run build` genera el HTML de cada página ya armado (prerender), con su
+título, description, canonical, Open Graph y datos estructurados (JSON-LD),
+además de `sitemap.xml`.
 
 ## Estructura
 
 ```
 ScaleGrid/
-├── index.html           Entrada de Vite (título y metadatos)
+├── index.html           Plantilla HTML (el prerender inserta el <head> y el contenido)
 ├── public/              Archivos servidos tal cual (logo, favicon, robots.txt)
+├── scripts/prerender.js Post-build: escribe dist/<ruta>/index.html y sitemap.xml
 ├── src/
-│   ├── components/      Una sección de la página por componente, con sus textos
+│   ├── content/         Textos editables: services.js (landings) y faq.js (FAQ de la home)
+│   ├── pages/           HomePage y ServicePage (plantilla única de landing)
+│   ├── components/      Una sección de la página por componente
 │   ├── hooks/           useReveal: animaciones al hacer scroll y contadores
 │   ├── lib/sendContact.js  Envía el formulario de contacto por correo (Web3Forms)
 │   ├── assets/          Tipografías y logo
 │   ├── styles/          styles.css (paleta, tipografías y estilos)
 │   ├── config.js        Correo, WhatsApp, agenda y access key de Web3Forms
-│   ├── App.jsx
-│   └── main.jsx
+│   ├── routes.js        Rutas y metadata de cada página
+│   ├── seo.js           <head>, JSON-LD y sitemap
+│   ├── App.jsx          Layout común; elige la página según la ruta
+│   ├── entry-server.jsx Render en Node para el prerender
+│   └── main.jsx         Hidrata el HTML prerenderizado (o renderiza en dev)
+├── test/                Pruebas con node:test
 └── vite.config.js
 ```
 
@@ -37,6 +56,24 @@ Abre http://localhost:5500.
 - **Opcionales** (en `src/config.js`): `WHATSAPP_NUMBER` muestra el botón
   flotante y `AGENDA_URL` (Calendly / Cal.com) muestra la sección de agenda.
 - **Animaciones:** GSAP (SplitText + ScrambleText).
+- **Texto de las landings:** se edita en `src/content/services.js` (título,
+  description, secciones y preguntas de cada servicio). Para agregar una landing,
+  se agrega un objeto ahí; la ruta, el sitemap y el JSON-LD salen de esos datos.
+- **En dev** la pestaña no muestra título: el `<head>` de cada página se genera
+  solo en el build. Para ver el sitio tal como se publica:
+
+  ```bash
+  npm run build
+  npm run preview
+  ```
+
+## Pruebas
+
+```bash
+npm test            # contenido, rutas, metadata y JSON-LD
+npm run build
+npm run test:dist   # revisa el HTML generado en dist/
+```
 
 ## Publicar (Hostinger)
 
@@ -47,7 +84,7 @@ En la configuración del despliegue:
 | Directorio raíz | `./` |
 | Comando de build | `npm run build` |
 | Directorio de salida | `dist` |
-| Versión de Node | 22 (mínimo 20.19) |
+| Versión de Node | 24 (mínimo 20.19) |
 
 ## Identidad visual
 
