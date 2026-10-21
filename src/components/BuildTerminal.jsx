@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createSleeper } from "../lib/sleeper";
 
 const LINES = [
   { text: "> npm run build scalegridtech.com", kind: "t-cmd" },
@@ -18,8 +19,8 @@ export default function BuildTerminal() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let alive = true;
-    const timers = [];
-    const wait = (ms) => new Promise((r) => timers.push(setTimeout(r, ms)));
+    const sleeper = createSleeper();
+    const wait = sleeper.wait;
 
     (async () => {
       await wait(1200);
@@ -44,7 +45,7 @@ export default function BuildTerminal() {
 
     return () => {
       alive = false;
-      timers.forEach(clearTimeout);
+      sleeper.cancel();
     };
   }, []);
 

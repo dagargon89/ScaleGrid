@@ -86,7 +86,7 @@ export function comingSoonRedirects() {
   return [
     "<IfModule mod_rewrite.c>",
     "  RewriteEngine On",
-    `  RewriteRule ^(${slugs})/?$ / [R=302,L]`,
+    `  RewriteRule ^(${slugs})/?$ ${SITE_URL}/ [R=302,L]`,
     "</IfModule>",
     "",
   ].join("\n");

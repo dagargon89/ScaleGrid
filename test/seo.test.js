@@ -80,6 +80,7 @@ test("modo próximamente: sitemap con una sola URL", () => {
 test("comingSoonRedirects manda las 5 landings a / con 302", () => {
   const rules = comingSoonRedirects();
   assert.ok(rules.includes("<IfModule mod_rewrite.c>"));
-  assert.ok(rules.includes("[R=302,L]"));
+  // Destino absoluto en https: evita un salto extra por http si la CDN termina el TLS.
+  assert.ok(rules.includes("https://scalegridtech.com/ [R=302,L]"));
   for (const p of SERVICE_PAGES) assert.ok(rules.includes(p.slug), p.slug);
 });
