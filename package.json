@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "preview": "vite preview",
-    "test": "node --test test/content.test.js test/routes.test.js test/seo.test.js"
+    "test": "node --test test/content.test.js test/routes.test.js test/seo.test.js",
+    "test:dist": "node --test test/dist.test.js"
   },
   "dependencies": {
     "gsap": "^3.13.0",
