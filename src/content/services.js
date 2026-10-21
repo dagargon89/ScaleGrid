@@ -36,7 +36,7 @@ export const SERVICE_PAGES = [
     ],
     faq: [
       ["¿Podemos editar el sitio nosotros mismos?", "Sí. Incluimos un panel sencillo para que tu equipo cambie textos, imágenes y publicaciones sin saber programar."],
-      ["¿Pueden rediseñar el sitio que ya tenemos?", "Sí. Revisamos tu sitio actual, conservamos el contenido que funciona y lo reconstruimos con un diseño y una base técnica nuevos."],
+      // TODO: si ofrecen rediseño de sitios existentes, agregar una pregunta sobre eso.
       ["¿Cuánto cuesta un sitio corporativo?", "Se cotiza según el número de secciones, funciones e integraciones que necesites. Cuéntanos tu proyecto y te enviamos una propuesta sin costo ni compromiso."],
       ["¿Cuánto tarda en estar listo?", "Depende del alcance. Desde la primera reunión te damos un calendario con fechas de entrega y te mostramos avances por etapa."],
       ["¿De quién es el sitio al terminar?", "Tuyo al 100%: el código, el dominio, los accesos y la documentación. Sin ataduras ni cajas negras."],
@@ -60,7 +60,7 @@ export const SERVICE_PAGES = [
     ],
     includes: [
       "Diseño orientado a conseguir contactos",
-      "Textos y estructura pensados para tu objetivo",
+      "Estructura pensada para tu objetivo",
       "Formulario de contacto y botón de WhatsApp",
       "Carga rápida en cualquier dispositivo",
       "Publicada en tu propio dominio con certificado SSL",
@@ -72,7 +72,6 @@ export const SERVICE_PAGES = [
       ["¿Sirve para mis anuncios en redes sociales o Google?", "Sí, es su uso más común: dirigir el tráfico de tus anuncios a una página diseñada para convertir esas visitas en contactos."],
       ["¿Cuánto tarda en estar lista?", "Es nuestro servicio de arranque más rápido. Desde la primera reunión te damos una fecha de entrega clara."],
       ["¿Puedo medir cuántas personas me contactan?", "Sí. Dejamos la analítica configurada para que veas cuántas personas visitan tu página y cuántas te contactan."],
-      ["¿Puedo convertirla después en un sitio completo?", "Sí. Tu landing puede ser el punto de partida de un sitio corporativo o de una tienda en línea cuando lo necesites."],
     ],
     formService: "Landing page",
     cardText: "Una página enfocada en un solo objetivo, lista en poco tiempo.",
@@ -90,12 +89,13 @@ export const SERVICE_PAGES = [
       { k: "perfil_02", title: "Marcas que venden por redes", text: "Reciben pedidos por mensaje y necesitan un catálogo ordenado con pago en línea para vender sin tanta conversación." },
       { k: "perfil_03", title: "Productores y fabricantes", text: "Buscan vender directo al cliente final con su propia marca y sus propias reglas." },
     ],
+    // TODO: confirmar si el panel permite gestionar pedidos, variantes (tallas, colores) o inventario.
     includes: [
-      "Catálogo de productos con fotos, variantes y precios",
+      "Catálogo de productos con fotos y precios",
       "Carrito de compras y pagos en línea",
-      "Panel para administrar productos y pedidos",
+      "Panel para administrar tus productos",
       "Diseño 100% personalizado con tu marca",
-      "Adaptada a celulares, donde ocurre la mayoría de las compras",
+      "Adaptada a celulares, tablets y computadoras",
       "Optimizada para que tus productos aparezcan en Google",
       "Certificado SSL y formularios protegidos",
       "Analítica para medir visitas y ventas",
@@ -103,9 +103,9 @@ export const SERVICE_PAGES = [
     faq: [
       // TODO: confirmar qué pasarelas de pago integran (y si aceptan tarjeta, transferencia o pago en tienda).
       ["¿Puedo cobrar en línea?", "Sí. Integramos pagos en línea en tu tienda y elegimos contigo la opción que mejor se adapte a tu negocio."],
-      ["¿Puedo administrar mis productos yo mismo?", "Sí. Desde un panel sencillo das de alta productos, cambias precios y fotos, y consultas tus pedidos."],
+      ["¿Puedo administrar mis productos yo mismo?", "Sí. Desde un panel sencillo das de alta productos y cambias precios y fotos sin saber programar."],
       ["¿Cuánto cuesta una tienda en línea?", "Se cotiza según el tamaño de tu catálogo y las funciones que necesites. Cuéntanos tu proyecto y te enviamos una propuesta sin costo ni compromiso."],
-      ["¿Mi tienda será mía o rento una plataforma?", "Es tuya: te entregamos el código, el dominio, los accesos y la documentación. Sin ataduras ni cajas negras."],
+      ["¿De quién es la tienda al terminar?", "Tuya: te entregamos el código, el dominio, los accesos y la documentación. Sin ataduras ni cajas negras."],
       ["¿Qué pasa con la tienda después del lanzamiento?", "Puedes contratar el plan de hosting y mantenimiento para que se mantenga en línea, segura, respaldada y actualizada."],
     ],
     formService: "Tienda en línea",
@@ -121,7 +121,7 @@ export const SERVICE_PAGES = [
     lead: "Cuando alguien busca un restaurante, una clínica o un despacho cerca, decide en segundos. Tu sitio le muestra qué ofreces, dónde estás, a qué hora abres y cómo contactarte de inmediato.",
     audience: [
       { k: "perfil_01", title: "Restaurantes y cafeterías", text: "Menú, horarios, ubicación y un botón para reservar o pedir por WhatsApp." },
-      { k: "perfil_02", title: "Clínicas y consultorios", text: "Servicios, especialistas y una forma sencilla de agendar o pedir informes." },
+      { k: "perfil_02", title: "Clínicas y consultorios", text: "Servicios, especialistas y una forma directa de pedir informes o una cita." },
       { k: "perfil_03", title: "Despachos y servicios profesionales", text: "Áreas de práctica, experiencia y contacto directo para quien necesita ayuda pronto." },
       { k: "perfil_04", title: "Comercios de barrio", text: "Talleres, estéticas, gimnasios y tiendas que quieren aparecer cuando los buscan cerca." },
     ],
@@ -137,7 +137,7 @@ export const SERVICE_PAGES = [
     faq: [
       ["¿Me ayudará a aparecer cuando me busquen cerca?", "Lo dejamos optimizado para Google, con tu ubicación, horarios y servicios claros, que es la base para que te encuentren en búsquedas locales."],
       ["¿Mis clientes pueden escribirme por WhatsApp?", "Sí. Incluimos un botón de WhatsApp para que te contacten en un toque desde su celular."],
-      ["¿Puedo cambiar mis horarios o mi menú?", "Sí. Puedes pedirnos los cambios o, si lo prefieres, incluimos un panel sencillo para que los hagas tú."],
+      ["¿Puedo cambiar mis horarios o mi menú?", "Sí. El plan de hosting y mantenimiento incluye horas de soporte para cambios como horarios, menú o precios."],
       ["¿Cuánto cuesta un sitio para mi negocio?", "Se cotiza según las secciones y funciones que necesites. Cuéntanos de tu negocio y te enviamos una propuesta sin costo ni compromiso."],
     ],
     formService: "Sitio para negocio local",
@@ -149,7 +149,7 @@ export const SERVICE_PAGES = [
     name: "Hosting y mantenimiento",
     title: "Hosting y mantenimiento web administrado | ScaleGrid Tech",
     description: "Hosting administrado, dominio, certificado SSL, respaldos, actualizaciones y monitoreo para que tu sitio esté siempre en línea y seguro. Plan mensual.",
-    h1: "Hosting y mantenimiento web para que tu sitio nunca se detenga",
+    h1: "Hosting y mantenimiento web para que tu sitio siga en línea y al día",
     lead: "Publicar el sitio es el inicio. Nos encargamos del servidor, el dominio, la seguridad, los respaldos y las actualizaciones para que tú te dediques a tu negocio.",
     audience: [
       { k: "perfil_01", title: "Clientes que estrenan sitio", text: "Quieren que su sitio nuevo se mantenga rápido, seguro y actualizado sin preocuparse por la parte técnica." },
@@ -169,6 +169,7 @@ export const SERVICE_PAGES = [
       ["¿Qué incluye el plan de mantenimiento?", "Hosting administrado, dominio, certificado SSL, respaldos, actualizaciones, monitoreo y horas de soporte para cambios y mejoras."],
       ["¿Cómo se paga?", "Es un plan mensual. Te enviamos una propuesta según el tamaño de tu sitio y el soporte que necesites."],
       ["¿Qué pasa si mi sitio se cae?", "Lo monitoreamos para detectar fallas y, si ocurre un problema, contamos con respaldos para restablecerlo."],
+      // TODO: confirmar si dan mantenimiento a sitios hechos por terceros.
       ["¿Pueden mantener un sitio que no hicieron ustedes?", "Escríbenos con los detalles de tu sitio y revisamos si podemos hacernos cargo de él."],
       ["¿Si dejo el plan, pierdo mi sitio?", "No. Tu sitio, tu dominio y tus accesos son tuyos; te los entregamos para que sigas con quien prefieras."],
     ],
