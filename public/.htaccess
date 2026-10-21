@@ -1,0 +1,7 @@
+# Dominio canónico: www.scalegridtech.com → scalegridtech.com (301).
+# http → https ya lo resuelve Hostinger.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.scalegridtech\.com$ [NC]
+  RewriteRule ^(.*)$ https://scalegridtech.com/$1 [R=301,L]
+</IfModule>

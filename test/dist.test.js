@@ -57,6 +57,12 @@ test("las páginas muestran Ciudad Juárez como ubicación", () => {
   }
 });
 
+test(".htaccess redirige www al dominio sin www con 301", () => {
+  const htaccess = readFileSync(join(DIST, ".htaccess"), "utf8");
+  assert.match(htaccess, /RewriteCond %\{HTTP_HOST\} \^www\\\.scalegridtech\\\.com\$ \[NC\]/);
+  assert.match(htaccess, /RewriteRule \^\(\.\*\)\$ https:\/\/scalegridtech\.com\/\$1 \[R=301,L\]/);
+});
+
 test("sitemap.xml y robots.txt", () => {
   const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
   assert.equal([...sitemap.matchAll(/<loc>/g)].length, 6);
