@@ -29,7 +29,7 @@ export default function ServicePage({ page, service, onServiceChange }) {
         </div>
       </section>
 
-      <section className="sec" id="para-quien">
+      <section className={`sec${page.audience.length === 4 ? " aud-4" : ""}`} id="para-quien">
         <div className="wrap sec-inner">
           <SectionHead idx="01" title="¿Para quién es?" sub="Pensado para negocios como el tuyo." />
           <CapGrid items={page.audience.map((a) => ({ ...a, icon: PERSON_ICON }))} />
