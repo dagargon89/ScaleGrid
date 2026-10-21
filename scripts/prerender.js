@@ -16,7 +16,7 @@ for (const route of ROUTES) {
     // Funciones como reemplazo: evitan que "$&" o "$1" en el contenido se interpreten.
     const html = template
       .replace("<!--app-head-->", () => headTags(route))
-      .replace("<!--app-html-->", () => render(route.path));
+      .replace('<div id="root"><!--app-html-->', () => `<div id="root" data-route="${route.path}">${render(route.path)}`);
     const dir = join(dist, route.path);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "index.html"), html);

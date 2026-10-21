@@ -4,9 +4,11 @@ import "./styles/styles.css";
 import App from "./App.jsx";
 
 const container = document.getElementById("root");
+// data-route es la página que dibujó el prerender: hidratar con la misma ruta
+// evita desajustes con URLs equivalentes (/x/index.html, mayúsculas…).
 const app = (
   <StrictMode>
-    <App path={window.location.pathname} />
+    <App path={container.dataset.route ?? window.location.pathname} />
   </StrictMode>
 );
 

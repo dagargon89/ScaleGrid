@@ -18,7 +18,7 @@ export const ROUTES = [
 ];
 
 export function findRoute(pathname) {
-  let path = (pathname || "/").toLowerCase();
+  let path = (pathname || "/").toLowerCase().replace(/index\.html$/, "");
   if (!path.endsWith("/")) path += "/";
   return ROUTES.find((r) => r.path === path) ?? ROUTES[0];
 }

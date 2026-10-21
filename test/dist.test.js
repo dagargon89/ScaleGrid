@@ -16,7 +16,9 @@ for (const route of ROUTES) {
     assert.ok(existsSync(file), `no existe ${file}`);
     const html = readFileSync(file, "utf8");
 
-    const root = html.match(/<div id="root">([\s\S]*)<\/div>\s*<\/body>/);
+    // data-route le dice al cliente qué página dibujó el servidor, sea cual sea la URL.
+    assert.ok(html.includes(`<div id="root" data-route="${route.path}">`), "data-route");
+    const root = html.match(/<div id="root"[^>]*>([\s\S]*)<\/div>\s*<\/body>/);
     assert.ok(root && root[1].trim().length > 0, "#root vacío");
     const h1 = route.service ? getServicePage(route.service).h1 : "Infraestructura digital que";
     assert.ok(root[1].includes(h1), `falta el h1 "${h1}"`);

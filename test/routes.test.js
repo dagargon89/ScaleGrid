@@ -10,7 +10,7 @@ test("hay 6 rutas: home y las 5 landings con barra final", () => {
 });
 
 test("findRoute tolera barra final y mayúsculas", () => {
-  for (const p of ["/tiendas-en-linea", "/tiendas-en-linea/", "/TIENDAS-EN-LINEA/"]) {
+  for (const p of ["/tiendas-en-linea", "/tiendas-en-linea/", "/TIENDAS-EN-LINEA/", "/tiendas-en-linea/index.html"]) {
     assert.equal(findRoute(p).service, "tiendas-en-linea", p);
   }
 });
