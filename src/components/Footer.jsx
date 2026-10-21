@@ -37,8 +37,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="foot-bottom">
-          <span suppressHydrationWarning>© {new Date().getFullYear()} ScaleGrid Tech Studio — Confidencial</span>
-          <span>// Deep Slate &amp; Emerald · Modular Pipeline Dragon</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} ScaleGrid Tech</span>
         </div>
       </div>
     </footer>

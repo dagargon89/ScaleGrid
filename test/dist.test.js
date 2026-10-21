@@ -34,6 +34,21 @@ for (const route of ROUTES) {
   });
 }
 
+test("los contadores de la home traen su valor final en el HTML", () => {
+  const html = readFileSync(join(DIST, "index.html"), "utf8");
+  const counters = [...html.matchAll(/data-count="([^"]+)" data-suffix="([^"]*)">([^<]*)</g)];
+  assert.equal(counters.length, 4);
+  for (const [, count, suffix, text] of counters) assert.equal(text, count + suffix);
+});
+
+test("el pie no muestra notas internas", () => {
+  for (const route of ROUTES) {
+    const html = readFileSync(fileFor(route), "utf8");
+    assert.ok(!html.includes("Confidencial"), `${route.path}: "Confidencial"`);
+    assert.ok(!html.includes("Modular Pipeline Dragon"), `${route.path}: nota de diseño`);
+  }
+});
+
 test("sitemap.xml y robots.txt", () => {
   const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
   assert.equal([...sitemap.matchAll(/<loc>/g)].length, 6);
