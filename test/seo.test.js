@@ -1,13 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ROUTES, findRoute } from "../src/routes.js";
-import { headTags, jsonLd, sitemapXml, serializeJsonLd } from "../src/seo.js";
+import { getRoutes, findRoute } from "../src/routes.js";
+import { headTags, jsonLd, sitemapXml, serializeJsonLd, comingSoonRedirects } from "../src/seo.js";
+import { SERVICE_PAGES } from "../src/content/services.js";
 import { getServicePage } from "../src/content/services.js";
 
+const ROUTES = getRoutes(false);
+const SOON = getRoutes(true)[0];
 const LD_RE = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
 
 test("headTags incluye canonical y og:image absolutos", () => {
-  const html = headTags(findRoute("/landing-pages/"));
+  const html = headTags(findRoute("/landing-pages/", ROUTES));
   assert.ok(html.includes('<link rel="canonical" href="https://scalegridtech.com/landing-pages/">'));
   assert.ok(html.includes('<meta property="og:image" content="https://scalegridtech.com/logo.png">'));
   assert.ok(html.includes('<meta property="og:url" content="https://scalegridtech.com/landing-pages/">'));
@@ -47,7 +50,7 @@ test("jsonLd de la home: ProfessionalService + FAQPage", () => {
 });
 
 test("jsonLd de una landing: Service + FAQPage con sus respuestas", () => {
-  const route = findRoute("/tiendas-en-linea/");
+  const route = findRoute("/tiendas-en-linea/", ROUTES);
   const page = getServicePage("tiendas-en-linea");
   const ld = jsonLd(route);
   assert.deepEqual(ld.map((o) => o["@type"]), ["Service", "FAQPage"]);
@@ -60,7 +63,23 @@ test("jsonLd de una landing: Service + FAQPage con sus respuestas", () => {
 });
 
 test("sitemapXml lista las 6 URLs absolutas", () => {
-  const locs = [...sitemapXml().matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  const locs = [...sitemapXml(ROUTES).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs.length, 6);
   for (const l of locs) assert.ok(l.startsWith("https://scalegridtech.com/"), l);
+});
+
+test("modo próximamente: JSON-LD solo con ProfessionalService", () => {
+  assert.deepEqual(jsonLd(SOON).map((o) => o["@type"]), ["ProfessionalService"]);
+  assert.ok(headTags(SOON).includes('<link rel="canonical" href="https://scalegridtech.com/">'));
+});
+
+test("modo próximamente: sitemap con una sola URL", () => {
+  assert.equal([...sitemapXml(getRoutes(true)).matchAll(/<loc>/g)].length, 1);
+});
+
+test("comingSoonRedirects manda las 5 landings a / con 302", () => {
+  const rules = comingSoonRedirects();
+  assert.ok(rules.includes("<IfModule mod_rewrite.c>"));
+  assert.ok(rules.includes("[R=302,L]"));
+  for (const p of SERVICE_PAGES) assert.ok(rules.includes(p.slug), p.slug);
 });

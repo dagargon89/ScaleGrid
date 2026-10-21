@@ -1,6 +1,6 @@
 // Etiquetas del <head>, datos estructurados (JSON-LD) y sitemap de cada ruta.
 import { SITE_URL, ROUTES } from "./routes.js";
-import { getServicePage } from "./content/services.js";
+import { getServicePage, SERVICE_PAGES } from "./content/services.js";
 import { HOME_FAQ } from "./content/faq.js";
 import { CONTACT_EMAIL } from "./config.js";
 
@@ -26,24 +26,22 @@ export function jsonLd(route) {
   const url = SITE_URL + route.path;
   const page = route.service && getServicePage(route.service);
   if (!page) {
-    return [
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        name: "ScaleGrid Tech",
-        url,
-        logo: OG_IMAGE,
-        email: CONTACT_EMAIL,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Ciudad Juárez",
-          addressRegion: "Chihuahua",
-          addressCountry: "MX",
-        },
-        areaServed: "MX",
+    const business = {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      name: "ScaleGrid Tech",
+      url,
+      logo: OG_IMAGE,
+      email: CONTACT_EMAIL,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Ciudad Juárez",
+        addressRegion: "Chihuahua",
+        addressCountry: "MX",
       },
-      faqPage(HOME_FAQ),
-    ];
+      areaServed: "MX",
+    };
+    return route.comingSoon ? [business] : [business, faqPage(HOME_FAQ)];
   }
   return [
     {
@@ -77,7 +75,19 @@ export function headTags(route) {
   ].join("\n  ");
 }
 
-export function sitemapXml() {
-  const urls = ROUTES.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join("\n");
+export function sitemapXml(routes = ROUTES) {
+  const urls = routes.map((r) => `  <url><loc>${SITE_URL}${r.path}</loc></url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+// Modo próximamente: las landings redirigen temporalmente (302) a la página única.
+export function comingSoonRedirects() {
+  const slugs = SERVICE_PAGES.map((p) => p.slug).join("|");
+  return [
+    "<IfModule mod_rewrite.c>",
+    "  RewriteEngine On",
+    `  RewriteRule ^(${slugs})/?$ / [R=302,L]`,
+    "</IfModule>",
+    "",
+  ].join("\n");
 }
