@@ -6,13 +6,7 @@ const LINES = [
   { text: "✓ landing_pages .... listo", kind: "ok" },
   { text: "◌ contenido ........ en progreso", kind: "wip" },
 ];
-const CELLS = 18;
 const START_PCT = 78;
-
-const bar = (pct) => {
-  const full = Math.round((CELLS * pct) / 100);
-  return `[${"█".repeat(full)}${"░".repeat(CELLS - full)}] ${pct}%`;
-};
 
 // Terminal de la página "próximamente". El servidor la dibuja completa (la leen
 // buscadores y se ve sin JS); en el navegador escribe las líneas y avanza la barra
@@ -59,7 +53,12 @@ export default function BuildTerminal() {
       <div className="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>scalegrid@build</span></div>
       <div className="term-body" aria-hidden="true">
         {LINES.map((l, i) => <div className={l.kind} key={l.text}>{typed[i] || " "}</div>)}
-        <div className="pbar">{bar(pct)}<span className="caret"></span></div>
+        {/* Barra con elementos (no caracteres de bloque): se ve igual con cualquier fuente. */}
+        <div className="pbar">
+          <span className="pbar-track"><span className="pbar-fill" style={{ width: `${pct}%` }}></span></span>
+          <span>{`${pct}%`}</span>
+          <span className="caret"></span>
+        </div>
       </div>
     </div>
   );

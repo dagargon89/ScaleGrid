@@ -90,6 +90,13 @@ describe("modo próximamente", { skip: !COMING_SOON }, () => {
     }
   });
 
+  test("la barra de progreso es un elemento, no caracteres de bloque", () => {
+    const page = html();
+    assert.ok(!/[█░]/.test(page), "caracteres █/░ dependen de la fuente de respaldo");
+    assert.match(page, /class="pbar-fill" style="width:78%"/);
+    assert.ok(page.includes("78%</span>"), "porcentaje visible");
+  });
+
   test("no se publican las landings", () => {
     for (const p of SERVICE_PAGES) assert.ok(!existsSync(join(DIST, p.slug)), p.slug);
   });
