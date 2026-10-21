@@ -38,6 +38,12 @@ test("jsonLd de la home: ProfessionalService + FAQPage", () => {
   assert.deepEqual(ld.map((o) => o["@type"]), ["ProfessionalService", "FAQPage"]);
   assert.equal(ld[1].mainEntity.length, 5);
   assert.equal(ld[0].url, "https://scalegridtech.com/");
+  assert.deepEqual(ld[0].address, {
+    "@type": "PostalAddress",
+    addressLocality: "Ciudad Juárez",
+    addressRegion: "Chihuahua",
+    addressCountry: "MX",
+  });
 });
 
 test("jsonLd de una landing: Service + FAQPage con sus respuestas", () => {

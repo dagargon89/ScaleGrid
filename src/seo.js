@@ -34,7 +34,13 @@ export function jsonLd(route) {
         url,
         logo: OG_IMAGE,
         email: CONTACT_EMAIL,
-        areaServed: "Ciudad de México y remoto",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Ciudad Juárez",
+          addressRegion: "Chihuahua",
+          addressCountry: "MX",
+        },
+        areaServed: "MX",
       },
       faqPage(HOME_FAQ),
     ];

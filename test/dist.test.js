@@ -49,6 +49,14 @@ test("el pie no muestra notas internas", () => {
   }
 });
 
+test("las páginas muestran Ciudad Juárez como ubicación", () => {
+  for (const route of ROUTES) {
+    const html = readFileSync(fileFor(route), "utf8");
+    assert.ok(html.includes("Ciudad Juárez"), route.path);
+    assert.ok(!html.includes("Ciudad de México"), route.path);
+  }
+});
+
 test("sitemap.xml y robots.txt", () => {
   const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
   assert.equal([...sitemap.matchAll(/<loc>/g)].length, 6);

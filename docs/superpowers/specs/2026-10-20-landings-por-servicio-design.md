@@ -108,7 +108,7 @@ Por página (inyectado por `prerender.js` en el `<head>` de la plantilla):
 - `og:title`, `og:description`, `og:url`, `og:type`, `og:locale`,
   `og:image` absoluta (`https://scalegridtech.com/logo.png`).
 - JSON-LD:
-  - Home: `ProfessionalService` (nombre, URL, logo, correo, área "Ciudad de México · remoto") + `FAQPage` con la FAQ de la home.
+  - Home: `ProfessionalService` (nombre, URL, logo, correo, dirección "Ciudad Juárez, Chihuahua, MX", área de servicio México) + `FAQPage` con la FAQ de la home.
   - Landings: `Service` (nombre, descripción, proveedor) + `FAQPage` con su FAQ.
 
 `public/robots.txt` agrega `Sitemap: https://scalegridtech.com/sitemap.xml`.

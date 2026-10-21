@@ -62,7 +62,7 @@ export default function Contact({ service, onServiceChange }) {
             <div className="cinfo">
               <div className="row"><span className="ic">@</span><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
               <div className="row"><span className="ic">#</span><span>Respuesta en menos de 24 h hábiles</span></div>
-              <div className="row"><span className="ic">⊚</span><span>Ciudad de México · Remoto global</span></div>
+              <div className="row"><span className="ic">⊚</span><span>Ciudad Juárez, Chihuahua · Remoto en todo México</span></div>
             </div>
           </div>
 
