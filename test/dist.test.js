@@ -1,44 +1,48 @@
 // Revisa el resultado de `npm run build`. Correr con `npm run test:dist` después del build.
-import { test } from "node:test";
+import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, SITE_URL } from "../src/routes.js";
-import { getServicePage } from "../src/content/services.js";
+import { getServicePage, SERVICE_PAGES } from "../src/content/services.js";
+import { COMING_SOON } from "../src/config.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const fileFor = (route) => join(DIST, route.path, "index.html");
 
-for (const route of ROUTES) {
-  test(`dist${route.path}index.html está prerenderizado`, () => {
-    const file = fileFor(route);
-    assert.ok(existsSync(file), `no existe ${file}`);
-    const html = readFileSync(file, "utf8");
+// Las pruebas revisan el modo con el que se hizo el build (COMING_SOON en config.js).
+describe("sitio completo", { skip: COMING_SOON }, () => {
+  for (const route of ROUTES) {
+    test(`dist${route.path}index.html está prerenderizado`, () => {
+      const file = fileFor(route);
+      assert.ok(existsSync(file), `no existe ${file}`);
+      const html = readFileSync(file, "utf8");
 
-    // data-route le dice al cliente qué página dibujó el servidor, sea cual sea la URL.
-    assert.ok(html.includes(`<div id="root" data-route="${route.path}">`), "data-route");
-    const root = html.match(/<div id="root"[^>]*>([\s\S]*)<\/div>\s*<\/body>/);
-    assert.ok(root && root[1].trim().length > 0, "#root vacío");
-    const h1 = route.service ? getServicePage(route.service).h1 : "Infraestructura digital que";
-    assert.ok(root[1].includes(h1), `falta el h1 "${h1}"`);
+      // data-route le dice al cliente qué página dibujó el servidor, sea cual sea la URL.
+      assert.ok(html.includes(`<div id="root" data-route="${route.path}">`), "data-route");
+      const root = html.match(/<div id="root"[^>]*>([\s\S]*)<\/div>\s*<\/body>/);
+      assert.ok(root && root[1].trim().length > 0, "#root vacío");
+      const h1 = route.service ? getServicePage(route.service).h1 : "Infraestructura digital que";
+      assert.ok(root[1].includes(h1), `falta el h1 "${h1}"`);
 
-    assert.ok(html.includes(`<title>${route.title}</title>`), "title");
-    assert.ok(html.includes(`<link rel="canonical" href="${SITE_URL}${route.path}">`), "canonical");
-    assert.ok(html.includes('<script type="application/ld+json">'), "JSON-LD");
-    assert.ok(!html.includes("<!--app-head-->") && !html.includes("<!--app-html-->"), "marcadores sin reemplazar");
+      assert.ok(html.includes(`<title>${route.title}</title>`), "title");
+      assert.ok(html.includes(`<link rel="canonical" href="${SITE_URL}${route.path}">`), "canonical");
+      assert.ok(html.includes('<script type="application/ld+json">'), "JSON-LD");
+      assert.ok(!html.includes("<!--app-head-->") && !html.includes("<!--app-html-->"), "marcadores sin reemplazar");
 
-    for (const [, asset] of html.matchAll(/(?:src|href)="\/(assets\/[^"]+)"/g)) {
-      assert.ok(existsSync(join(DIST, asset)), `asset inexistente: ${asset}`);
-    }
+      for (const [, asset] of html.matchAll(/(?:src|href)="\/(assets\/[^"]+)"/g)) {
+        assert.ok(existsSync(join(DIST, asset)), `asset inexistente: ${asset}`);
+      }
+    });
+  }
+
+  test("los contadores de la home traen su valor final en el HTML", () => {
+    const html = readFileSync(join(DIST, "index.html"), "utf8");
+    const counters = [...html.matchAll(/data-count="([^"]+)" data-suffix="([^"]*)">([^<]*)</g)];
+    assert.equal(counters.length, 4);
+    for (const [, count, suffix, text] of counters) assert.equal(text, count + suffix);
   });
-}
-
-test("los contadores de la home traen su valor final en el HTML", () => {
-  const html = readFileSync(join(DIST, "index.html"), "utf8");
-  const counters = [...html.matchAll(/data-count="([^"]+)" data-suffix="([^"]*)">([^<]*)</g)];
-  assert.equal(counters.length, 4);
-  for (const [, count, suffix, text] of counters) assert.equal(text, count + suffix);
 });
 
 test("el pie no muestra notas internas", () => {
@@ -65,7 +69,35 @@ test(".htaccess redirige www al dominio sin www con 301", () => {
 
 test("sitemap.xml y robots.txt", () => {
   const sitemap = readFileSync(join(DIST, "sitemap.xml"), "utf8");
-  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 6);
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, ROUTES.length);
   const robots = readFileSync(join(DIST, "robots.txt"), "utf8");
   assert.ok(robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`));
+});
+
+describe("modo próximamente", { skip: !COMING_SOON }, () => {
+  const html = () => readFileSync(join(DIST, "index.html"), "utf8");
+
+  test("dist/index.html es la página próximamente", () => {
+    const page = html();
+    assert.ok(page.includes('<div id="root" data-route="/">'));
+    assert.ok(page.includes("<title>ScaleGrid Tech | Desarrollo web en Ciudad Juárez</title>"));
+    assert.ok(page.includes("Estamos construyendo nuestro nuevo sitio."));
+    assert.ok(page.includes("npm run build scalegridtech.com"));
+    assert.ok(page.includes('id="f_email"'), "formulario de contacto");
+    assert.ok(!page.includes('href="/#servicios"'), "enlaces del sitio completo");
+    for (const [, asset] of page.matchAll(/(?:src|href)="\/(assets\/[^"]+)"/g)) {
+      assert.ok(existsSync(join(DIST, asset)), `asset inexistente: ${asset}`);
+    }
+  });
+
+  test("no se publican las landings", () => {
+    for (const p of SERVICE_PAGES) assert.ok(!existsSync(join(DIST, p.slug)), p.slug);
+  });
+
+  test(".htaccess manda las landings a / con 302", () => {
+    const htaccess = readFileSync(join(DIST, ".htaccess"), "utf8");
+    assert.ok(htaccess.includes("^www\\.scalegridtech\\.com$"), "regla de www");
+    assert.ok(htaccess.includes("[R=302,L]"));
+    for (const p of SERVICE_PAGES) assert.ok(htaccess.includes(p.slug), p.slug);
+  });
 });

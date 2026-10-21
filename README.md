@@ -75,6 +75,18 @@ npm run build
 npm run test:dist   # revisa el HTML generado en dist/
 ```
 
+## Modo próximamente
+
+Mientras el contenido no esté listo, `COMING_SOON = true` en `src/config.js`
+publica solo una página "próximamente" en `/` (con formulario de contacto). El
+build no genera las landings, el sitemap queda con `/` y el `.htaccess` redirige
+las landings a `/` con un 302 temporal.
+
+- **Volver al sitio completo:** `COMING_SOON = false`, commit y push a `main`.
+- **Ver el sitio completo en local mientras tanto:** cambia `COMING_SOON` a
+  `false` solo en tu máquina, corre `npm run dev` y no lo commitees.
+- `npm run test:dist` revisa el modo con el que se hizo el build.
+
 ## Publicar (Hostinger)
 
 En la configuración del despliegue:

@@ -1,10 +1,11 @@
 // Post-build: escribe el HTML de cada ruta (dist/<ruta>/index.html) y el sitemap.
 // Corre después de `vite build` y `vite build --ssr src/entry-server.jsx --outDir dist-ssr`.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ROUTES } from "../src/routes.js";
-import { headTags, sitemapXml } from "../src/seo.js";
+import { comingSoonRedirects, headTags, sitemapXml } from "../src/seo.js";
+import { COMING_SOON } from "../src/config.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(root, "dist");
@@ -29,3 +30,8 @@ for (const route of ROUTES) {
 
 writeFileSync(join(dist, "sitemap.xml"), sitemapXml());
 console.log("prerender: sitemap.xml");
+
+if (COMING_SOON) {
+  appendFileSync(join(dist, ".htaccess"), "\n" + comingSoonRedirects());
+  console.log("prerender: .htaccess (próximamente)");
+}
