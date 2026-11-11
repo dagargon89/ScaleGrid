@@ -6,6 +6,8 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import HomePage from "./pages/HomePage";
 import ServicePage from "./pages/ServicePage";
 import ComingSoonPage from "./pages/ComingSoonPage";
+import MaintenancePage from "./pages/MaintenancePage";
+import NotFoundPage from "./pages/NotFoundPage";
 import { findRoute } from "./routes";
 import { FORM_SERVICES, getServicePage } from "./content/services";
 import { useReveal } from "./hooks/useReveal";
@@ -21,12 +23,14 @@ export default function App({ path }) {
   useReveal();
 
   // Modo próximamente: página única, sin el header ni el footer del sitio.
-  if (route.comingSoon) {
+  if (route.comingSoon || route.maintenance) {
     return (
-      <>
-        <ComingSoonPage service={service} onServiceChange={setService} />
+      <div className="lx">
+        {route.maintenance
+          ? <MaintenancePage />
+          : <ComingSoonPage service={service} onServiceChange={setService} />}
         <WhatsAppButton />
-      </>
+      </div>
     );
   }
 
@@ -36,7 +40,9 @@ export default function App({ path }) {
       <Header onMenuOpen={() => setDrawerOpen(true)} />
       <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <main>
-        {page
+        {route.notFound
+          ? <NotFoundPage />
+          : page
           ? <ServicePage page={page} service={service} onServiceChange={setService} />
           : <HomePage service={service} onServiceChange={setService} />}
       </main>

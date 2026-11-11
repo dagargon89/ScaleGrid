@@ -28,7 +28,7 @@ export default function ComingSoonPage({ service, onServiceChange }) {
       <header id="top">
         <div className="wrap nav">
           <Brand />
-          <a href="#contacto" className="btn btn-primary soon-cta">contactanos()</a>
+          <a href="#contacto" className="btn btn-primary soon-cta">Contáctanos</a>
         </div>
       </header>
 
@@ -38,7 +38,7 @@ export default function ComingSoonPage({ service, onServiceChange }) {
           <div className="glow"></div>
           <div className="wrap soon-inner">
             <div className="soon-copy">
-              <span className="tagline">// nuevo_sitio · en_construcción</span>
+              <span className="cs-eyebrow">Nuevo sitio en construcción</span>
               <h1 ref={titleRef}>Estamos construyendo nuestro nuevo sitio.</h1>
               <p className="lead">Mientras lo terminamos, seguimos trabajando: diseñamos y desarrollamos landing pages, sitios corporativos y tiendas en línea. Cuéntanos tu proyecto y te respondemos en menos de 24 h hábiles.</p>
               <ul className="soon-chips">

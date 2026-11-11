@@ -84,3 +84,16 @@ test("comingSoonRedirects manda las 8 landings a / con 302", () => {
   assert.ok(rules.includes("https://scalegridtech.com/ [R=302,L]"));
   for (const p of SERVICE_PAGES) assert.ok(rules.includes(p.slug), p.slug);
 });
+
+test("mantenimiento y 404 no se indexan ni llevan canonical o JSON-LD", () => {
+  for (const route of [getRoutes(false, true)[0], findRoute("/no-existe/", ROUTES)]) {
+    const html = headTags(route);
+    assert.ok(html.includes('<meta name="robots" content="noindex">'));
+    assert.ok(!html.includes("canonical"));
+    assert.ok(!html.includes("ld+json"));
+  }
+});
+
+test("el sitemap no incluye la página 404", () => {
+  assert.ok(!sitemapXml(ROUTES).includes("404"));
+});

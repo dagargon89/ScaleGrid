@@ -19,8 +19,9 @@ test("findRoute tolera barra final y mayúsculas", () => {
   }
 });
 
-test("findRoute cae en la home ante rutas desconocidas o vacías", () => {
-  assert.equal(findRoute("/no-existe/", SITE).path, "/");
+test("findRoute manda la ruta vacía a la home y las desconocidas al 404", () => {
+  assert.equal(findRoute("/no-existe/", SITE).notFound, true);
+  assert.equal(findRoute("/404.html", SITE).notFound, true);
   assert.equal(findRoute("", SITE).path, "/");
 });
 
@@ -41,4 +42,13 @@ test("modo próximamente: una sola ruta / con su metadata", () => {
 
 test("modo próximamente: cualquier ruta muestra la página próximamente", () => {
   for (const p of ["/", "/tiendas-en-linea/", "/x"]) assert.equal(findRoute(p, SOON).comingSoon, true, p);
+});
+
+test("modo mantenimiento: una sola ruta /, sin indexar, y tiene prioridad sobre próximamente", () => {
+  for (const routes of [getRoutes(false, true), getRoutes(true, true)]) {
+    assert.equal(routes.length, 1);
+    assert.equal(routes[0].maintenance, true);
+    assert.equal(routes[0].noindex, true);
+    for (const p of ["/", "/tiendas-en-linea/", "/x"]) assert.equal(findRoute(p, routes).maintenance, true, p);
+  }
 });

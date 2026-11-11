@@ -2,12 +2,12 @@ import { useEffect } from "react";
 import Brand from "./Brand";
 
 const LINKS = [
-  ["/", "inicio"],
-  ["/#servicios", "servicios"],
-  ["/#proceso", "proceso"],
-  ["/#planes", "planes"],
-  ["/#incluye", "incluye"],
-  ["#contacto", "contacto"],
+  ["/", "Inicio"],
+  ["/#servicios", "Servicios"],
+  ["/#proceso", "Proceso"],
+  ["/#planes", "Planes"],
+  ["/#incluye", "Qué incluye"],
+  ["#contacto", "Contacto"],
 ];
 
 export default function MobileDrawer({ open, onClose }) {

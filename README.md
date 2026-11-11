@@ -87,6 +87,20 @@ las landings a `/` con un 302 temporal.
   `false` solo en tu máquina, corre `npm run dev` y no lo commitees.
 - `npm run test:dist` revisa el modo con el que se hizo el build.
 
+## Modo mantenimiento
+
+`MAINTENANCE = true` en `src/config.js` publica solo una página "en mantenimiento"
+en `/`, sin formulario y marcada como `noindex`. Funciona igual que el modo
+próximamente (una sola página, las landings redirigen a `/` con 302) y tiene
+prioridad sobre `COMING_SOON`. Para volver, regresa `MAINTENANCE` a `false`,
+commit y push a `main`.
+
+## Página 404
+
+Con el sitio completo, el build escribe `dist/404.html` y agrega
+`ErrorDocument 404 /404.html` al `.htaccess`, así que Apache la sirve con el
+código 404 para cualquier ruta que no exista. No aparece en el sitemap.
+
 ## Publicar (Hostinger)
 
 En la configuración del despliegue:

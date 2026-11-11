@@ -6,13 +6,21 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, SITE_URL } from "../src/routes.js";
 import { getServicePage, SERVICE_PAGES } from "../src/content/services.js";
-import { COMING_SOON } from "../src/config.js";
+import { COMING_SOON, MAINTENANCE } from "../src/config.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const fileFor = (route) => join(DIST, route.path, "index.html");
 
 // Las pruebas revisan el modo con el que se hizo el build (COMING_SOON en config.js).
-describe("sitio completo", { skip: COMING_SOON }, () => {
+describe("sitio completo", { skip: COMING_SOON || MAINTENANCE }, () => {
+  test("dist/404.html existe, no se indexa y Apache la usa como página de error", () => {
+    const html = readFileSync(join(DIST, "404.html"), "utf8");
+    assert.ok(html.includes("Esta página no existe."));
+    assert.ok(html.includes('<meta name="robots" content="noindex">'));
+    assert.ok(readFileSync(join(DIST, ".htaccess"), "utf8").includes("ErrorDocument 404 /404.html"));
+  });
+
+
   for (const route of ROUTES) {
     test(`dist${route.path}index.html está prerenderizado`, () => {
       const file = fileFor(route);
@@ -74,7 +82,7 @@ test("sitemap.xml y robots.txt", () => {
   assert.ok(robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`));
 });
 
-describe("modo próximamente", { skip: !COMING_SOON }, () => {
+describe("modo próximamente", { skip: !COMING_SOON || MAINTENANCE }, () => {
   const html = () => readFileSync(join(DIST, "index.html"), "utf8");
 
   test("dist/index.html es la página próximamente", () => {

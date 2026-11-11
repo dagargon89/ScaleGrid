@@ -61,6 +61,14 @@ export function headTags(route) {
   const url = SITE_URL + route.path;
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description);
+  // Mantenimiento y 404: sin canonical, Open Graph ni JSON-LD, y fuera de buscadores.
+  if (route.noindex) {
+    return [
+      `<title>${title}</title>`,
+      `<meta name="description" content="${description}">`,
+      `<meta name="robots" content="noindex">`,
+    ].join("\n  ");
+  }
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
@@ -80,7 +88,8 @@ export function sitemapXml(routes = ROUTES) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-// Modo próximamente: las landings redirigen temporalmente (302) a la página única.
+// Modos de página única (próximamente, mantenimiento): las landings redirigen
+// temporalmente (302) a esa página.
 export function comingSoonRedirects() {
   const slugs = SERVICE_PAGES.map((p) => p.slug).join("|");
   return [

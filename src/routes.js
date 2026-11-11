@@ -1,6 +1,6 @@
 // Tabla de rutas del sitio. La usan el cliente, el prerender y el sitemap.
 import { SERVICE_PAGES } from "./content/services.js";
-import { COMING_SOON } from "./config.js";
+import { COMING_SOON, MAINTENANCE } from "./config.js";
 
 export const SITE_URL = "https://scalegridtech.com";
 
@@ -26,12 +26,34 @@ export const COMING_SOON_ROUTE = {
   comingSoon: true,
 };
 
-export const getRoutes = (comingSoon) => (comingSoon ? [COMING_SOON_ROUTE] : SITE_ROUTES);
+// Mantenimiento: página única temporal (MAINTENANCE). No se indexa.
+export const MAINTENANCE_ROUTE = {
+  path: "/",
+  title: "ScaleGrid Tech | Sitio en mantenimiento",
+  description: "Estamos haciendo mejoras en el sitio. Volvemos pronto; mientras tanto puedes escribirnos por correo.",
+  maintenance: true,
+  noindex: true,
+};
 
-export const ROUTES = getRoutes(COMING_SOON);
+// Página 404: no es una ruta del sitio (no va al sitemap); el build la escribe en dist/404.html.
+export const NOT_FOUND_ROUTE = {
+  path: "/404.html",
+  title: "Página no encontrada | ScaleGrid Tech",
+  description: "La página que buscas no existe o cambió de dirección.",
+  notFound: true,
+  noindex: true,
+};
+
+export const getRoutes = (comingSoon, maintenance = false) =>
+  maintenance ? [MAINTENANCE_ROUTE] : comingSoon ? [COMING_SOON_ROUTE] : SITE_ROUTES;
+
+export const ROUTES = getRoutes(COMING_SOON, MAINTENANCE);
 
 export function findRoute(pathname, routes = ROUTES) {
   let path = (pathname || "/").toLowerCase().replace(/index\.html$/, "");
   if (!path.endsWith("/")) path += "/";
-  return routes.find((r) => r.path === path) ?? routes[0];
+  const found = routes.find((r) => r.path === path);
+  if (found) return found;
+  // En los modos de página única todo lleva a esa página; en el sitio completo, al 404.
+  return routes.length === 1 ? routes[0] : NOT_FOUND_ROUTE;
 }
