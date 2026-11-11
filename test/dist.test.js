@@ -31,7 +31,7 @@ describe("sitio completo", { skip: COMING_SOON || MAINTENANCE }, () => {
       assert.ok(html.includes(`<div id="root" data-route="${route.path}">`), "data-route");
       const root = html.match(/<div id="root"[^>]*>([\s\S]*)<\/div>\s*<\/body>/);
       assert.ok(root && root[1].trim().length > 0, "#root vacío");
-      const h1 = route.service ? getServicePage(route.service).h1 : "Infraestructura digital que";
+      const h1 = route.service ? getServicePage(route.service).h1 : "Sistemas web diseñados para";
       assert.ok(root[1].includes(h1), `falta el h1 "${h1}"`);
 
       assert.ok(html.includes(`<title>${route.title}</title>`), "title");

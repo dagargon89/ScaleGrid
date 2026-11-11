@@ -56,7 +56,7 @@ export default function Hero() {
       <div className="wrap hero-inner">
         <div className="hero-left">
           <span className="tagline">// estudio_desarrollo_web · agile-studio</span>
-          <h1 ref={titleRef}>Infraestructura digital que <span className="hl">escala sin fricciones.</span></h1>
+          <h1 ref={titleRef}>Sistemas web diseñados para <span className="hl">crecer a la par de tu negocio.</span></h1>
           <p className="lead" ref={leadRef}>Diseñamos y desarrollamos landing pages y sitios corporativos: rápidos, seguros y optimizados para aparecer en Google.</p>
           <div className="hero-cta">
             <a href="#contacto" className="btn btn-primary">Contáctanos →</a>
