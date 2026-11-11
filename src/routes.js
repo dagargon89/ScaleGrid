@@ -7,8 +7,8 @@ export const SITE_URL = "https://scalegridtech.com";
 export const SITE_ROUTES = [
   {
     path: "/",
-    title: "ScaleGrid Tech | Desarrollo web, landing pages y tiendas",
-    description: "Estudio de desarrollo web: landing pages, sitios corporativos, tiendas en línea y sitios para negocios locales, con hosting y mantenimiento.",
+    title: "ScaleGrid Tech | Desarrollo web y landing pages",
+    description: "Estudio de desarrollo web: landing pages, sitios corporativos, portafolios, micrositios y blogs, con hosting y mantenimiento.",
   },
   ...SERVICE_PAGES.map((p) => ({
     path: `/${p.slug}/`,
@@ -22,7 +22,7 @@ export const SITE_ROUTES = [
 export const COMING_SOON_ROUTE = {
   path: "/",
   title: "ScaleGrid Tech | Desarrollo web en Ciudad Juárez",
-  description: "Nuestro nuevo sitio está en construcción. Desarrollamos landing pages, sitios corporativos y tiendas en línea. Cuéntanos tu proyecto.",
+  description: "Nuestro nuevo sitio está en construcción. Desarrollamos landing pages y sitios corporativos. Cuéntanos tu proyecto.",
   comingSoon: true,
 };
 

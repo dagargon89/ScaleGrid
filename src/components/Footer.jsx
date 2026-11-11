@@ -18,8 +18,6 @@ export default function Footer() {
               <h4>Servicios</h4>
               <a href="/sitios-web-corporativos/">Sitios corporativos</a>
               <a href="/landing-pages/">Landing pages</a>
-              <a href="/tiendas-en-linea/">Tiendas en línea</a>
-              <a href="/sitios-para-negocios-locales/">Negocios locales</a>
               <a href="/portafolios-y-sitios-personales/">Portafolios</a>
               <a href="/micrositios-y-eventos/">Micrositios y eventos</a>
               <a href="/blogs-y-sitios-de-contenido/">Blogs</a>

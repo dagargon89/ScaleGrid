@@ -50,21 +50,21 @@ test("jsonLd de la home: ProfessionalService + FAQPage", () => {
 });
 
 test("jsonLd de una landing: Service + FAQPage con sus respuestas", () => {
-  const route = findRoute("/tiendas-en-linea/", ROUTES);
-  const page = getServicePage("tiendas-en-linea");
+  const route = findRoute("/landing-pages/", ROUTES);
+  const page = getServicePage("landing-pages");
   const ld = jsonLd(route);
   assert.deepEqual(ld.map((o) => o["@type"]), ["Service", "FAQPage"]);
   assert.equal(ld[0].name, page.name);
-  assert.equal(ld[0].url, "https://scalegridtech.com/tiendas-en-linea/");
+  assert.equal(ld[0].url, "https://scalegridtech.com/landing-pages/");
   assert.equal(ld[0].provider["@type"], "ProfessionalService");
   assert.equal(ld[1].mainEntity.length, page.faq.length);
   assert.equal(ld[1].mainEntity[0].name, page.faq[0][0]);
   assert.equal(ld[1].mainEntity[0].acceptedAnswer.text, page.faq[0][1]);
 });
 
-test("sitemapXml lista las 9 URLs absolutas", () => {
+test("sitemapXml lista las 7 URLs absolutas", () => {
   const locs = [...sitemapXml(ROUTES).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 9);
+  assert.equal(locs.length, 7);
   for (const l of locs) assert.ok(l.startsWith("https://scalegridtech.com/"), l);
 });
 
@@ -77,7 +77,7 @@ test("modo próximamente: sitemap con una sola URL", () => {
   assert.equal([...sitemapXml(getRoutes(true)).matchAll(/<loc>/g)].length, 1);
 });
 
-test("comingSoonRedirects manda las 8 landings a / con 302", () => {
+test("comingSoonRedirects manda las 6 landings a / con 302", () => {
   const rules = comingSoonRedirects();
   assert.ok(rules.includes("<IfModule mod_rewrite.c>"));
   // Destino absoluto en https: evita un salto extra por http si la CDN termina el TLS.

@@ -1,7 +1,7 @@
 # ScaleGrid Tech
 
 Sitio del estudio **ScaleGrid Tech** — desarrollo de sitios web, landing
-pages y tiendas en línea. En español, hecho con React 19 + Vite: una home
+pages y sitios corporativos. En español, hecho con React 19 + Vite: una home
 (hero, servicios, proceso, compromisos, planes, lo que incluye, FAQ y contacto)
 y una landing por servicio:
 
@@ -9,9 +9,15 @@ y una landing por servicio:
 |---|---|
 | `/sitios-web-corporativos/` | Sitios web corporativos e institucionales |
 | `/landing-pages/` | Landing pages |
-| `/tiendas-en-linea/` | Tiendas en línea |
-| `/sitios-para-negocios-locales/` | Sitios para negocios locales |
+| `/portafolios-y-sitios-personales/` | Portafolios y sitios personales |
+| `/micrositios-y-eventos/` | Micrositios y eventos |
+| `/blogs-y-sitios-de-contenido/` | Blogs y sitios de contenido |
 | `/hosting-y-mantenimiento/` | Hosting y mantenimiento |
+
+Tiendas en línea y sitios para negocios locales están **desactivados** (`active: false`
+en `src/content/services.js`): sin página, sin enlaces y sin opción en el formulario.
+Su dirección responde con la 404. Para reactivarlos, quita `active: false` y vuelve a
+registrar su apertura en `src/components/demos/index.js`.
 
 `npm run build` genera el HTML de cada página ya armado (prerender), con su
 título, description, canonical, Open Graph y datos estructurados (JSON-LD),

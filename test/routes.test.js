@@ -6,16 +6,16 @@ import { getRoutes, findRoute } from "../src/routes.js";
 const SITE = getRoutes(false);
 const SOON = getRoutes(true);
 
-test("hay 9 rutas: home y las 8 landings con barra final", () => {
-  assert.equal(SITE.length, 9);
+test("hay 7 rutas: home y las 6 landings con barra final", () => {
+  assert.equal(SITE.length, 7);
   assert.equal(SITE[0].path, "/");
   assert.equal(SITE[0].service, undefined);
   for (const r of SITE.slice(1)) assert.equal(r.path, `/${r.service}/`);
 });
 
 test("findRoute tolera barra final y mayúsculas", () => {
-  for (const p of ["/tiendas-en-linea", "/tiendas-en-linea/", "/TIENDAS-EN-LINEA/", "/tiendas-en-linea/index.html"]) {
-    assert.equal(findRoute(p, SITE).service, "tiendas-en-linea", p);
+  for (const p of ["/landing-pages", "/landing-pages/", "/LANDING-PAGES/", "/landing-pages/index.html"]) {
+    assert.equal(findRoute(p, SITE).service, "landing-pages", p);
   }
 });
 
@@ -36,7 +36,7 @@ test("modo próximamente: una sola ruta / con su metadata", () => {
   assert.equal(r.path, "/");
   assert.equal(r.comingSoon, true);
   assert.equal(r.title, "ScaleGrid Tech | Desarrollo web en Ciudad Juárez");
-  assert.equal(r.description, "Nuestro nuevo sitio está en construcción. Desarrollamos landing pages, sitios corporativos y tiendas en línea. Cuéntanos tu proyecto.");
+  assert.equal(r.description, "Nuestro nuevo sitio está en construcción. Desarrollamos landing pages y sitios corporativos. Cuéntanos tu proyecto.");
   assert.ok(r.title.length <= 60 && r.description.length <= 155);
 });
 

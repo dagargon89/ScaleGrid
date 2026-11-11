@@ -40,7 +40,7 @@ export default function ComingSoonPage({ service, onServiceChange }) {
             <div className="soon-copy">
               <span className="cs-eyebrow">Nuevo sitio en construcción</span>
               <h1 ref={titleRef}>Estamos construyendo nuestro nuevo sitio.</h1>
-              <p className="lead">Mientras lo terminamos, seguimos trabajando: diseñamos y desarrollamos landing pages, sitios corporativos y tiendas en línea. Cuéntanos tu proyecto y te respondemos en menos de 24 h hábiles.</p>
+              <p className="lead">Mientras lo terminamos, seguimos trabajando: diseñamos y desarrollamos landing pages y sitios corporativos. Cuéntanos tu proyecto y te respondemos en menos de 24 h hábiles.</p>
               <ul className="soon-chips">
                 {SERVICE_PAGES.map((p) => <li key={p.slug}>{p.name}</li>)}
               </ul>

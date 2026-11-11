@@ -6,12 +6,10 @@ import { HOME_FAQ } from "../src/content/faq.js";
 const SLUGS = [
   "sitios-web-corporativos",
   "landing-pages",
-  "tiendas-en-linea",
-  "sitios-para-negocios-locales",
-  "hosting-y-mantenimiento",
   "portafolios-y-sitios-personales",
   "micrositios-y-eventos",
   "blogs-y-sitios-de-contenido",
+  "hosting-y-mantenimiento",
 ];
 
 // Todos los textos de una página, aplanados.
@@ -25,7 +23,7 @@ function texts(page) {
   ];
 }
 
-test("hay 8 landings con los slugs acordados, en orden", () => {
+test("hay 6 landings con los slugs acordados, en orden", () => {
   assert.deepEqual(SERVICE_PAGES.map((p) => p.slug), SLUGS);
 });
 
@@ -42,12 +40,12 @@ test("cada landing respeta límites de metadata y de secciones", () => {
 });
 
 test("title y description son únicos entre landings", () => {
-  assert.equal(new Set(SERVICE_PAGES.map((p) => p.title)).size, 8);
-  assert.equal(new Set(SERVICE_PAGES.map((p) => p.description)).size, 8);
+  assert.equal(new Set(SERVICE_PAGES.map((p) => p.title)).size, 6);
+  assert.equal(new Set(SERVICE_PAGES.map((p) => p.description)).size, 6);
 });
 
 test("getServicePage busca por slug", () => {
-  assert.equal(getServicePage("tiendas-en-linea").name, "Tiendas en línea");
+  assert.equal(getServicePage("landing-pages").name, "Landing pages");
   assert.equal(getServicePage("nope"), undefined);
 });
 
@@ -61,4 +59,14 @@ test("el contenido no inventa precios ni plazos", () => {
       assert.doesNotMatch(t, /\$|MXN|\d+\s*(días|semanas)/i, `${p.slug}: "${t}"`);
     }
   }
+});
+
+test("los servicios desactivados no tienen página ni opción de formulario", () => {
+  for (const slug of ["tiendas-en-linea", "sitios-para-negocios-locales"]) assert.equal(getServicePage(slug), undefined, slug);
+  assert.ok(!FORM_SERVICES.includes("Tienda en línea"));
+  assert.ok(!FORM_SERVICES.includes("Sitio para negocio local"));
+});
+
+test("la numeración SVC_NN de los servicios activos es consecutiva", () => {
+  assert.deepEqual(SERVICE_PAGES.map((p) => p.num), SERVICE_PAGES.map((_, i) => `SVC_0${i + 1}`));
 });

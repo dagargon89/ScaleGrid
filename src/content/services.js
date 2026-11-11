@@ -2,17 +2,12 @@
 // Único lugar donde se edita el texto de cada landing. Lo consumen la plantilla
 // ServicePage, las rutas, el JSON-LD y el sitemap.
 
-// Opciones del campo "servicio" del formulario de contacto.
-export const FORM_SERVICES = [
-  "Sitio corporativo", "Landing page", "Tienda en línea", "Sitio para negocio local",
-  "Portafolio o sitio personal", "Micrositio o evento", "Blog o sitio de contenido",
-  "Hosting y mantenimiento", "Otro",
-];
-
-export const SERVICE_PAGES = [
+// Todos los servicios. `active: false` los desactiva: no tienen página, ni enlace,
+// ni opción en el formulario, y su dirección responde con la 404. Para reactivar
+// uno, quita `active: false` y registra su apertura en components/demos/index.js.
+const ALL_SERVICE_PAGES = [
   {
     slug: "sitios-web-corporativos",
-    num: "SVC_01",
     name: "Sitios web corporativos",
     title: "Desarrollo de sitios web corporativos | ScaleGrid Tech",
     description: "Sitios web corporativos e institucionales a la medida: diseño 100% personalizado, panel para editar tu contenido y optimizados para Google.",
@@ -46,7 +41,6 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "landing-pages",
-    num: "SVC_02",
     name: "Landing pages",
     title: "Diseño de landing pages de alta conversión | ScaleGrid Tech",
     description: "Landing pages enfocadas en un solo objetivo: captar clientes, lanzar un producto o impulsar una campaña. Rápidas, en tu dominio y listas en poco tiempo.",
@@ -78,7 +72,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "tiendas-en-linea",
-    num: "SVC_03",
+    active: false,
     name: "Tiendas en línea",
     title: "Desarrollo de tiendas en línea a la medida | ScaleGrid Tech",
     description: "Tiendas en línea con catálogo, carrito y pagos en línea para vender las 24 horas. Diseño a la medida, panel para tus productos y optimizada para Google.",
@@ -113,7 +107,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "sitios-para-negocios-locales",
-    num: "SVC_04",
+    active: false,
     name: "Sitios para negocios locales",
     title: "Sitios web para negocios locales | ScaleGrid Tech",
     description: "Sitios web para restaurantes, clínicas y despachos con servicios, horarios, ubicación y contacto por WhatsApp. Pensados para que te encuentren cerca.",
@@ -144,41 +138,7 @@ export const SERVICE_PAGES = [
     cardText: "Servicios, horarios, ubicación y contacto directo para que te encuentren cerca.",
   },
   {
-    slug: "hosting-y-mantenimiento",
-    num: "SVC_05",
-    name: "Hosting y mantenimiento",
-    title: "Hosting y mantenimiento web administrado | ScaleGrid Tech",
-    description: "Hosting administrado, dominio, certificado SSL, respaldos, actualizaciones y monitoreo para que tu sitio esté siempre en línea y seguro. Plan mensual.",
-    h1: "Hosting y mantenimiento web para que tu sitio siga en línea y al día",
-    lead: "Publicar el sitio es el inicio. Nos encargamos del servidor, el dominio, la seguridad, los respaldos y las actualizaciones para que tú te dediques a tu negocio.",
-    audience: [
-      { k: "perfil_01", title: "Clientes que estrenan sitio", text: "Quieren que su sitio nuevo se mantenga rápido, seguro y actualizado sin preocuparse por la parte técnica." },
-      { k: "perfil_02", title: "Negocios sin equipo técnico", text: "No tienen a quién llamar cuando algo falla o cuando necesitan un cambio en el sitio." },
-      { k: "perfil_03", title: "Sitios que dependen de sus ventas o contactos", text: "Cada hora fuera de línea es una venta o un cliente perdido, así que necesitan monitoreo y respaldo." },
-    ],
-    includes: [
-      "Hosting administrado para tu sitio",
-      "Dominio y certificado SSL",
-      "Respaldos periódicos de tu sitio",
-      "Actualizaciones de seguridad",
-      "Monitoreo para que tu sitio no se caiga",
-      "Horas de soporte para cambios y mejoras",
-    ],
-    faq: [
-      // TODO: definir cuántas horas de soporte incluye el plan y la frecuencia de los respaldos.
-      ["¿Qué incluye el plan de mantenimiento?", "Hosting administrado, dominio, certificado SSL, respaldos, actualizaciones, monitoreo y horas de soporte para cambios y mejoras."],
-      ["¿Cómo se paga?", "Es un plan mensual. Te enviamos una propuesta según el tamaño de tu sitio y el soporte que necesites."],
-      ["¿Qué pasa si mi sitio se cae?", "Lo monitoreamos para detectar fallas y, si ocurre un problema, contamos con respaldos para restablecerlo."],
-      // TODO: confirmar si dan mantenimiento a sitios hechos por terceros.
-      ["¿Pueden mantener un sitio que no hicieron ustedes?", "Escríbenos con los detalles de tu sitio y revisamos si podemos hacernos cargo de él."],
-      ["¿Si dejo el plan, pierdo mi sitio?", "No. Tu sitio, tu dominio y tus accesos son tuyos; te los entregamos para que sigas con quien prefieras."],
-    ],
-    formService: "Hosting y mantenimiento",
-    cardText: "Tu sitio siempre en línea, seguro, respaldado y actualizado.",
-  },
-  {
     slug: "portafolios-y-sitios-personales",
-    num: "SVC_06",
     name: "Portafolios y sitios personales",
     title: "Portafolios y sitios personales a la medida | ScaleGrid Tech",
     description: "Portafolios y sitios personales para profesionistas y creativos: tu trabajo y tu marca presentados de forma profesional, en tu propio dominio.",
@@ -211,7 +171,6 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "micrositios-y-eventos",
-    num: "SVC_07",
     name: "Micrositios y eventos",
     title: "Micrositios para eventos y congresos | ScaleGrid Tech",
     description: "Micrositios para congresos, cursos y webinars con registro, agenda y cuenta regresiva. Una página propia para tu evento, en tu dominio.",
@@ -245,7 +204,6 @@ export const SERVICE_PAGES = [
   },
   {
     slug: "blogs-y-sitios-de-contenido",
-    num: "SVC_08",
     name: "Blogs y sitios de contenido",
     title: "Blogs y sitios de contenido a la medida | ScaleGrid Tech",
     description: "Blogs y sitios de contenido para publicar artículos de forma sencilla y atraer visitas desde Google, con diseño a la medida y en tu propio dominio.",
@@ -277,6 +235,54 @@ export const SERVICE_PAGES = [
     formService: "Blog o sitio de contenido",
     cardText: "Publica artículos de forma sencilla y atrae visitas desde Google.",
   },
+  {
+    slug: "hosting-y-mantenimiento",
+    name: "Hosting y mantenimiento",
+    title: "Hosting y mantenimiento web administrado | ScaleGrid Tech",
+    description: "Hosting administrado, dominio, certificado SSL, respaldos, actualizaciones y monitoreo para que tu sitio esté siempre en línea y seguro. Plan mensual.",
+    h1: "Hosting y mantenimiento web para que tu sitio siga en línea y al día",
+    lead: "Publicar el sitio es el inicio. Nos encargamos del servidor, el dominio, la seguridad, los respaldos y las actualizaciones para que tú te dediques a tu negocio.",
+    audience: [
+      { k: "perfil_01", title: "Clientes que estrenan sitio", text: "Quieren que su sitio nuevo se mantenga rápido, seguro y actualizado sin preocuparse por la parte técnica." },
+      { k: "perfil_02", title: "Negocios sin equipo técnico", text: "No tienen a quién llamar cuando algo falla o cuando necesitan un cambio en el sitio." },
+      { k: "perfil_03", title: "Sitios que dependen de sus ventas o contactos", text: "Cada hora fuera de línea es una venta o un cliente perdido, así que necesitan monitoreo y respaldo." },
+    ],
+    includes: [
+      "Hosting administrado para tu sitio",
+      "Dominio y certificado SSL",
+      "Respaldos periódicos de tu sitio",
+      "Actualizaciones de seguridad",
+      "Monitoreo para que tu sitio no se caiga",
+      "Horas de soporte para cambios y mejoras",
+    ],
+    faq: [
+      // TODO: definir cuántas horas de soporte incluye el plan y la frecuencia de los respaldos.
+      ["¿Qué incluye el plan de mantenimiento?", "Hosting administrado, dominio, certificado SSL, respaldos, actualizaciones, monitoreo y horas de soporte para cambios y mejoras."],
+      ["¿Cómo se paga?", "Es un plan mensual. Te enviamos una propuesta según el tamaño de tu sitio y el soporte que necesites."],
+      ["¿Qué pasa si mi sitio se cae?", "Lo monitoreamos para detectar fallas y, si ocurre un problema, contamos con respaldos para restablecerlo."],
+      // TODO: confirmar si dan mantenimiento a sitios hechos por terceros.
+      ["¿Pueden mantener un sitio que no hicieron ustedes?", "Escríbenos con los detalles de tu sitio y revisamos si podemos hacernos cargo de él."],
+      ["¿Si dejo el plan, pierdo mi sitio?", "No. Tu sitio, tu dominio y tus accesos son tuyos; te los entregamos para que sigas con quien prefieras."],
+    ],
+    formService: "Hosting y mantenimiento",
+    cardText: "Tu sitio siempre en línea, seguro, respaldado y actualizado.",
+  },
+];
+
+// Solo los servicios activos, numerados en orden (SVC_01, SVC_02…) sin huecos.
+export const SERVICE_PAGES = ALL_SERVICE_PAGES
+  .filter((p) => p.active !== false)
+  .map((p, i) => ({ ...p, num: `SVC_${String(i + 1).padStart(2, "0")}` }));
+
+// Opciones del campo "servicio" del formulario de contacto (solo servicios activos).
+const FORM_ORDER = [
+  "Sitio corporativo", "Landing page", "Tienda en línea", "Sitio para negocio local",
+  "Portafolio o sitio personal", "Micrositio o evento", "Blog o sitio de contenido",
+  "Hosting y mantenimiento",
+];
+export const FORM_SERVICES = [
+  ...FORM_ORDER.filter((s) => SERVICE_PAGES.some((p) => p.formService === s)),
+  "Otro",
 ];
 
 export function getServicePage(slug) {

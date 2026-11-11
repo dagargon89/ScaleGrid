@@ -1,5 +1,6 @@
 import SectionHead from "./SectionHead";
 import CapGrid from "./CapGrid";
+import { getServicePage } from "../content/services";
 
 const MAIN = [
   {
@@ -18,12 +19,12 @@ const MAIN = [
 
 const CAPS = [
   {
-    k: "sitio_01", title: "Tiendas en línea", href: "/tiendas-en-linea/",
+    slug: "tiendas-en-linea", k: "sitio_01", title: "Tiendas en línea", href: "/tiendas-en-linea/",
     text: "Catálogo, carrito y pagos en línea para que vendas tus productos las 24 horas.",
     icon: <><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" /></>,
   },
   {
-    k: "sitio_02", title: "Negocios locales", href: "/sitios-para-negocios-locales/",
+    slug: "sitios-para-negocios-locales", k: "sitio_02", title: "Negocios locales", href: "/sitios-para-negocios-locales/",
     text: "Sitios para restaurantes, clínicas y despachos con servicios, horarios, ubicación y contacto directo.",
     icon: <><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></>,
   },
@@ -50,8 +51,10 @@ const CAPS = [
 ];
 
 export default function Services() {
+  // Las tarjetas de servicios desactivados no se muestran. Con 4 se acomodan en 2×2.
+  const caps = CAPS.filter((c) => !c.slug || getServicePage(c.slug));
   return (
-    <section className="sec" id="servicios">
+    <section className={`sec${caps.length === 4 ? " aud-4" : ""}`} id="servicios">
       <div className="wrap sec-inner">
         <SectionHead idx="01" title="Servicios" sub="Diseñamos, desarrollamos y mantenemos sitios web listos para crecer contigo." />
         <div className="svc-grid">
@@ -65,7 +68,7 @@ export default function Services() {
             </div>
           ))}
         </div>
-        <CapGrid items={CAPS} />
+        <CapGrid items={caps} />
       </div>
     </section>
   );
