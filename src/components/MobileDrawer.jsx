@@ -26,7 +26,7 @@ export default function MobileDrawer({ open, onClose }) {
           <span>{String(i + 1).padStart(2, "0")}</span><span>{label}</span>
         </a>
       ))}
-      <a href="#contacto" className="btn btn-primary dbtn" onClick={onClose}>contactanos()</a>
+      <a href="#contacto" className="btn btn-primary dbtn" onClick={onClose}>Contáctanos</a>
     </div>
   );
 }

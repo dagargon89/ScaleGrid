@@ -1,14 +1,20 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
-import logo from "../assets/images/logo.png";
 
 gsap.registerPlugin(SplitText, ScrambleTextPlugin);
+
+const META = [
+  { n: "24 h", l: "para responderte" },
+  { n: "100%", l: "adaptado a celulares" },
+  { n: "100%", l: "código y accesos tuyos" },
+];
 
 export default function Hero() {
   const titleRef = useRef(null);
   const leadRef = useRef(null);
+  const canvasRef = useRef(null);
 
   // Animaciones del hero: título por palabras + texto "scramble".
   useLayoutEffect(() => {
@@ -26,10 +32,27 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
+  // Rejilla 3D: three.js se carga aparte para no pesar en la carga inicial.
+  useEffect(() => {
+    let dispose = null;
+    let cancelled = false;
+    import("../lib/heroGrid").then(({ startHeroGrid }) => {
+      if (cancelled) return;
+      dispose = startHeroGrid(canvasRef.current);
+      if (dispose) canvasRef.current.classList.add("on");
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+      if (dispose) dispose();
+    };
+  }, []);
+
   return (
     <section className="hero" id="hero">
       <div className="grid"></div>
       <div className="glow"></div>
+      <canvas className="hero-canvas" ref={canvasRef} aria-hidden="true"></canvas>
+      <div className="hero-scrim"></div>
       <div className="wrap hero-inner">
         <div className="hero-left">
           <span className="tagline">// estudio_desarrollo_web · agile-studio</span>
@@ -39,18 +62,12 @@ export default function Hero() {
             <a href="#contacto" className="btn btn-primary">Contáctanos →</a>
             <a href="#servicios" className="btn btn-ghost">Ver servicios</a>
           </div>
-        </div>
-        <div className="hero-right">
-          <div className="hero-visual">
-            <div className="ring r1"></div>
-            <div className="ring r2"></div>
-            <span className="chip a">SEO ✓ google</span>
-            <span className="chip b">100% responsive</span>
-            <span className="chip c">SSL · seguro</span>
-            <img src={logo} alt="ScaleGrid Tech Dragon" />
+          <div className="hero-meta">
+            {META.map((m) => <div key={m.l}><b>{m.n}</b>{m.l}</div>)}
           </div>
         </div>
       </div>
+      <span className="hero-hint">mueve el cursor → la rejilla responde</span>
     </section>
   );
 }

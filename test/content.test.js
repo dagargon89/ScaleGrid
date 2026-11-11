@@ -9,6 +9,9 @@ const SLUGS = [
   "tiendas-en-linea",
   "sitios-para-negocios-locales",
   "hosting-y-mantenimiento",
+  "portafolios-y-sitios-personales",
+  "micrositios-y-eventos",
+  "blogs-y-sitios-de-contenido",
 ];
 
 // Todos los textos de una página, aplanados.
@@ -22,7 +25,7 @@ function texts(page) {
   ];
 }
 
-test("hay 5 landings con los slugs acordados, en orden", () => {
+test("hay 8 landings con los slugs acordados, en orden", () => {
   assert.deepEqual(SERVICE_PAGES.map((p) => p.slug), SLUGS);
 });
 
@@ -39,8 +42,8 @@ test("cada landing respeta límites de metadata y de secciones", () => {
 });
 
 test("title y description son únicos entre landings", () => {
-  assert.equal(new Set(SERVICE_PAGES.map((p) => p.title)).size, 5);
-  assert.equal(new Set(SERVICE_PAGES.map((p) => p.description)).size, 5);
+  assert.equal(new Set(SERVICE_PAGES.map((p) => p.title)).size, 8);
+  assert.equal(new Set(SERVICE_PAGES.map((p) => p.description)).size, 8);
 });
 
 test("getServicePage busca por slug", () => {

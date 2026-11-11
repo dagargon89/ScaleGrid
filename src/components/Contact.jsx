@@ -68,10 +68,10 @@ export default function Contact({ service, onServiceChange }) {
 
           <form className="reveal" noValidate onSubmit={handleSubmit}>
             <div className="two">
-              <div className="field"><label htmlFor="f_name">Nombre</label><input id="f_name" name="name" required maxLength={100} type="text" placeholder="jane_doe" /></div>
-              <div className="field"><label htmlFor="f_company">Empresa o negocio</label><input id="f_company" name="company" maxLength={120} type="text" placeholder="acme_inc" /></div>
+              <div className="field"><label htmlFor="f_name">Nombre</label><input id="f_name" name="name" required maxLength={100} type="text" placeholder="Tu nombre" /></div>
+              <div className="field"><label htmlFor="f_company">Empresa o negocio</label><input id="f_company" name="company" maxLength={120} type="text" placeholder="Tu empresa" /></div>
             </div>
-            <div className="field"><label htmlFor="f_email">Correo</label><input id="f_email" name="email" required maxLength={254} type="email" placeholder="jane@acme.com" /></div>
+            <div className="field"><label htmlFor="f_email">Correo</label><input id="f_email" name="email" required maxLength={254} type="email" placeholder="tu@correo.com" /></div>
             <div className="two">
               <div className="field"><label htmlFor="f_service">Servicio</label>
                 <select id="f_service" name="service" value={service} onChange={(e) => onServiceChange(e.target.value)}>
@@ -84,7 +84,7 @@ export default function Contact({ service, onServiceChange }) {
                 </select>
               </div>
             </div>
-            <div className="field"><label htmlFor="f_msg">Mensaje</label><textarea id="f_msg" name="message" required maxLength={5000} placeholder="// describe tu proyecto"></textarea></div>
+            <div className="field"><label htmlFor="f_msg">Mensaje</label><textarea id="f_msg" name="message" required maxLength={5000} placeholder="Cuéntanos qué necesitas"></textarea></div>
 
             {/* Honeypot anti-spam: oculto para personas, los bots lo llenan */}
             <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
@@ -92,7 +92,7 @@ export default function Contact({ service, onServiceChange }) {
             </div>
 
             <button type="submit" className="btn btn-primary" style={{ justifyContent: "center" }} disabled={sending}>
-              {sending ? "enviando…" : "enviar_solicitud()"}
+              {sending ? "Enviando…" : "Enviar solicitud"}
             </button>
             <div className={`ok${sent ? " show" : ""}`}>✓ <span>¡Mensaje recibido! Te respondemos en menos de 24 h hábiles.</span></div>
             {error && <div className="form-err">✕ <span>{error}</span></div>}

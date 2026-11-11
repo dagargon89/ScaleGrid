@@ -6,8 +6,8 @@ import { getRoutes, findRoute } from "../src/routes.js";
 const SITE = getRoutes(false);
 const SOON = getRoutes(true);
 
-test("hay 6 rutas: home y las 5 landings con barra final", () => {
-  assert.equal(SITE.length, 6);
+test("hay 9 rutas: home y las 8 landings con barra final", () => {
+  assert.equal(SITE.length, 9);
   assert.equal(SITE[0].path, "/");
   assert.equal(SITE[0].service, undefined);
   for (const r of SITE.slice(1)) assert.equal(r.path, `/${r.service}/`);

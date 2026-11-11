@@ -28,17 +28,17 @@ const CAPS = [
     icon: <><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></>,
   },
   {
-    k: "sitio_03", title: "Portafolios y sitios personales",
+    k: "sitio_03", title: "Portafolios y sitios personales", href: "/portafolios-y-sitios-personales/",
     text: "Tu trabajo y tu marca personal presentados de forma profesional, ideal para profesionistas y creativos.",
     icon: <><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>,
   },
   {
-    k: "sitio_04", title: "Micrositios y eventos",
+    k: "sitio_04", title: "Micrositios y eventos", href: "/micrositios-y-eventos/",
     text: "Páginas para congresos, cursos y webinars con registro, agenda y cuenta regresiva.",
     icon: <><rect x="3" y="4" width="18" height="18" /><path d="M16 2v4M8 2v4M3 10h18" /></>,
   },
   {
-    k: "sitio_05", title: "Blogs y sitios de contenido",
+    k: "sitio_05", title: "Blogs y sitios de contenido", href: "/blogs-y-sitios-de-contenido/",
     text: "Publica artículos de forma sencilla y atrae visitas desde Google con contenido de valor.",
     icon: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M16 13H8M16 17H8" /></>,
   },

@@ -30,8 +30,9 @@ export default function App({ path }) {
     );
   }
 
+  // .lx aplica el lenguaje visual del sitio (tarjetas redondeadas, títulos centrados).
   return (
-    <>
+    <div className="lx">
       <Header onMenuOpen={() => setDrawerOpen(true)} />
       <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <main>
@@ -41,6 +42,6 @@ export default function App({ path }) {
       </main>
       <Footer />
       <WhatsAppButton />
-    </>
+    </div>
   );
 }
