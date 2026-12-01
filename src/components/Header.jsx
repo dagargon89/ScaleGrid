@@ -46,6 +46,7 @@ export default function Header({ onMenuOpen }) {
         <Brand />
         <nav className="navlinks">
           <ServicesMenu />
+          <a href="/cotizador/">Cotizador</a>
           <a href="/#planes">Planes</a>
           <a href="/#incluye">Incluye</a>
           <a href="/#faq">Preguntas</a>

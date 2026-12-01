@@ -62,9 +62,16 @@ test("jsonLd de una landing: Service + FAQPage con sus respuestas", () => {
   assert.equal(ld[1].mainEntity[0].acceptedAnswer.text, page.faq[0][1]);
 });
 
-test("sitemapXml lista las 7 URLs absolutas", () => {
+test("jsonLd del cotizador: WebApplication + FAQPage", () => {
+  const route = findRoute("/cotizador/", ROUTES);
+  const ld = jsonLd(route);
+  assert.deepEqual(ld.map((o) => o["@type"]), ["WebApplication", "FAQPage"]);
+  assert.equal(ld[0].url, "https://scalegridtech.com/cotizador/");
+});
+
+test("sitemapXml lista las 8 URLs absolutas", () => {
   const locs = [...sitemapXml(ROUTES).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 7);
+  assert.equal(locs.length, 8);
   for (const l of locs) assert.ok(l.startsWith("https://scalegridtech.com/"), l);
 });
 
@@ -77,11 +84,12 @@ test("modo próximamente: sitemap con una sola URL", () => {
   assert.equal([...sitemapXml(getRoutes(true)).matchAll(/<loc>/g)].length, 1);
 });
 
-test("comingSoonRedirects manda las 6 landings a / con 302", () => {
+test("comingSoonRedirects manda cotizador y las 6 landings a / con 302", () => {
   const rules = comingSoonRedirects();
   assert.ok(rules.includes("<IfModule mod_rewrite.c>"));
   // Destino absoluto en https: evita un salto extra por http si la CDN termina el TLS.
   assert.ok(rules.includes("https://scalegridtech.com/ [R=302,L]"));
+  assert.ok(rules.includes("cotizador"));
   for (const p of SERVICE_PAGES) assert.ok(rules.includes(p.slug), p.slug);
 });
 

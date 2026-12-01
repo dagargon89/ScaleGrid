@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, SITE_URL } from "../src/routes.js";
 import { getServicePage, SERVICE_PAGES } from "../src/content/services.js";
+import { QUOTER_H1 } from "../src/content/quoter.js";
 import { COMING_SOON, MAINTENANCE } from "../src/config.js";
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
@@ -31,7 +32,11 @@ describe("sitio completo", { skip: COMING_SOON || MAINTENANCE }, () => {
       assert.ok(html.includes(`<div id="root" data-route="${route.path}">`), "data-route");
       const root = html.match(/<div id="root"[^>]*>([\s\S]*)<\/div>\s*<\/body>/);
       assert.ok(root && root[1].trim().length > 0, "#root vacío");
-      const h1 = route.service ? getServicePage(route.service).h1 : "Sistemas web diseñados para";
+      const h1 = route.service
+        ? getServicePage(route.service).h1
+        : route.quoter
+        ? QUOTER_H1
+        : "Sistemas web diseñados para";
       assert.ok(root[1].includes(h1), `falta el h1 "${h1}"`);
 
       assert.ok(html.includes(`<title>${route.title}</title>`), "title");

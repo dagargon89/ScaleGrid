@@ -3,6 +3,7 @@ import Brand from "./Brand";
 import { SERVICE_PAGES } from "../content/services";
 
 const LINKS = [
+  ["/cotizador/", "Cotizador 3D"],
   ["/#proceso", "Proceso"],
   ["/#planes", "Planes"],
   ["/#incluye", "Qué incluye"],

@@ -6,17 +6,22 @@ import { getRoutes, findRoute } from "../src/routes.js";
 const SITE = getRoutes(false);
 const SOON = getRoutes(true);
 
-test("hay 7 rutas: home y las 6 landings con barra final", () => {
-  assert.equal(SITE.length, 7);
+test("hay 8 rutas: home, cotizador y las 6 landings con barra final", () => {
+  assert.equal(SITE.length, 8);
   assert.equal(SITE[0].path, "/");
   assert.equal(SITE[0].service, undefined);
-  for (const r of SITE.slice(1)) assert.equal(r.path, `/${r.service}/`);
+  assert.equal(SITE[1].path, "/cotizador/");
+  assert.equal(SITE[1].quoter, true);
+  assert.ok(SITE[1].title.length <= 60, `title cotizador de ${SITE[1].title.length}`);
+  assert.ok(SITE[1].description.length <= 155, `description cotizador de ${SITE[1].description.length}`);
+  for (const r of SITE.slice(2)) assert.equal(r.path, `/${r.service}/`);
 });
 
 test("findRoute tolera barra final y mayúsculas", () => {
   for (const p of ["/landing-pages", "/landing-pages/", "/LANDING-PAGES/", "/landing-pages/index.html"]) {
     assert.equal(findRoute(p, SITE).service, "landing-pages", p);
   }
+  assert.equal(findRoute("/cotizador", SITE).quoter, true);
 });
 
 test("findRoute manda la ruta vacía a la home y las desconocidas al 404", () => {

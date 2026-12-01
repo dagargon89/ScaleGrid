@@ -25,6 +25,7 @@ export default function Footer() {
             </div>
             <div className="foot-col">
               <h4>Estudio</h4>
+              <a href="/cotizador/">Cotizador 3D</a>
               <a href="/#proceso">Proceso</a>
               <a href="/#planes">Planes</a>
               <a href="/#incluye">Qué incluye</a>

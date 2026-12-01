@@ -31,8 +31,8 @@ export default function ServicePage({ page, service, onServiceChange }) {
               <h1>{page.h1}</h1>
               <p className="lead">{page.lead}</p>
               <div className="hero-cta">
-                <a href="#contacto" className="btn btn-primary" onClick={() => onServiceChange(page.formService)}>Cotizar este servicio →</a>
-                <a href="#incluye" className="btn btn-ghost">Qué incluye</a>
+                <a href={`/cotizador/?servicio=${page.slug}`} className="btn btn-primary">Cotizar en 3D →</a>
+                <a href="#contacto" className="btn btn-ghost" onClick={() => onServiceChange(page.formService)}>Contacto directo</a>
               </div>
             </div>
           </div>
@@ -52,6 +52,11 @@ export default function ServicePage({ page, service, onServiceChange }) {
           <ul className="svc-includes reveal">
             {page.includes.map((item) => <li key={item}>{item}</li>)}
           </ul>
+          <div className="reveal" style={{ marginTop: "32px", display: "flex", justifyContent: "center" }}>
+            <a href={`/cotizador/?servicio=${page.slug}`} className="btn btn-primary">
+              Armar y cotizar {page.name.toLowerCase()} en 3D →
+            </a>
+          </div>
         </div>
       </section>
 

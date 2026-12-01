@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import HomePage from "./pages/HomePage";
 import ServicePage from "./pages/ServicePage";
+import QuoterPage from "./pages/QuoterPage";
 import ComingSoonPage from "./pages/ComingSoonPage";
 import MaintenancePage from "./pages/MaintenancePage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -42,6 +43,8 @@ export default function App({ path }) {
       <main>
         {route.notFound
           ? <NotFoundPage />
+          : route.quoter
+          ? <QuoterPage />
           : page
           ? <ServicePage page={page} service={service} onServiceChange={setService} />
           : <HomePage service={service} onServiceChange={setService} />}

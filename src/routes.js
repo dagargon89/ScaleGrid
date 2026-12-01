@@ -10,6 +10,12 @@ export const SITE_ROUTES = [
     title: "ScaleGrid Tech | Desarrollo web y landing pages",
     description: "Estudio de desarrollo web: landing pages, sitios corporativos, portafolios, micrositios y blogs, con hosting y mantenimiento.",
   },
+  {
+    path: "/cotizador/",
+    title: "Cotizador web interactivo en 3D | ScaleGrid Tech",
+    description: "Arma tu landing page o sitio web arrastrando módulos en 3D y calcula al instante un rango estimado de inversión en MXN.",
+    quoter: true,
+  },
   ...SERVICE_PAGES.map((p) => ({
     path: `/${p.slug}/`,
     title: p.title,

@@ -1,6 +1,7 @@
 // Etiquetas del <head>, datos estructurados (JSON-LD) y sitemap de cada ruta.
 import { SITE_URL, ROUTES } from "./routes.js";
 import { getServicePage, SERVICE_PAGES } from "./content/services.js";
+import { QUOTER_FAQ } from "./content/quoter.js";
 import { HOME_FAQ } from "./content/faq.js";
 import { CONTACT_EMAIL } from "./config.js";
 
@@ -24,6 +25,21 @@ const faqPage = (faq) => ({
 
 export function jsonLd(route) {
   const url = SITE_URL + route.path;
+  if (route.quoter) {
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "Cotizador Web 3D — ScaleGrid Tech",
+        description: route.description,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "All",
+        url,
+        provider: { "@type": "ProfessionalService", name: "ScaleGrid Tech", url: `${SITE_URL}/` },
+      },
+      faqPage(QUOTER_FAQ),
+    ];
+  }
   const page = route.service && getServicePage(route.service);
   if (!page) {
     const business = {
@@ -91,7 +107,7 @@ export function sitemapXml(routes = ROUTES) {
 // Modos de página única (próximamente, mantenimiento): las landings redirigen
 // temporalmente (302) a esa página.
 export function comingSoonRedirects() {
-  const slugs = SERVICE_PAGES.map((p) => p.slug).join("|");
+  const slugs = [...SERVICE_PAGES.map((p) => p.slug), "cotizador"].join("|");
   return [
     "<IfModule mod_rewrite.c>",
     "  RewriteEngine On",
