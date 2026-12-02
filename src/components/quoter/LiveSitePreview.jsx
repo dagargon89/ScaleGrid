@@ -1,5 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import {
+  AddedTag,
+  CrmLiveSimulator,
+  PortfolioCmsSimulator,
+  PortfolioAgendaSimulator,
+  EventCheckoutAndQrSimulator,
+  BlogEditorialSimulators,
+  CorporateCmsSimulator,
+  ErpCfdiSimulator,
+  HostingSimulators,
+} from "./InteractiveSimulators";
 
 const BRAND_PRESETS = [
   { name: "Esmeralda", hex: "#0d9488" },
@@ -20,33 +31,6 @@ const EXTRA_CORP_PAGES = [
   "Alianzas",
   "Seguridad",
   "Internacional",
-];
-
-const CORP_CMS_MODULES = [
-  {
-    k: "vacantes",
-    title: "Bolsa de Vacantes Autoadministrable",
-    items: ["Ing. de Automatización · Cd. Juárez", "Ejecutivo Comercial B2B · Remoto"],
-    cta: "Postularse →",
-  },
-  {
-    k: "sucursales",
-    title: "Directorio de Plantas y Sucursales",
-    items: ["Planta Norte · Chihuahua", "Centro Logístico · Monterrey", "Oficina Bajío · Querétaro"],
-    cta: "Ver mapa →",
-  },
-  {
-    k: "catalogo",
-    title: "Catálogo Técnico Descargable",
-    items: ["Fichas técnicas 2027 (PDF · 4.2 MB)", "Certificaciones y normas"],
-    cta: "Descargar PDF ↓",
-  },
-  {
-    k: "licitaciones",
-    title: "Portal de Licitaciones y Proveedores",
-    items: ["Convocatoria abierta #LIC-09", "Registro y alta de proveedores"],
-    cta: "Consultar bases →",
-  },
 ];
 
 // Lienzo Three.js real insertado en el Hero de la Landing cuando se activa `lp-motion`.
@@ -82,19 +66,6 @@ function Hero3DWidget({ brandHex }) {
   );
 }
 
-function AddedTag({ label, onRemove }) {
-  return (
-    <span className="dm-added-tag">
-      <i>✦</i> {label}
-      {onRemove && (
-        <button type="button" title={`Quitar ${label}`} onClick={onRemove}>
-          ✕
-        </button>
-      )}
-    </span>
-  );
-}
-
 export default function LiveSitePreview({
   service,
   modules,
@@ -111,12 +82,20 @@ export default function LiveSitePreview({
 
   // Estados interactivos internos de los demos
   const [abTab, setAbTab] = useState(0);
+  const [landingLeadName, setLandingLeadName] = useState("María González");
+  const [landingLeadPhone, setLandingLeadPhone] = useState("656 123 4567");
+  const [landingLeadSent, setLandingLeadSent] = useState(false);
+  const [incomingCrmLead, setIncomingCrmLead] = useState(null);
+
   const [pfFilter, setPfFilter] = useState("Todos");
   const [pfSearch, setPfSearch] = useState("");
   const [pfExtraProjects, setPfExtraProjects] = useState([]);
-  const [pfDay, setPfDay] = useState("Mar 15");
+
   const [evTrack, setEvTrack] = useState("Todos");
-  const [evTier, setEvTier] = useState("vip");
+
+  const [blogExtraArticles, setBlogExtraArticles] = useState([]);
+  const [paywallUnlocked, setPaywallUnlocked] = useState(false);
+
   const [corpPage, setCorpPage] = useState("Inicio");
   const [highContrast, setHighContrast] = useState(false);
 
@@ -127,6 +106,8 @@ export default function LiveSitePreview({
     setAbTab(0);
     setSiteLang("ES");
     setCorpPage("Inicio");
+    setLandingLeadSent(false);
+    setPaywallUnlocked(false);
     if (viewportRef.current) viewportRef.current.scrollTo({ top: 0, behavior: "smooth" });
   }, [service.slug]);
 
@@ -175,6 +156,22 @@ export default function LiveSitePreview({
   const siteVars = {
     "--dm-brand": brandHex,
   };
+
+  function handleDemoLeadSubmit(e) {
+    e.preventDefault();
+    setLandingLeadSent(true);
+    if (modules["lp-crm"]) {
+      setIncomingCrmLead({
+        id: `hero-${Date.now()}`,
+        name: landingLeadName.trim() || "María González",
+        phone: landingLeadPhone.trim() || "656 123 4567",
+        source: "Formulario Hero",
+        amount: 24500,
+      });
+      const crmEl = viewportRef.current?.querySelector('[data-mod-id="lp-crm"]');
+      crmEl?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
 
   // ── 1. DEMO: LANDING PAGE ──────────────────────────────────────────────────
   function renderLanding() {
@@ -288,34 +285,41 @@ export default function LiveSitePreview({
               </div>
             )}
 
-            <div className="dm-form-card">
+            <form className="dm-form-card" onSubmit={handleDemoLeadSubmit}>
               <b>{isEn ? "Request your proposal" : "Recibe tu cotización"}</b>
-              <input type="text" readOnly value="María González" aria-label="Nombre ejemplo" />
-              <input type="text" readOnly value="656 123 4567" aria-label="Teléfono ejemplo" />
-              <button type="button" className="dm-cta-btn">
+              <input
+                type="text"
+                value={landingLeadName}
+                onChange={(e) => { setLandingLeadName(e.target.value); setLandingLeadSent(false); }}
+                placeholder="Tu nombre"
+                aria-label="Nombre ejemplo"
+              />
+              <input
+                type="text"
+                value={landingLeadPhone}
+                onChange={(e) => { setLandingLeadPhone(e.target.value); setLandingLeadSent(false); }}
+                placeholder="Tu WhatsApp o teléfono"
+                aria-label="Teléfono ejemplo"
+              />
+              <button type="submit" className="dm-cta-btn">
                 {currentVariant.cta}
               </button>
-              <small>🔒 Tus datos están protegidos por SSL</small>
-            </div>
+              {landingLeadSent ? (
+                <small className="sim-form-sent">
+                  ✓ {hasCrm ? "Enviado al CRM abajo ↓" : "¡Lead de prueba registrado!"}
+                </small>
+              ) : (
+                <small>🔒 Tus datos están protegidos por SSL · Pruébalo enviando un registro</small>
+              )}
+            </form>
           </div>
         </section>
 
         {hasCrm && (
-          <section className="dm-addon-band dm-sec" data-mod-id="lp-crm">
-            <div className="dm-addon-head">
-              <b>⚡ Flujo CRM y Automatización conectado en tiempo real</b>
-              <AddedTag label="CRM / Webhook" onRemove={() => onRemoveModule("lp-crm")} />
-            </div>
-            <div className="dm-pipeline">
-              <span>1. Prospecto envía formulario</span>
-              <i>→</i>
-              <span>2. Webhook n8n (0.3s)</span>
-              <i>→</i>
-              <span>3. Alta en HubSpot CRM</span>
-              <i>→</i>
-              <span>4. Alerta a asesor en WhatsApp</span>
-            </div>
-          </section>
+          <CrmLiveSimulator
+            incomingLead={incomingCrmLead}
+            onRemove={() => onRemoveModule("lp-crm")}
+          />
         )}
 
         {hasMotion && (
@@ -425,36 +429,12 @@ export default function LiveSitePreview({
         </section>
 
         {hasCms && (
-          <section className="dm-addon-band dm-sec" data-mod-id="pf-cms">
-            <div className="dm-addon-head">
-              <b>📂 Gestor CMS autoadministrable de casos de estudio</b>
-              <AddedTag label="Panel CMS" onRemove={() => onRemoveModule("pf-cms")} />
-            </div>
-            <div className="dm-cms-row">
-              <span>Sube nuevos proyectos, fotos y resultados sin tocar código.</span>
-              <button
-                type="button"
-                className="dm-btn-sm"
-                onClick={() =>
-                  setPfExtraProjects((prev) =>
-                    prev.length >= 2
-                      ? prev
-                      : [
-                          ...prev,
-                          {
-                            title: `Nuevo caso publicado #${prev.length + 5}`,
-                            cat: "Web",
-                            year: "Nuevo",
-                            tone: "#ec4899",
-                          },
-                        ]
-                  )
-                }
-              >
-                + Probar publicar caso en vivo
-              </button>
-            </div>
-          </section>
+          <PortfolioCmsSimulator
+            customProjects={pfExtraProjects}
+            onPublish={(proj) => setPfExtraProjects((prev) => [proj, ...prev])}
+            onDelete={(id) => setPfExtraProjects((prev) => prev.filter((p) => p.id !== id))}
+            onRemove={() => onRemoveModule("pf-cms")}
+          />
         )}
 
         {hasFilters && (
@@ -494,24 +474,7 @@ export default function LiveSitePreview({
           ))}
         </section>
 
-        {hasAgenda && (
-          <section className="dm-addon-band dm-sec" data-mod-id="pf-agenda">
-            <div className="dm-addon-head">
-              <b>📅 Agenda una sesión de descubrimiento (30 min · Cal.com / Calendly)</b>
-              <AddedTag label="Agenda integrada" onRemove={() => onRemoveModule("pf-agenda")} />
-            </div>
-            <div className="dm-cal-row">
-              {["Lun 14", "Mar 15", "Jue 17"].map((d) => (
-                <button key={d} type="button" className={pfDay === d ? "on" : ""} onClick={() => setPfDay(d)}>
-                  {d}
-                </button>
-              ))}
-              <span className="dm-cal-sep">Horarios para {pfDay}:</span>
-              <span className="dm-slot">10:00 AM</span>
-              <span className="dm-slot">04:30 PM</span>
-            </div>
-          </section>
-        )}
+        {hasAgenda && <PortfolioAgendaSimulator onRemove={() => onRemoveModule("pf-agenda")} />}
 
         <footer className="dm-mini-foot dm-sec">
           <span>Sobre mí · Trayectoria + Formulario de contacto directo protegido</span>
@@ -583,70 +546,12 @@ export default function LiveSitePreview({
           </div>
         </section>
 
-        <section className="dm-ev-reg dm-sec" data-mod-id={hasTickets ? "ev-tickets" : undefined}>
-          {hasTickets ? (
-            <div className="dm-tickets-box">
-              <div className="dm-addon-head">
-                <b>💳 Venta de Boletos e Inscripciones en Línea (Stripe · Mercado Pago)</b>
-                <AddedTag label="Cobro en línea" onRemove={() => onRemoveModule("ev-tickets")} />
-              </div>
-              <div className="dm-tiers">
-                <button type="button" className={evTier === "gen" ? "on" : ""} onClick={() => setEvTier("gen")}>
-                  <b>Acceso General</b>
-                  <span>$1,200 MXN · Conferencias</span>
-                </button>
-                <button type="button" className={evTier === "vip" ? "on" : ""} onClick={() => setEvTier("vip")}>
-                  <b>Pase Completo VIP</b>
-                  <span>$2,400 MXN · Talleres + Networking</span>
-                </button>
-              </div>
-              <button type="button" className="dm-cta-btn">
-                Pagar inscripción segura con tarjeta / transferencia →
-              </button>
-            </div>
-          ) : (
-            <div className="dm-card">
-              <b>Registro gratuito de asistentes</b>
-              <p>Formulario conectado a tu correo o Google Sheets para confirmar lugar.</p>
-            </div>
-          )}
-
-          {hasQr && (
-            <div className="dm-qr-pass" data-mod-id="ev-qr">
-              <div className="dm-qr-svg" aria-hidden="true">
-                <svg viewBox="0 0 36 36" width="58" height="58" fill="currentColor">
-                  <rect x="2" y="2" width="12" height="12" rx="1" />
-                  <rect x="5" y="5" width="6" height="6" fill="#fff" />
-                  <rect x="22" y="2" width="12" height="12" rx="1" />
-                  <rect x="25" y="5" width="6" height="6" fill="#fff" />
-                  <rect x="2" y="22" width="12" height="12" rx="1" />
-                  <rect x="5" y="25" width="6" height="6" fill="#fff" />
-                  <rect x="17" y="17" width="5" height="5" />
-                  <rect x="25" y="18" width="8" height="4" />
-                  <rect x="17" y="26" width="7" height="7" />
-                  <rect x="27" y="25" width="6" height="8" />
-                </svg>
-              </div>
-              <div>
-                <AddedTag label="Pase QR automático" onRemove={() => onRemoveModule("ev-qr")} />
-                <b>Gafete Digital #EVT-0842</b>
-                <small>Enviado al correo del asistente listo para escanear en acceso.</small>
-              </div>
-            </div>
-          )}
-        </section>
-
-        {hasCerts && (
-          <section className="dm-addon-band dm-sec" data-mod-id="ev-certs">
-            <div className="dm-addon-head">
-              <b>🎓 Emisión Automática de Constancias PDF Post-Evento</b>
-              <AddedTag label="Constancias PDF" onRemove={() => onRemoveModule("ev-certs")} />
-            </div>
-            <p style={{ fontSize: "13px", margin: 0 }}>
-              Cada asistente acreditado descarga su certificado personalizado con folio verificable.
-            </p>
-          </section>
-        )}
+        <EventCheckoutAndQrSimulator
+          hasTickets={hasTickets}
+          hasQr={hasQr}
+          hasCerts={hasCerts}
+          onRemove={onRemoveModule}
+        />
       </div>
     );
   }
@@ -682,41 +587,43 @@ export default function LiveSitePreview({
           <h3>Guía definitiva para posicionar contenido especializado en buscadores durante 2027</h3>
           <p>Estructura limpia, tipografía cómoda de lectura y optimización SEO automática en cada publicación.</p>
           {hasPaywall && (
-            <div className="dm-paywall-gate">
-              <b>🔒 Contenido exclusivo para suscriptores</b>
-              <span>Inicia sesión o adquiere tu membresía mensual para leer el análisis completo.</span>
+            <div className={`dm-paywall-gate${paywallUnlocked ? " unlocked" : ""}`}>
+              {paywallUnlocked ? (
+                <>
+                  <b>🔓 Acceso de Miembro Activo</b>
+                  <span>
+                    Lectura completa desbloqueada: en 2027 la intención de búsqueda y los datos estructurados definen el 70% del tráfico orgánico calificado…
+                  </span>
+                </>
+              ) : (
+                <>
+                  <b>🔒 Contenido exclusivo para suscriptores</b>
+                  <span>Inicia sesión o adquiere tu membresía mensual para leer el análisis completo.</span>
+                </>
+              )}
             </div>
           )}
         </section>
 
-        {hasAuthors && (
-          <section className="dm-addon-band dm-sec" data-mod-id="bl-authors">
-            <div className="dm-addon-head">
-              <b>✍️ Múltiples Autores y Permisos de Aprobación Editorial</b>
-              <AddedTag label="Autores y roles" onRemove={() => onRemoveModule("bl-authors")} />
-            </div>
-            <div className="dm-authors-row">
-              <span>👩‍💼 Ana Ruiz · <em>Editora en Jefe (Aprueba)</em></span>
-              <span>👨‍💻 Carlos Soto · <em>Autor</em></span>
-              <span>👩‍🔬 Laura Paz · <em>Colaboradora invitada</em></span>
-            </div>
-          </section>
-        )}
-
-        {hasNews && (
-          <section className="dm-addon-band dm-sec" data-mod-id="bl-newsletter">
-            <div className="dm-addon-head">
-              <b>📩 Suscripción al Boletín Semanal (Resend · Mailchimp · Brevo)</b>
-              <AddedTag label="Newsletter" onRemove={() => onRemoveModule("bl-newsletter")} />
-            </div>
-            <div className="dm-nl-form">
-              <input type="email" readOnly value="lector@empresa.com" aria-label="Correo newsletter" />
-              <button type="button" className="dm-btn-sm">Suscribirme gratis →</button>
-            </div>
-          </section>
-        )}
+        <BlogEditorialSimulators
+          hasAuthors={hasAuthors}
+          hasNews={hasNews}
+          hasPaywall={hasPaywall}
+          hasMigration={hasMigration}
+          paywallUnlocked={paywallUnlocked}
+          onTogglePaywall={() => setPaywallUnlocked((v) => !v)}
+          onPublishArticle={(art) => setBlogExtraArticles((prev) => [art, ...prev])}
+          onRemove={onRemoveModule}
+        />
 
         <section className="dm-grid-3 dm-sec">
+          {blogExtraArticles.map((art) => (
+            <div key={art.title} className="dm-card" style={{ borderColor: "var(--dm-brand)" }}>
+              <span className="dm-k">{art.cat} · RECIÉN PUBLICADO</span>
+              <b>{art.title}</b>
+              <p>{art.author}</p>
+            </div>
+          ))}
           <div className="dm-card">
             <span className="dm-k">ESTRATEGIA</span>
             <b>Cómo estructurar guías que responden dudas reales de tus clientes</b>
@@ -730,18 +637,6 @@ export default function LiveSitePreview({
             <b>De preguntas frecuentes a artículos que atraen tráfico orgánico</b>
           </div>
         </section>
-
-        {hasMigration && (
-          <section className="dm-addon-band dm-sec" data-mod-id="bl-migration">
-            <div className="dm-addon-head">
-              <b>🔄 Migración Histórica + Redirecciones SEO 301 Verificadas</b>
-              <AddedTag label="Migración CMS" onRemove={() => onRemoveModule("bl-migration")} />
-            </div>
-            <p style={{ fontSize: "13px", margin: 0 }}>
-              Tus artículos anteriores importados con imágenes, fechas, categorías y URLs redirigidas sin perder tráfico en Google.
-            </p>
-          </section>
-        )}
       </div>
     );
   }
@@ -832,41 +727,14 @@ export default function LiveSitePreview({
         </section>
 
         {advCmsCount > 0 && (
-          <section className="dm-addon-band dm-sec" data-mod-id="co-cms-adv">
-            <div className="dm-addon-head">
-              <b>🧩 Módulos CMS Corporativos a Medida ({advCmsCount} activos)</b>
-              <AddedTag label={`CMS Avanzado (×${advCmsCount})`} onRemove={() => onRemoveModule("co-cms-adv")} />
-            </div>
-            <div className="dm-cms-grid">
-              {CORP_CMS_MODULES.slice(0, advCmsCount).map((m) => (
-                <div key={m.k} className="dm-cms-card">
-                  <b>{m.title}</b>
-                  <ul>
-                    {m.items.map((it) => (
-                      <li key={it}>• {it}</li>
-                    ))}
-                  </ul>
-                  <span>{m.cta}</span>
-                </div>
-              ))}
-            </div>
-          </section>
+          <CorporateCmsSimulator
+            count={advCmsCount}
+            onRemove={() => onRemoveModule("co-cms-adv")}
+          />
         )}
 
         {hasErp && (
-          <section className="dm-addon-band dm-sec" data-mod-id="co-erp">
-            <div className="dm-addon-head">
-              <b>🔗 Portal Conectado a Sistemas Externos (ERP · CRM · Facturación CFDI 4.0)</b>
-              <AddedTag label="Integración ERP / API" onRemove={() => onRemoveModule("co-erp")} />
-            </div>
-            <div className="dm-pipeline">
-              <span>Consulta de Pedidos SAP/Odoo</span>
-              <i>⇄</i>
-              <span>Descarga automática CFDI 4.0</span>
-              <i>⇄</i>
-              <span>Sincronización CRM Comercial</span>
-            </div>
-          </section>
+          <ErpCfdiSimulator onRemove={() => onRemoveModule("co-erp")} />
         )}
       </div>
     );
@@ -906,42 +774,12 @@ export default function LiveSitePreview({
           </div>
         </section>
 
-        {hasTraffic && (
-          <section className="dm-addon-band dm-sec" data-mod-id="hm-traffic">
-            <div className="dm-addon-head">
-              <b>🚀 Infraestructura de Alto Tráfico + Base de Datos Dedicada</b>
-              <AddedTag label="Alto tráfico + BD diaria" onRemove={() => onRemoveModule("hm-traffic")} />
-            </div>
-            <div className="dm-pipeline">
-              <span>Lun ✓</span><span>Mar ✓</span><span>Mié ✓</span><span>Jue ✓</span><span>Vie ✓</span><span>Sáb ✓</span><span>Dom ✓</span>
-              <em>Respaldos diarios aislados + Caché de borde</em>
-            </div>
-          </section>
-        )}
-
-        {hasHours && (
-          <section className="dm-addon-band dm-sec" data-mod-id="hm-hours">
-            <div className="dm-addon-head">
-              <b>🛠️ Bolsa Mensual de Evolución Continua (4 a 8 hrs / mes)</b>
-              <AddedTag label="Bolsa 4–8 hrs/mes" onRemove={() => onRemoveModule("hm-hours")} />
-            </div>
-            <p style={{ fontSize: "13px", margin: 0 }}>
-              Implementamos nuevas secciones, ajustes de conversión, banners de campaña o mejoras mes con mes.
-            </p>
-          </section>
-        )}
-
-        {hasSla && (
-          <section className="dm-addon-band dm-sec" data-mod-id="hm-sla">
-            <div className="dm-addon-head">
-              <b>⚡ SLA de Respuesta Prioritaria (&lt; 4 horas + Fines de Semana)</b>
-              <AddedTag label="SLA Prioritario < 4h" onRemove={() => onRemoveModule("hm-sla")} />
-            </div>
-            <p style={{ fontSize: "13px", margin: 0 }}>
-              Línea directa de atención crítica para sitios cuyas campañas o ventas operan 24/7.
-            </p>
-          </section>
-        )}
+        <HostingSimulators
+          hasTraffic={hasTraffic}
+          hasHours={hasHours}
+          hasSla={hasSla}
+          onRemove={onRemoveModule}
+        />
       </div>
     );
   }

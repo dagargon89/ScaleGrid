@@ -1252,6 +1252,531 @@
   color: #a7f3d0;
 }
 
+/* ── Simuladores Interactivos dentro del Demo (.sim-*) ────────────────────── */
+.sim-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sim-btn-primary {
+  border: 0;
+  background: var(--dm-brand);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sim-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sim-btn-ghost {
+  border: 1px solid var(--dm-line);
+  background: var(--dm-card);
+  color: var(--dm-fg);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sim-mini-act {
+  align-self: flex-start;
+  border: 1px solid var(--dm-brand);
+  background: var(--dm-tint);
+  color: var(--dm-brand);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.qb-browser.dark .sim-mini-act {
+  color: #fff;
+}
+
+.sim-form-sent {
+  color: #059669 !important;
+  font-weight: 600;
+}
+
+/* Pipeline + Kanban CRM */
+.sim-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+}
+
+.sim-step {
+  background: var(--dm-card);
+  border: 1px solid var(--dm-line);
+  color: var(--dm-mut);
+  padding: 4px 9px;
+  border-radius: 7px;
+  transition: all 0.25s ease;
+}
+
+.sim-step.done {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--dm-fg);
+  font-weight: 600;
+}
+
+.sim-steps i {
+  font-style: normal;
+  color: var(--dm-mut);
+}
+
+.sim-metric-pill {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.16);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.qb-browser.dark .sim-metric-pill {
+  color: #6ee7b7;
+}
+
+.sim-json {
+  background: #0b111a;
+  color: #6ee7b7;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.sim-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.sim-col {
+  background: var(--dm-soft);
+  border: 1px solid var(--dm-line);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.sim-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dm-mut);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--dm-line);
+}
+
+.sim-col-head em {
+  font-style: normal;
+  background: var(--dm-card);
+  border: 1px solid var(--dm-line);
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: var(--dm-fg);
+}
+
+.sim-col-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sim-lead-card {
+  background: var(--dm-card);
+  border: 1px solid var(--dm-line);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  animation: ms-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sim-lead-card.fresh {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+}
+
+.sim-lead-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.sim-lead-top b {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sim-lead-top span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--dm-brand);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sim-lead-card small {
+  font-size: 10.5px;
+  color: var(--dm-mut);
+}
+
+/* Formularios inline y controles CMS */
+.sim-form-inline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.sim-form-inline input,
+.sim-form-inline select,
+.sim-input-sm {
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--dm-line);
+  background: var(--dm-card);
+  color: var(--dm-fg);
+  padding: 0 9px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.sim-form-inline input {
+  flex: 1 1 150px;
+}
+
+.sim-tone-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.sim-tone-dots button {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--sw);
+  cursor: pointer;
+}
+
+.sim-tone-dots button.on {
+  border-color: var(--dm-fg);
+  transform: scale(1.15);
+}
+
+.sim-cms-published {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--dm-mut);
+}
+
+.sim-pub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--dm-card);
+  border: 1px solid var(--dm-line);
+  color: var(--dm-fg);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.sim-pub-pill button {
+  border: 0;
+  background: transparent;
+  color: #ef4444;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.sim-ok {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  font-size: 12px;
+  color: var(--dm-fg);
+}
+
+.sim-ok-inline {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #059669;
+  font-weight: 600;
+}
+
+.dm-qr-pass.scanned {
+  border-style: solid;
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.sim-cert-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--dm-card);
+  border: 2px double var(--dm-brand);
+  font-size: 12px;
+}
+
+.sim-cert-preview small,
+.sim-cert-preview b,
+.sim-cert-preview span {
+  display: block;
+}
+
+.sim-cert-preview small {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dm-brand);
+}
+
+.sim-cert-preview em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.sim-draft-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--dm-card);
+  border: 1px solid var(--dm-line);
+  font-size: 12px;
+}
+
+.dm-paywall-gate.unlocked {
+  background: linear-gradient(135deg, #065f46, #064e3b);
+}
+
+.sim-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--dm-mut);
+}
+
+.sim-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dm-card);
+  border: 1px solid var(--dm-line);
+  overflow: hidden;
+}
+
+.sim-progress-fill {
+  height: 100%;
+  background: #10b981;
+  transition: width 0.3s ease;
+}
+
+.sim-job-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Mapa de sucursales SVG */
+.sim-map-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sim-map {
+  width: 100%;
+  height: 92px;
+  background: var(--dm-soft);
+  border: 1px solid var(--dm-line);
+  border-radius: 8px;
+}
+
+.sim-map-land {
+  fill: color-mix(in srgb, var(--dm-brand) 16%, transparent);
+  stroke: var(--dm-line);
+  stroke-width: 1.5;
+}
+
+.sim-pin {
+  fill: var(--dm-mut);
+  stroke: var(--dm-card);
+  stroke-width: 1.5;
+}
+
+.sim-pin.on {
+  fill: var(--dm-brand);
+}
+
+.sim-pin-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  fill: var(--dm-fg);
+}
+
+.sim-branch-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 11.5px;
+}
+
+.sim-branch-info small {
+  color: var(--dm-mut);
+}
+
+/* ERP y CFDI tabs */
+.sim-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sim-tabs button {
+  border: 1px solid var(--dm-line);
+  background: var(--dm-card);
+  color: var(--dm-mut);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sim-tabs button.on {
+  border-color: var(--dm-brand);
+  color: var(--dm-fg);
+  background: var(--dm-soft);
+}
+
+.sim-erp-box {
+  background: var(--dm-card);
+  border: 1px solid var(--dm-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-pills-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sim-pills-row button {
+  border: 1px solid var(--dm-line);
+  background: var(--dm-soft);
+  color: var(--dm-fg);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sim-pills-row button.on {
+  background: var(--dm-brand);
+  border-color: var(--dm-brand);
+  color: #fff;
+}
+
+.sim-order-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.sim-order-detail em {
+  font-style: normal;
+  color: var(--dm-brand);
+  font-weight: 600;
+}
+
+.sim-uuid {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dm-brand);
+}
+
+.sim-dl-badges {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+}
+
+.sim-list-mini {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--dm-mut);
+}
+
 @container (max-width: 620px) {
   .dm-lp-hero,
   .dm-proof,
@@ -1259,7 +1784,8 @@
   .dm-pf-grid,
   .dm-corp-hero,
   .dm-cms-grid,
-  .dm-tiers {
+  .dm-tiers,
+  .sim-kanban {
     grid-template-columns: 1fr;
   }
 }
