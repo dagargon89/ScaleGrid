@@ -423,6 +423,15 @@ export default function QuoterPage() {
                   Solicitar esta cotización →
                 </a>
               </div>
+
+              <div className="q-disclaimer" role="note">
+                <span aria-hidden="true">⚠</span>
+                <p>
+                  <strong>Precios estimados:</strong> los montos mostrados son únicamente referenciales. El costo real
+                  y el alcance definitivo se verán reflejados en la cotización formal enviada por{" "}
+                  <strong>ScaleGrid Tech</strong>.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -700,6 +709,9 @@ export default function QuoterPage() {
                     </li>
                   ))}
                 </ul>
+                <p className="q-receipt-note">
+                  ⚠ Los montos son estimados; el costo real se confirmará en la cotización formal enviada por ScaleGrid Tech.
+                </p>
               </div>
 
               <div className="cinfo">

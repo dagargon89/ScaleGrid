@@ -1908,6 +1908,42 @@
   border-radius: 10px;
 }
 
+.q-disclaimer {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #fde68a;
+}
+
+.q-disclaimer span {
+  color: #f59e0b;
+  font-size: 14px;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.q-disclaimer strong {
+  color: #fffbeb;
+}
+
+.q-receipt-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(245, 158, 11, 0.35);
+  font-size: 12px;
+  line-height: 1.45;
+  color: #fde68a;
+}
+
 /* Columna derecha: Panel constructor */
 .q-right {
   display: flex;
