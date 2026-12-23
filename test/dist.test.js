@@ -36,7 +36,7 @@ describe("sitio completo", { skip: COMING_SOON || MAINTENANCE }, () => {
         ? getServicePage(route.service).h1
         : route.quoter
         ? QUOTER_H1
-        : "Sistemas web diseñados para";
+        : "Sitios web rápidos para";
       assert.ok(root[1].includes(h1), `falta el h1 "${h1}"`);
 
       assert.ok(html.includes(`<title>${route.title}</title>`), "title");
@@ -66,8 +66,8 @@ test("el pie no muestra notas internas", () => {
   }
 });
 
-test("las páginas muestran Ciudad Juárez como ubicación", () => {
-  for (const route of ROUTES) {
+test("las páginas con sección de contacto muestran Ciudad Juárez como ubicación", () => {
+  for (const route of ROUTES.filter((r) => !r.quoter)) {
     const html = readFileSync(fileFor(route), "utf8");
     assert.ok(html.includes("Ciudad Juárez"), route.path);
     assert.ok(!html.includes("Ciudad de México"), route.path);

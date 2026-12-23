@@ -2,7 +2,7 @@
 // Basado en la estructura oficial de ScaleGrid Tech: Precio Base (alcance
 // mínimo funcional) + Drivers arrastrables + Multiplicadores globales.
 
-export const QUOTER_H1 = "Arma y cotiza tu sitio web en tiempo real";
+export const QUOTER_H1 = "Calcula el costo de tu sitio web en 4 pasos";
 
 export const QUOTER_SERVICES = [
   {
@@ -476,3 +476,96 @@ export function getQuoterService(slug) {
 export function getHostingService() {
   return QUOTER_SERVICES.find((s) => s.slug === "hosting-y-mantenimiento");
 }
+
+// Plantillas listas por objetivo de negocio para el asistente guiado.
+export const QUOTER_TEMPLATES = [
+  {
+    id: "captar-clientes",
+    category: "Campañas y ventas",
+    title: "Captar clientes desde anuncios y WhatsApp",
+    desc: "Ideal si pagas publicidad en redes o Google y quieres una página clara enfocada en recibir mensajes.",
+    serviceSlug: "landing-pages",
+    modules: { "lp-copy": 1 },
+    globals: { urgency: false, material: false, languages: 0, branding: false },
+    includeHosting: false,
+    tag: "Incluye redacción comercial",
+  },
+  {
+    id: "negocio-local",
+    category: "Negocios y servicios",
+    title: "Clínica, restaurante o negocio local",
+    desc: "Muestra tus servicios, horarios, ubicación y un botón directo de WhatsApp para quien te busca cerca.",
+    serviceSlug: "landing-pages",
+    modules: {},
+    globals: { urgency: false, material: false, languages: 0, branding: false },
+    includeHosting: false,
+    tag: "Arranque rápido",
+  },
+  {
+    id: "presencia-empresa",
+    category: "Empresas y PyMEs",
+    title: "Sitio formal para mi empresa",
+    desc: "Hasta 5 páginas a medida con panel para editar textos y noticias tú mismo. Listo para Google.",
+    serviceSlug: "sitios-web-corporativos",
+    modules: {},
+    globals: { urgency: false, material: false, languages: 0, branding: false },
+    includeHosting: false,
+    tag: "Más solicitado",
+  },
+  {
+    id: "sitio-bilingue",
+    category: "Alcance internacional",
+    title: "Sitio bilingüe (Español / Inglés)",
+    desc: "Pensado para empresas, proveedores y marcas que atienden clientes en español e inglés.",
+    serviceSlug: "sitios-web-corporativos",
+    modules: {},
+    globals: { urgency: false, material: false, languages: 1, branding: false },
+    includeHosting: false,
+    tag: "ES / EN incluido",
+  },
+  {
+    id: "portafolio-profesional",
+    category: "Profesionistas",
+    title: "Portafolio para despacho o marca personal",
+    desc: "Presenta tus proyectos y trayectoria con agenda integrada para que te reserven citas en línea.",
+    serviceSlug: "portafolios-y-sitios-personales",
+    modules: { "pf-agenda": 1 },
+    globals: { urgency: false, material: false, languages: 0, branding: false },
+    includeHosting: false,
+    tag: "Incluye agenda de citas",
+  },
+  {
+    id: "evento-congreso",
+    category: "Eventos y cursos",
+    title: "Micrositio para congreso, curso o evento",
+    desc: "Agenda, ponentes, cuenta regresiva y formulario de registro en un enlace fácil de compartir.",
+    serviceSlug: "micrositios-y-eventos",
+    modules: {},
+    globals: { urgency: false, material: false, languages: 0, branding: false },
+    includeHosting: false,
+    tag: "Listo para registros",
+  },
+  {
+    id: "blog-editorial",
+    category: "Contenido y SEO",
+    title: "Blog o medio informativo",
+    desc: "Publica artículos fácilmente, posiciona tus temas en Google y capta suscriptores a tu boletín.",
+    serviceSlug: "blogs-y-sitios-de-contenido",
+    modules: { "bl-newsletter": 1 },
+    globals: { urgency: false, material: false, languages: 0, branding: false },
+    includeHosting: false,
+    tag: "Incluye suscripción",
+  },
+  {
+    id: "solo-hosting",
+    category: "Soporte continuo",
+    title: "Solo cuidar y hospedar mi sitio actual",
+    desc: "Servidor administrado, certificado SSL, monitoreo, respaldos semanales y 1 h de soporte al mes.",
+    serviceSlug: "hosting-y-mantenimiento",
+    modules: {},
+    globals: { urgency: false, material: false, languages: 0, branding: false },
+    includeHosting: false,
+    tag: "Plan mensual",
+  },
+];
+

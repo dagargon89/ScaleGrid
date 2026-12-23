@@ -7,7 +7,7 @@ gsap.registerPlugin(SplitText, ScrambleTextPlugin);
 
 const META = [
   { n: "24 h", l: "para responderte" },
-  { n: "100%", l: "adaptado a celulares" },
+  { n: "Desde $8,000", l: "MXN + IVA con factura" },
   { n: "100%", l: "código y accesos tuyos" },
 ];
 
@@ -55,12 +55,12 @@ export default function Hero() {
       <div className="hero-scrim"></div>
       <div className="wrap hero-inner">
         <div className="hero-left">
-          <span className="tagline">// estudio_desarrollo_web · agile-studio</span>
-          <h1 ref={titleRef}>Sistemas web diseñados para <span className="hl">crecer a la par de tu negocio.</span></h1>
-          <p className="lead" ref={leadRef}>Diseñamos y desarrollamos landing pages y sitios corporativos: rápidos, seguros y optimizados para aparecer en Google.</p>
+          <span className="tagline">Estudio de desarrollo web · Precios claros</span>
+          <h1 ref={titleRef}>Sitios web rápidos para <span className="hl">convertir visitas en clientes reales.</span></h1>
+          <p className="lead" ref={leadRef}>Diseñamos landing pages y sitios corporativos con precios claros desde $8,000 MXN, opción bilingüe (ES / EN), factura CFDI y optimizados para Google y WhatsApp.</p>
           <div className="hero-cta">
-            <a href="#contacto" className="btn btn-primary">Contáctanos →</a>
-            <a href="#servicios" className="btn btn-ghost">Ver servicios</a>
+            <a href="/cotizador/" className="btn btn-primary">Calcular precio en 2 min →</a>
+            <a href="#planes" className="btn btn-ghost">Ver precios de referencia</a>
           </div>
           <div className="hero-meta">
             {META.map((m) => <div key={m.l}><b>{m.n}</b>{m.l}</div>)}

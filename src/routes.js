@@ -8,12 +8,12 @@ export const SITE_ROUTES = [
   {
     path: "/",
     title: "ScaleGrid Tech | Desarrollo web y landing pages",
-    description: "Estudio de desarrollo web: landing pages, sitios corporativos, portafolios, micrositios y blogs, con hosting y mantenimiento.",
+    description: "Diseñamos landing pages y sitios web a la medida. Precios claros desde $8,000 MXN + IVA, factura CFDI y código tuyo al 100%. Cotiza en línea hoy.",
   },
   {
     path: "/cotizador/",
-    title: "Cotizador web interactivo en 3D | ScaleGrid Tech",
-    description: "Arma tu landing page o sitio web arrastrando módulos en 3D y calcula al instante un rango estimado de inversión en MXN.",
+    title: "Cotizador web en línea (MXN) | ScaleGrid Tech",
+    description: "Elige una plantilla según tu negocio, responde 4 preguntas sencillas y calcula tu estimado en MXN más IVA en menos de 2 minutos. Sin compromiso.",
     quoter: true,
   },
   ...SERVICE_PAGES.map((p) => ({

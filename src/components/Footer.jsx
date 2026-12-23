@@ -11,7 +11,7 @@ export default function Footer() {
               <img src={logo} style={{ width: "32px" }} alt="" />
               <b>Scale<i style={{ color: "var(--mint)", fontStyle: "normal" }}>Grid</i> Tech</b>
             </div>
-            <p className="fdesc">Estudio de desarrollo web. Sitios listos para crecer sin fricciones.</p>
+            <p className="fdesc">Estudio de desarrollo web. Sitios claros, rápidos y listos para crecer sin fricciones.</p>
           </div>
           <div className="foot-cols">
             <div className="foot-col">
@@ -25,16 +25,16 @@ export default function Footer() {
             </div>
             <div className="foot-col">
               <h4>Estudio</h4>
-              <a href="/cotizador/">Cotizador 3D</a>
+              <a href="/cotizador/">Cotizador guiado</a>
               <a href="/#proceso">Proceso</a>
-              <a href="/#planes">Planes</a>
+              <a href="/#planes">Precios de referencia</a>
               <a href="/#incluye">Qué incluye</a>
               <a href="/#faq">Preguntas frecuentes</a>
             </div>
             <div className="foot-col">
               <h4>Contacto</h4>
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-              <a href="#contacto">Enviar solicitud</a>
+              <a href="#contacto">Solicitar propuesta</a>
             </div>
           </div>
         </div>

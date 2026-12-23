@@ -10,14 +10,14 @@ const ALL_SERVICE_PAGES = [
     slug: "sitios-web-corporativos",
     name: "Sitios web corporativos",
     title: "Desarrollo de sitios web corporativos | ScaleGrid Tech",
-    description: "Sitios web corporativos e institucionales a la medida: diseño 100% personalizado, panel para editar tu contenido y optimizados para Google.",
-    h1: "Desarrollo de sitios web corporativos a la medida",
-    lead: "Creamos el sitio de tu empresa o institución desde cero: una presencia digital profesional, segura y fácil de actualizar, que transmite confianza y está lista para crecer contigo.",
+    description: "Sitios web corporativos a la medida desde $25,000 MXN + IVA. Diseño personalizado, panel admin, SEO técnico, opción bilingüe y factura CFDI.",
+    h1: "Sitios web corporativos a la medida para empresas e instituciones",
+    lead: "Creamos el sitio de tu empresa o institución desde cero: una presencia digital profesional, rápida y fácil de actualizar, con opción bilingüe (ES / EN) y lista para generar contactos desde Google y WhatsApp.",
     audience: [
       { k: "perfil_01", title: "Empresas en crecimiento", text: "Necesitan un sitio que esté a la altura de su marca y que explique con claridad qué hacen y por qué elegirlas." },
       { k: "perfil_02", title: "Instituciones y organizaciones", text: "Publican información, programas y noticias, y requieren un sitio ordenado que su equipo pueda actualizar sin depender de nadie." },
       { k: "perfil_03", title: "Despachos y firmas profesionales", text: "Su reputación es su mejor carta: buscan un sitio sobrio, rápido y profesional que genere contactos." },
-      { k: "perfil_04", title: "Sitios que ya se quedaron cortos", text: "Tienen un sitio lento, difícil de editar o que no se ve bien en celular, y quieren renovarlo sin perder lo que funciona." },
+      { k: "perfil_04", title: "Industria y proveedores B2B", text: "Empresas que atienden clientes nacionales e internacionales y requieren una presencia sólida y bilingüe." },
     ],
     includes: [
       "Diseño 100% personalizado, sin plantillas",
@@ -31,8 +31,8 @@ const ALL_SERVICE_PAGES = [
     ],
     faq: [
       ["¿Podemos editar el sitio nosotros mismos?", "Sí. Incluimos un panel sencillo para que tu equipo cambie textos, imágenes y publicaciones sin saber programar."],
-      // TODO: si ofrecen rediseño de sitios existentes, agregar una pregunta sobre eso.
-      ["¿Cuánto cuesta un sitio corporativo?", "Se cotiza según el número de secciones, funciones e integraciones que necesites. Cuéntanos tu proyecto y te enviamos una propuesta sin costo ni compromiso."],
+      ["¿Cuánto cuesta un sitio corporativo?", "Inicia en $25,000 MXN + IVA (hasta 5 páginas principales, panel admin y SEO base). Puedes calcular extras como páginas adicionales, versión bilingüe o integraciones en el cotizador en línea."],
+      ["¿Emiten factura CFDI y ofrecen versión en inglés?", "Sí, emitimos factura fiscal (CFDI) en México y podemos construir tu sitio en español e inglés para atender clientes locales y de EE. UU."],
       ["¿Cuánto tarda en estar listo?", "Depende del alcance. Desde la primera reunión te damos un calendario con fechas de entrega y te mostramos avances por etapa."],
       ["¿De quién es el sitio al terminar?", "Tuyo al 100%: el código, el dominio, los accesos y la documentación. Sin ataduras ni cajas negras."],
     ],
@@ -42,14 +42,14 @@ const ALL_SERVICE_PAGES = [
   {
     slug: "landing-pages",
     name: "Landing pages",
-    title: "Diseño de landing pages de alta conversión | ScaleGrid Tech",
-    description: "Landing pages enfocadas en un solo objetivo: captar clientes, lanzar un producto o impulsar una campaña. Rápidas, en tu dominio y listas en poco tiempo.",
+    title: "Landing pages de alta conversión | ScaleGrid Tech",
+    description: "Landing pages enfocadas en convertir visitas en contactos de WhatsApp y correo desde $8,000 MXN + IVA. Rápidas, en tu dominio y listas para campañas.",
     h1: "Diseño de landing pages que convierten visitas en clientes",
-    lead: "Una landing page tiene un solo trabajo: que quien llega te deje sus datos, te escriba o compre. La diseñamos alrededor de ese objetivo y la publicamos rápido para que tu campaña no espere.",
+    lead: "Una landing page tiene un solo trabajo: que quien llega te deje sus datos o te escriba por WhatsApp. La diseñamos alrededor de ese objetivo y la publicamos rápido para que tu campaña no espere.",
     audience: [
-      { k: "perfil_01", title: "Campañas de publicidad", text: "Si pagas anuncios, cada visita cuesta: una página enfocada convierte más de esa inversión en contactos." },
+      { k: "perfil_01", title: "Campañas de publicidad", text: "Si pagas anuncios en Facebook, Instagram o Google, una página enfocada convierte más visitas en contactos reales." },
       { k: "perfil_02", title: "Lanzamientos de producto o servicio", text: "Presenta tu oferta con un mensaje claro y un solo llamado a la acción, sin distracciones." },
-      { k: "perfil_03", title: "Negocios que empiezan", text: "Una forma rápida de tener presencia en internet y empezar a recibir contactos mientras crece tu sitio completo." },
+      { k: "perfil_03", title: "Negocios locales", text: "Una forma rápida de aparecer en Google, mostrar tus servicios y recibir mensajes por WhatsApp desde el celular." },
       { k: "perfil_04", title: "Captación de registros", text: "Cursos, listas de espera, descargas o promociones que necesitan reunir datos de interesados." },
     ],
     includes: [
@@ -62,9 +62,9 @@ const ALL_SERVICE_PAGES = [
       "Formularios protegidos contra spam",
     ],
     faq: [
+      ["¿Cuánto cuesta una landing page?", "Inicia en $8,000 MXN + IVA con diseño a medida, hasta 5 bloques, formulario, WhatsApp, SSL y analítica base. Puedes sumar redacción persuasiva o integraciones en el cotizador."],
       ["¿Qué diferencia hay entre una landing page y un sitio web?", "Un sitio web presenta todo tu negocio en varias secciones; una landing page se enfoca en un solo objetivo, como conseguir contactos para una campaña."],
       ["¿Sirve para mis anuncios en redes sociales o Google?", "Sí, es su uso más común: dirigir el tráfico de tus anuncios a una página diseñada para convertir esas visitas en contactos."],
-      ["¿Cuánto tarda en estar lista?", "Es nuestro servicio de arranque más rápido. Desde la primera reunión te damos una fecha de entrega clara."],
       ["¿Puedo medir cuántas personas me contactan?", "Sí. Dejamos la analítica configurada para que veas cuántas personas visitan tu página y cuántas te contactan."],
     ],
     formService: "Landing page",
@@ -140,8 +140,8 @@ const ALL_SERVICE_PAGES = [
   {
     slug: "portafolios-y-sitios-personales",
     name: "Portafolios y sitios personales",
-    title: "Portafolios y sitios personales a la medida | ScaleGrid Tech",
-    description: "Portafolios y sitios personales para profesionistas y creativos: tu trabajo y tu marca presentados de forma profesional, en tu propio dominio.",
+    title: "Portafolios y sitios personales | ScaleGrid Tech",
+    description: "Portafolios y sitios personales desde $10,000 MXN + IVA para profesionistas y despachos. Diseño a medida, rápidos, claros y con contacto directo.",
     h1: "Portafolios y sitios personales que muestran tu mejor trabajo",
     lead: "Tu trabajo habla por ti cuando se ve bien. Diseñamos un sitio propio donde presentas tus proyectos, cuentas quién eres y facilitas que te contacten, sin depender solo de las redes sociales.",
     audience: [
@@ -150,7 +150,6 @@ const ALL_SERVICE_PAGES = [
       { k: "perfil_03", title: "Quien busca nuevos clientes o empleo", text: "Una dirección que puedes compartir en tu currículum, tus redes y tus propuestas." },
       { k: "perfil_04", title: "Docentes y conferencistas", text: "Reúne tu trayectoria, tus temas y la forma de invitarte en una sola página." },
     ],
-    // TODO: confirmar si el portafolio incluye panel para que el cliente agregue proyectos por su cuenta.
     includes: [
       "Galería de proyectos con imágenes y descripción",
       "Sección sobre ti y tu trayectoria",
@@ -162,8 +161,8 @@ const ALL_SERVICE_PAGES = [
     ],
     faq: [
       ["¿Necesito tener muchos proyectos para empezar?", "No. Unos cuantos proyectos bien presentados bastan; definimos contigo qué mostrar y cómo ordenarlo."],
-      ["¿Puedo agregar proyectos nuevos después?", "Sí. El plan de hosting y mantenimiento incluye horas de soporte para cambios como agregar proyectos o actualizar tu información."],
-      ["¿Cuánto cuesta un portafolio?", "Se cotiza según las secciones y funciones que necesites. Cuéntanos tu proyecto y te enviamos una propuesta sin costo ni compromiso."],
+      ["¿Puedo agregar proyectos nuevos después?", "Sí. Puedes sumar un panel autoadministrable (CMS) desde el cotizador o pedir cambios con el plan de mantenimiento."],
+      ["¿Cuánto cuesta un portafolio?", "Inicia en $10,000 MXN + IVA (hasta 3 vistas, galería, contacto y diseño responsivo). Emitimos factura CFDI y puedes sumar agenda de citas o versión bilingüe."],
       ["¿De quién es el sitio al terminar?", "Tuyo al 100%: el código, el dominio, los accesos y la documentación. Sin ataduras ni cajas negras."],
     ],
     formService: "Portafolio o sitio personal",
@@ -172,8 +171,8 @@ const ALL_SERVICE_PAGES = [
   {
     slug: "micrositios-y-eventos",
     name: "Micrositios y eventos",
-    title: "Micrositios para eventos y congresos | ScaleGrid Tech",
-    description: "Micrositios para congresos, cursos y webinars con registro, agenda y cuenta regresiva. Una página propia para tu evento, en tu dominio.",
+    title: "Micrositios y eventos en línea | ScaleGrid Tech",
+    description: "Micrositios para congresos, cursos y eventos desde $15,000 MXN + IVA: agenda, ponentes, cuenta regresiva y registro en línea. Factura CFDI.",
     h1: "Micrositios para eventos, cursos y congresos con registro en línea",
     lead: "Un evento necesita un solo lugar donde esté todo: de qué trata, cuándo es, quién participa y cómo registrarse. Lo construimos en una página propia, clara y fácil de compartir.",
     audience: [
@@ -182,7 +181,6 @@ const ALL_SERVICE_PAGES = [
       { k: "perfil_03", title: "Webinars y eventos en línea", text: "Una página de registro clara, con la fecha y la cuenta regresiva a la vista." },
       { k: "perfil_04", title: "Instituciones y organizadores", text: "Convocatorias, foros y jornadas que necesitan su propio espacio, separado del sitio principal." },
     ],
-    // TODO: confirmar si ofrecen cobro de entradas o boletos en línea.
     includes: [
       "Formulario de registro de asistentes",
       "Agenda o programa del evento",
@@ -194,10 +192,10 @@ const ALL_SERVICE_PAGES = [
       "Analítica para medir visitas y registros",
     ],
     faq: [
-      ["¿A dónde llegan los registros?", "Definimos contigo a dónde llega cada registro para que tengas la lista de asistentes a la mano."],
-      ["¿Puedo cobrar la entrada desde el sitio?", "Escríbenos con los detalles de tu evento y revisamos la mejor forma de hacerlo."],
+      ["¿A dónde llegan los registros?", "Definimos contigo a dónde llega cada registro (correo o Google Sheets) para que tengas la lista de asistentes a la mano."],
+      ["¿Puedo cobrar la entrada o emitir pases QR?", "Sí. Desde el cotizador puedes sumar cobro de boletos en línea, pases con código QR o constancias PDF automáticas."],
       ["¿Qué pasa con el sitio cuando termina el evento?", "Es tuyo: puedes dejarlo en línea como memoria del evento o retomarlo para la siguiente edición."],
-      ["¿Cuánto cuesta un micrositio?", "Se cotiza según las secciones y funciones que necesites. Cuéntanos de tu evento y te enviamos una propuesta sin costo ni compromiso."],
+      ["¿Cuánto cuesta un micrositio?", "Inicia en $15,000 MXN + IVA con cuenta regresiva, ponentes, agenda y registro simple. Emitimos factura CFDI en México."],
     ],
     formService: "Micrositio o evento",
     cardText: "Registro, agenda y cuenta regresiva para tu congreso, curso o webinar.",
@@ -205,8 +203,8 @@ const ALL_SERVICE_PAGES = [
   {
     slug: "blogs-y-sitios-de-contenido",
     name: "Blogs y sitios de contenido",
-    title: "Blogs y sitios de contenido a la medida | ScaleGrid Tech",
-    description: "Blogs y sitios de contenido para publicar artículos de forma sencilla y atraer visitas desde Google, con diseño a la medida y en tu propio dominio.",
+    title: "Blogs y sitios de contenido | ScaleGrid Tech",
+    description: "Blogs y sitios editoriales desde $18,000 MXN + IVA con panel para publicar fácil y optimizados para posicionarte en Google. Factura CFDI.",
     h1: "Blogs y sitios de contenido para atraer visitas desde Google",
     lead: "Publicar contenido útil es una de las formas más constantes de que te encuentren. Creamos un sitio donde escribir y publicar es sencillo, y donde cada artículo queda optimizado para aparecer en Google.",
     audience: [
@@ -215,7 +213,6 @@ const ALL_SERVICE_PAGES = [
       { k: "perfil_03", title: "Medios y proyectos editoriales", text: "Un sitio ordenado por temas, cómodo de leer en cualquier pantalla." },
       { k: "perfil_04", title: "Organizaciones que publican noticias", text: "Comunicados, boletines y novedades que tu equipo publica sin depender de nadie." },
     ],
-    // TODO: confirmar si ofrecen redacción de artículos o solo el sitio.
     includes: [
       "Panel sencillo para escribir y publicar artículos",
       "Categorías para ordenar tu contenido",
@@ -227,9 +224,9 @@ const ALL_SERVICE_PAGES = [
     ],
     faq: [
       ["¿Puedo publicar artículos yo mismo?", "Sí. Desde un panel sencillo escribes y publicas tus artículos sin saber programar."],
-      ["¿Ustedes escriben los artículos?", "El servicio cubre el sitio; el contenido lo escribes tú o tu equipo. Si necesitas apoyo, cuéntanos y lo revisamos."],
+      ["¿Ustedes escriben los artículos?", "El servicio cubre el sitio; el contenido lo escribes tú o tu equipo. Si necesitas apoyo editorial inicial, puedes sumarlo en el cotizador."],
       ["¿Cuánto tarda un artículo en aparecer en Google?", "No depende solo del sitio: Google decide cuándo y cómo muestra cada página. Lo dejamos optimizado, que es la base para que te encuentren."],
-      ["¿Cuánto cuesta un blog?", "Se cotiza según las secciones y funciones que necesites. Cuéntanos tu proyecto y te enviamos una propuesta sin costo ni compromiso."],
+      ["¿Cuánto cuesta un blog?", "Inicia en $18,000 MXN + IVA con portada editorial, categorías, vista de lectura SEO y panel CMS. Emitimos factura CFDI en México."],
       ["¿De quién es el contenido?", "Tuyo: el sitio, el dominio, los accesos y todo lo que publiques."],
     ],
     formService: "Blog o sitio de contenido",
@@ -238,8 +235,8 @@ const ALL_SERVICE_PAGES = [
   {
     slug: "hosting-y-mantenimiento",
     name: "Hosting y mantenimiento",
-    title: "Hosting y mantenimiento web administrado | ScaleGrid Tech",
-    description: "Hosting administrado, dominio, certificado SSL, respaldos, actualizaciones y monitoreo para que tu sitio esté siempre en línea y seguro. Plan mensual.",
+    title: "Hosting y mantenimiento web | ScaleGrid Tech",
+    description: "Hosting administrado, SSL, monitoreo y respaldos desde $1,500 MXN/mes + IVA. Tu sitio siempre en línea, seguro y actualizado con soporte mensual.",
     h1: "Hosting y mantenimiento web para que tu sitio siga en línea y al día",
     lead: "Publicar el sitio es el inicio. Nos encargamos del servidor, el dominio, la seguridad, los respaldos y las actualizaciones para que tú te dediques a tu negocio.",
     audience: [
@@ -256,11 +253,9 @@ const ALL_SERVICE_PAGES = [
       "Horas de soporte para cambios y mejoras",
     ],
     faq: [
-      // TODO: definir cuántas horas de soporte incluye el plan y la frecuencia de los respaldos.
-      ["¿Qué incluye el plan de mantenimiento?", "Hosting administrado, dominio, certificado SSL, respaldos, actualizaciones, monitoreo y horas de soporte para cambios y mejoras."],
-      ["¿Cómo se paga?", "Es un plan mensual. Te enviamos una propuesta según el tamaño de tu sitio y el soporte que necesites."],
+      ["¿Qué incluye el plan de mantenimiento?", "Hosting administrado, monitoreo de disponibilidad, certificado SSL, respaldos semanales y 1 hora de soporte mensual para cambios y mejoras."],
+      ["¿Cuánto cuesta y cómo se paga?", "El plan base cuesta $1,500 MXN/mes + IVA con factura CFDI. Si necesitas más horas de evolución o respuesta prioritaria, puedes ajustarlo en el cotizador."],
       ["¿Qué pasa si mi sitio se cae?", "Lo monitoreamos para detectar fallas y, si ocurre un problema, contamos con respaldos para restablecerlo."],
-      // TODO: confirmar si dan mantenimiento a sitios hechos por terceros.
       ["¿Pueden mantener un sitio que no hicieron ustedes?", "Escríbenos con los detalles de tu sitio y revisamos si podemos hacernos cargo de él."],
       ["¿Si dejo el plan, pierdo mi sitio?", "No. Tu sitio, tu dominio y tus accesos son tuyos; te los entregamos para que sigas con quien prefieras."],
     ],

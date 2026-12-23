@@ -2,7 +2,7 @@
 export default function CapGrid({ items }) {
   return (
     <div className="caps">
-      {items.map(({ k, icon, title, text, href }) => (
+      {items.map(({ k, icon, title, text, price, href }) => (
         <div className="cap reveal" key={k}>
           <span className="k">{k}</span>
           <div className="ci">
@@ -10,7 +10,8 @@ export default function CapGrid({ items }) {
           </div>
           <h4>{title}</h4>
           <p>{text}</p>
-          {href && <a className="more" href={href}>Ver más →</a>}
+          {price && <div className="cap-price">{price}</div>}
+          {href && <a className="more" href={href}>Ver detalles →</a>}
         </div>
       ))}
     </div>

@@ -49,14 +49,18 @@ test("getServicePage busca por slug", () => {
   assert.equal(getServicePage("nope"), undefined);
 });
 
-test("la FAQ de la home conserva sus 5 preguntas", () => {
-  assert.equal(HOME_FAQ.length, 5);
+test("la FAQ de la home tiene sus 6 preguntas clave", () => {
+  assert.equal(HOME_FAQ.length, 6);
 });
 
-test("el contenido no inventa precios ni plazos", () => {
+test("el contenido no inventa plazos y solo usa precios base oficiales en MXN", () => {
+  const allowedPrices = new Set(["$8,000", "$10,000", "$15,000", "$18,000", "$25,000", "$1,500"]);
   for (const p of SERVICE_PAGES) {
     for (const t of texts(p)) {
-      assert.doesNotMatch(t, /\$|MXN|\d+\s*(días|semanas)/i, `${p.slug}: "${t}"`);
+      assert.doesNotMatch(t, /\d+\s*(días|semanas)/i, `${p.slug}: "${t}"`);
+      for (const m of t.matchAll(/\$[\d,]+/g)) {
+        assert.ok(allowedPrices.has(m[0]), `${p.slug}: precio no oficial "${m[0]}"`);
+      }
     }
   }
 });

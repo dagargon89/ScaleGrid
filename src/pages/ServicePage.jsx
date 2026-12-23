@@ -27,11 +27,11 @@ export default function ServicePage({ page, service, onServiceChange }) {
           <div className="glow"></div>
           <div className="wrap">
             <div className="svc-hero-inner">
-              <div className="tagline">// {page.num} · {page.name.toLowerCase()}</div>
+              <div className="tagline">{page.name} · Desarrollo web a la medida</div>
               <h1>{page.h1}</h1>
               <p className="lead">{page.lead}</p>
               <div className="hero-cta">
-                <a href={`/cotizador/?servicio=${page.slug}`} className="btn btn-primary">Cotizar en 3D →</a>
+                <a href={`/cotizador/?servicio=${page.slug}`} className="btn btn-primary">Calcular precio en 2 min →</a>
                 <a href="#contacto" className="btn btn-ghost" onClick={() => onServiceChange(page.formService)}>Contacto directo</a>
               </div>
             </div>
@@ -54,7 +54,7 @@ export default function ServicePage({ page, service, onServiceChange }) {
           </ul>
           <div className="reveal" style={{ marginTop: "32px", display: "flex", justifyContent: "center" }}>
             <a href={`/cotizador/?servicio=${page.slug}`} className="btn btn-primary">
-              Armar y cotizar {page.name.toLowerCase()} en 3D →
+              Cotizar {page.name.toLowerCase()} en línea →
             </a>
           </div>
         </div>
